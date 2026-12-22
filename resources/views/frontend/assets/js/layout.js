@@ -35,8 +35,10 @@
 
     const goal = (user && user.daily_study_goal_minutes) || 60;
     return '<div class="sf-sidebar-brand">' +
+      '<a class="sf-brand-link" href="/" title="Go to home page" aria-label="StudyFlow home">' +
       '<span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>' +
-      '<div><span class="brand-text">StudyFlow</span><span class="brand-tag">Plan. Study. Achieve.</span></div>' +
+      '<span class="sf-brand-copy"><span class="brand-text">StudyFlow</span><span class="brand-tag">Plan. Study. Achieve.</span></span>' +
+      '</a>' +
       '<button class="btn btn-icon btn-sm btn-soft-secondary ms-auto d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>' +
       '</div>' +
       '<nav class="sf-nav" aria-label="Main navigation">' + links + '</nav>' +
@@ -49,16 +51,17 @@
       '</div></div>';
   }
 
-  function buildTopbar(title, subtitle) {
+  function buildTopbar(title, subtitle, icon) {
     return '<div class="d-flex align-items-center gap-2 min-w-0">' +
-      '<button class="btn btn-icon btn-soft-secondary d-lg-none" id="sidebarToggle" aria-label="Open menu"><i class="bi bi-list"></i></button>' +
+      '<button class="btn btn-icon topbar-btn d-lg-none" id="sidebarToggle" aria-label="Open menu"><i class="bi bi-list"></i></button>' +
+      '<span class="topbar-icon d-none d-sm-inline-flex"><i class="bi ' + (icon || 'bi-grid-1x2') + '"></i></span>' +
       '<div class="min-w-0"><h1 class="page-title text-truncate-1">' + ui.escapeHtml(title) + '</h1>' +
       (subtitle ? '<p class="page-subtitle text-truncate-1">' + ui.escapeHtml(subtitle) + '</p>' : '') + '</div>' +
       '</div>' +
       '<div class="d-flex align-items-center gap-2">' +
-      '<button class="btn btn-icon btn-soft-secondary" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme"><i class="bi bi-moon-stars" data-theme-icon></i></button>' +
+      '<button class="btn btn-icon topbar-btn" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme"><i class="bi bi-moon-stars" data-theme-icon></i></button>' +
       '<div class="dropdown">' +
-      '<button class="btn btn-icon btn-soft-secondary notif-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications" id="notifBell">' +
+      '<button class="btn btn-icon topbar-btn notif-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications" id="notifBell">' +
       '<i class="bi bi-bell"></i><span class="notif-count d-none" id="notifCount">0</span></button>' +
       '<div class="dropdown-menu dropdown-menu-end notif-dropdown">' +
       '<div class="notif-head"><strong class="fs-14">Notifications</strong>' +
@@ -67,7 +70,7 @@
       '<div class="p-2 border-top text-center"><a href="notifications" class="btn btn-soft-primary btn-sm w-100">View all notifications</a></div>' +
       '</div></div>' +
       '<div class="dropdown">' +
-      '<button class="btn btn-soft-secondary d-flex align-items-center gap-2 p-1 pe-2" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu" style="border-radius:999px" id="userMenuBtn">' +
+      '<button class="btn topbar-btn topbar-user d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu" id="userMenuBtn">' +
       '<span id="topbarAvatar"></span><span class="d-none d-md-inline fs-13 fw-600 text-truncate" style="max-width:130px" id="topbarUserName">Student</span>' +
       '<i class="bi bi-chevron-down fs-12 text-muted"></i></button>' +
       '<ul class="dropdown-menu dropdown-menu-end" style="min-width:220px">' +
@@ -178,7 +181,8 @@
     const sidebar = document.getElementById('sfSidebar');
     const topbar = document.getElementById('sfTopbar');
     if (sidebar) sidebar.innerHTML = buildSidebar(activeId, user);
-    if (topbar) topbar.innerHTML = buildTopbar(title, subtitle);
+    const activeItem = NAV.find((item) => item.id === activeId);
+    if (topbar) topbar.innerHTML = buildTopbar(title, subtitle, activeItem && activeItem.icon);
 
     // Backdrop for mobile
     let backdrop = document.getElementById('sfSidebarBackdrop');

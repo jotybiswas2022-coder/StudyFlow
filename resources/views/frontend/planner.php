@@ -11,31 +11,52 @@
   <link href="assets/css/app.css" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="planner-page">
+
   <div class="app-shell" data-page="planner">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
+
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-calendar2-week"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Shape your <span class="gradient-text">study week</span></h2>
+                <p class="pl-hero-sub mb-0">Pick a day on the calendar, then add or update study blocks.</p>
+              </div>
+            </div>
+            <button class="btn btn-gradient pl-hero-btn" id="newPlanBtn"><i class="bi bi-plus-lg"></i> New Study Plan</button>
+          </div>
+        </section>
 
         <div class="row g-4">
           <!-- Calendar -->
           <div class="col-xl-5">
-            <div class="sf-card">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-calendar3 text-primary"></i><span id="calMonthLabel">Month</span></h3>
-                <div class="d-flex gap-1">
-                  <button class="btn btn-icon btn-sm btn-soft-secondary" id="calPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>
-                  <button class="btn btn-sm btn-soft-secondary" id="calToday">Today</button>
-                  <button class="btn btn-icon btn-sm btn-soft-secondary" id="calNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button>
+            <div class="glass-panel dash-panel h-100">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-primary"><i class="bi bi-calendar3"></i></span>
+                  <div>
+                    <h3 id="calMonthLabel">Month</h3>
+                    <p>Your monthly study calendar</p>
+                  </div>
+                </div>
+                <div class="cal-nav">
+                  <button class="btn btn-icon btn-sm cal-nav-btn" id="calPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>
+                  <button class="btn btn-sm cal-nav-btn cal-today-btn" id="calToday">Today</button>
+                  <button class="btn btn-icon btn-sm cal-nav-btn" id="calNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button>
                 </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <div class="sf-calendar" id="calendarGrid"></div>
-                <div class="d-flex flex-wrap gap-3 mt-3 fs-12 text-muted">
+                <div class="cal-legend">
                   <span><span class="subject-dot me-1" style="background:var(--sf-primary)"></span>Study plan</span>
                   <span><span class="subject-dot me-1" style="background:var(--sf-success)"></span>Completed</span>
-                  <span class="ms-auto">Click a day to see its schedule</span>
+                  <span class="cal-legend-hint"><i class="bi bi-cursor"></i> Click a day to see its schedule</span>
                 </div>
               </div>
             </div>
@@ -43,18 +64,27 @@
 
           <!-- Plans list -->
           <div class="col-xl-7">
-            <div class="sf-card">
-              <div class="sf-card-header">
-                <ul class="nav nav-tabs border-0 flex-wrap" id="planTabs" role="tablist">
-                  <li class="nav-item"><button class="nav-link active" data-tab="day" type="button">Day</button></li>
-                  <li class="nav-item"><button class="nav-link" data-tab="week" type="button">Week</button></li>
-                  <li class="nav-item"><button class="nav-link" data-tab="today" type="button">Today</button></li>
-                  <li class="nav-item"><button class="nav-link" data-tab="upcoming" type="button">Upcoming</button></li>
-                  <li class="nav-item"><button class="nav-link" data-tab="completed" type="button">Completed</button></li>
-                </ul>
-                <button class="btn btn-primary" id="newPlanBtn"><i class="bi bi-plus-lg"></i> New Study Plan</button>
+            <div class="glass-panel dash-panel h-100">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-secondary"><i class="bi bi-list-check"></i></span>
+                  <div>
+                    <h3>Study Plans</h3>
+                    <p>Browse and manage your schedule</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
+                <div class="plan-tabs-wrap mb-3">
+                  <ul class="nav plan-tabs" id="planTabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-tab="day" type="button">Day</button></li>
+                    <li class="nav-item"><button class="nav-link" data-tab="week" type="button">Week</button></li>
+                    <li class="nav-item"><button class="nav-link" data-tab="today" type="button">Today</button></li>
+                    <li class="nav-item"><button class="nav-link" data-tab="upcoming" type="button">Upcoming</button></li>
+                    <li class="nav-item"><button class="nav-link" data-tab="completed" type="button">Completed</button></li>
+                  </ul>
+                </div>
+
                 <div class="sf-toolbar mb-3">
                   <div class="sf-search">
                     <i class="bi bi-search"></i>
@@ -65,7 +95,8 @@
                   </select>
                   <span class="badge rounded-pill bg-soft-primary ms-auto fs-13" id="planCount">0 plans</span>
                 </div>
-                <div class="fw-700 mb-2" id="planListHeading">Schedule</div>
+
+                <div class="plan-list-heading mb-2" id="planListHeading">Schedule</div>
                 <div id="planList"><div id="planLoader"></div></div>
                 <div id="planPagination" class="mt-3"></div>
               </div>
