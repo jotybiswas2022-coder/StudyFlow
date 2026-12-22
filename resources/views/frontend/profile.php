@@ -8,21 +8,34 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/app.css?v=2" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="profile-page">
   <div class="app-shell" data-page="profile">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
+
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-person-circle"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Your <span class="gradient-text">profile</span></h2>
+                <p class="pl-hero-sub mb-0">Manage your personal information and password.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div class="row g-4">
           <!-- Profile summary card -->
           <div class="col-lg-4">
-            <div class="sf-card">
-              <div class="sf-card-body text-center">
+            <div class="glass-panel dash-panel">
+              <div class="dash-panel-body text-center">
                 <div class="d-inline-block position-relative mb-3" id="profileAvatarWrap"></div>
                 <h4 class="fw-800 mb-1" id="profileName">Student</h4>
                 <p class="text-muted fs-14 mb-3" id="profileEmail"></p>
@@ -34,7 +47,7 @@
                 <div class="form-text mt-2">JPG, PNG or WEBP. Maximum 2 MB.</div>
                 <div id="avatarError" class="mt-2"></div>
               </div>
-              <div class="sf-card-body border-top pt-3" style="border-color:var(--sf-border)!important">
+              <div class="dash-panel-body border-top pt-3" style="border-color:var(--sf-border)!important">
                 <div class="list-item py-2"><span class="li-icon bg-soft-primary"><i class="bi bi-calendar-check"></i></span><div><div class="li-title">Member since</div><div class="li-sub" id="profileJoined">—</div></div></div>
                 <div class="list-item py-2"><span class="li-icon bg-soft-success"><i class="bi bi-bullseye"></i></span><div><div class="li-title">Daily study goal</div><div class="li-sub" id="profileGoal">—</div></div></div>
                 <a href="settings" class="btn btn-soft-secondary w-100 mt-3"><i class="bi bi-gear"></i> Open Settings</a>
@@ -44,11 +57,17 @@
 
           <!-- Forms -->
           <div class="col-lg-8">
-            <div class="sf-card mb-4">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-person text-primary"></i>Edit Profile</h3>
+            <div class="glass-panel dash-panel mb-4">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-primary"><i class="bi bi-person"></i></span>
+                  <div>
+                    <h3>Edit Profile</h3>
+                    <p>Update your name and email</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <form id="profileForm" novalidate>
                   <div class="form-alert alert alert-danger d-none" role="alert"></div>
                   <div class="row g-3">
@@ -68,11 +87,17 @@
               </div>
             </div>
 
-            <div class="sf-card">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-shield-lock text-secondary"></i>Change Password</h3>
+            <div class="glass-panel dash-panel">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-secondary"><i class="bi bi-shield-lock"></i></span>
+                  <div>
+                    <h3>Change Password</h3>
+                    <p>Keep your account secure</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <form id="passwordForm" novalidate>
                   <div class="form-alert alert alert-danger d-none" role="alert"></div>
                   <div class="row g-3">
