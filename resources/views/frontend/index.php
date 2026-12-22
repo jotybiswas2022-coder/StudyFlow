@@ -184,6 +184,42 @@
     }
     /* Focus */
     a:focus, button:focus, input:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* Prevent horizontal overflow on mobile */
+    body.landing-page { overflow-x: hidden; }
+    .landing-page .container { padding-left: 16px; padding-right: 16px; }
+    @media (max-width: 600px) {
+      .landing-page .row { margin-left: 0; margin-right: 0; }
+      .landing-page .row > [class*="col-"] { padding-left: 8px; padding-right: 8px; }
+    }
+
+    /* Hover effects */
+    .btn, .tt-controls button, .benefit-toggle button, .landing-nav .nav-link { transition: transform .15s ease, box-shadow .15s ease, color .15s ease, background .15s ease; }
+    .btn:hover, .tt-controls button:hover, .benefit-toggle button:hover { transform: translateY(-1px); }
+    .btn-primary:hover, .landing-nav .btn-primary:hover { box-shadow: 0 6px 14px rgba(99,102,241,.35); }
+    .feature-visual, .compact-card, .benefit-col, .dash-preview, .timetable { transition: transform .2s ease, box-shadow .2s ease; }
+    .feature-visual:hover, .compact-card:hover, .benefit-col:hover, .dash-preview:hover, .timetable:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+    .tt-task { transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease; }
+    .tt-task:hover { transform: scale(1.03); box-shadow: 0 2px 6px rgba(15,23,42,.15); }
+    .benefit-block { transition: transform .3s ease, opacity .3s ease, filter .2s ease; cursor: pointer; }
+    .benefit-block:hover { transform: scale(1.06); filter: brightness(1.1); }
+    .compact-card .icon { transition: transform .2s ease; }
+    .compact-card:hover .icon { transform: scale(1.1) rotate(-4deg); }
+    .landing-nav .nav-link:hover { color: var(--primary); }
+    .landing-footer a { transition: color .15s ease; }
+
+    /* Live pulse on now line */
+    @keyframes nowPulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+    .tt-now { animation: nowPulse 1.8s ease-in-out infinite; }
+
+    /* Mobile: show only today's column */
+    @media (max-width: 600px) {
+      .tt-day:not(.today) { display: none; }
+      .tt-cell:not(.today-col) { display: none; }
+      .tt-grid { grid-template-columns: 40px 1fr; }
+      .tt-now { left: 40px !important; width: 100% !important; }
+      .hero h1 { font-size: 26px; }
+    }
   </style>
 </head>
 <body class="landing-page">
@@ -509,13 +545,14 @@
     hours.forEach(h => {
       const hl = document.createElement('div'); hl.className='tt-hour'; hl.textContent = h + ':00'; grid.appendChild(hl);
       for (let d=0; d<7; d++) {
-        const cell = document.createElement('div'); cell.className='tt-cell'; cell.dataset.day=d; cell.dataset.hour=h; grid.appendChild(cell);
+        const cell = document.createElement('div'); cell.className='tt-cell'; cell.dataset.day=d; cell.dataset.hour=h; if (d === todayIdx) cell.classList.add('today-col'); grid.appendChild(cell);
       }
     });
     // place tasks
     const taskEls = [];
     tasks.forEach((t,i) => {
       const cell = grid.querySelector(`.tt-cell[data-day="${t.day}"][data-hour="${t.hour}"]`);
+      if (cell) cell.classList.add('today-col');
       if (!cell) return;
       const el = document.createElement('div');
       el.className = 'tt-task';
@@ -662,19 +699,18 @@
     // Benefits toggle
     const messyBlocks = document.querySelectorAll('#messyCol .benefit-block');
     const plannedBlocks = document.querySelectorAll('#plannedCol .benefit-block');
-    // initial: show messy fully, planned faded
-    plannedBlocks.forEach(b => { b.style.opacity = '.35'; });
+    plannedBlocks.forEach(b => { b.style.opacity = '0'; b.style.transform = 'translateX(24px)'; });
     document.querySelectorAll('.benefit-toggle button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.benefit-toggle button').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const view = btn.dataset.view;
         if (view === 'messy') {
-          messyBlocks.forEach(b => { b.style.opacity='1'; b.style.transform='translate(0,0)'; });
-          plannedBlocks.forEach(b => { b.style.opacity='.35'; });
+          messyBlocks.forEach(b => { b.style.opacity='1'; b.style.transform='translateX(0)'; });
+          plannedBlocks.forEach(b => { b.style.opacity='0'; b.style.transform='translateX(24px)'; });
         } else {
-          messyBlocks.forEach(b => { b.style.opacity='.35'; });
-          plannedBlocks.forEach((b,i) => { b.style.opacity='1'; b.style.transform='translate(0,0)'; });
+          messyBlocks.forEach(b => { b.style.opacity='0'; b.style.transform='translateX(-24px)'; });
+          plannedBlocks.forEach(b => { b.style.opacity='1'; b.style.transform='translateX(0)'; });
         }
       });
     });
