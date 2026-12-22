@@ -643,7 +643,8 @@ body.dash-page,
 body.planner-page,
 body.assignments-page,
 body.exams-page,
-body.subjects-page {
+body.subjects-page,
+body.notes-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .20), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -656,7 +657,8 @@ body.subjects-page {
 [data-bs-theme="dark"] body.planner-page,
 [data-bs-theme="dark"] body.assignments-page,
 [data-bs-theme="dark"] body.exams-page,
-[data-bs-theme="dark"] body.subjects-page {
+[data-bs-theme="dark"] body.subjects-page,
+[data-bs-theme="dark"] body.notes-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .16), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -696,7 +698,8 @@ body.subjects-page {
 .planner-page .glass-panel,
 .assignments-page .glass-panel,
 .exams-page .glass-panel,
-.subjects-page .glass-panel {
+.subjects-page .glass-panel,
+.notes-page .glass-panel {
   position: relative;
   background: linear-gradient(135deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .44));
   border: 1px solid rgba(255, 255, 255, .78);
@@ -713,7 +716,8 @@ body.subjects-page {
 [data-bs-theme="dark"] .planner-page .glass-panel,
 [data-bs-theme="dark"] .assignments-page .glass-panel,
 [data-bs-theme="dark"] .exams-page .glass-panel,
-[data-bs-theme="dark"] .subjects-page .glass-panel {
+[data-bs-theme="dark"] .subjects-page .glass-panel,
+[data-bs-theme="dark"] .notes-page .glass-panel {
   background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46));
   border-color: rgba(148, 163, 184, .18);
   box-shadow:
@@ -1405,5 +1409,97 @@ body.subjects-page {
   .subjects-page #subjectGrid .stat-icon { width: 44px; height: 44px; font-size: 1.08rem; border-radius: 12px; }
   .subjects-page #subjectGrid .sf-card-body h5 { font-size: .94rem; }
 }
+
+/* ==========================================================================
+   Notes page: Aqua Glass (no water waves)
+   ========================================================================== */
+.notes-page .dash-content { padding: 1.75rem 1.75rem 2.75rem; }
+
+/* Search + filters panel */
+.notes-page .notes-search-panel { padding: .85rem 1.1rem; }
+.notes-page .sf-search { max-width: 420px; }
+.notes-page .sf-search i { color: var(--sf-primary); }
+.notes-page .sf-search .form-control {
+  background-color: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px;
+  font-size: .86rem; font-weight: 600;
+  box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.notes-page .sf-search .form-control:focus { background-color: rgba(255, 255, 255, .9); border-color: rgba(var(--sf-primary-rgb), .55); box-shadow: 0 0 0 .2rem rgba(var(--sf-primary-rgb), .15); }
+[data-bs-theme="dark"] .notes-page .sf-search .form-control { background-color: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+[data-bs-theme="dark"] .notes-page .sf-search .form-control:focus { background-color: rgba(148, 163, 184, .16); }
+.notes-page .notes-search-panel .form-select {
+  background-color: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px;
+  font-size: .84rem; font-weight: 600; max-width: 200px;
+  box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.notes-page .notes-search-panel .form-select:focus { background-color: rgba(255, 255, 255, .9); border-color: rgba(var(--sf-primary-rgb), .55); box-shadow: 0 0 0 .2rem rgba(var(--sf-primary-rgb), .15); }
+[data-bs-theme="dark"] .notes-page .notes-search-panel .form-select { background-color: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+[data-bs-theme="dark"] .notes-page .notes-search-panel .form-select:focus { background-color: rgba(148, 163, 184, .16); }
+.notes-page .notes-pinned-check { display: inline-flex; align-items: center; gap: .45rem; padding: .48rem .85rem; border-radius: 999px; background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.notes-page .notes-pinned-check .form-check-input { margin: 0; float: none; cursor: pointer; }
+.notes-page .notes-pinned-check .form-check-label { cursor: pointer; }
+[data-bs-theme="dark"] .notes-page .notes-pinned-check { background: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.notes-page #noteCount { padding: .48rem .95rem; font-weight: 800; background: linear-gradient(135deg, rgba(var(--sf-primary-rgb), .16), rgba(var(--sf-secondary-rgb), .14)); color: var(--sf-primary-dark); border: 1px solid rgba(var(--sf-primary-rgb), .25); white-space: nowrap; }
+[data-bs-theme="dark"] .notes-page #noteCount { color: #C7D2FE; background: rgba(var(--sf-primary-rgb), .18); }
+
+/* Note cards (rendered by notes.js) */
+.notes-page #notesGrid > div > .sf-card {
+  position: relative; overflow: hidden; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .46));
+  border: 1px solid rgba(255, 255, 255, .80); border-bottom: 1px solid rgba(255, 255, 255, .80);
+  box-shadow: 0 22px 45px -26px rgba(79, 70, 229, .38), 0 10px 26px rgba(15, 23, 42, .07), inset 0 1px 0 rgba(255, 255, 255, .9);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.notes-page #notesGrid > div > .sf-card:hover { transform: translateY(-4px); box-shadow: 0 28px 50px -26px rgba(var(--sf-primary-rgb), .5), 0 12px 28px rgba(15, 23, 42, .1), inset 0 1px 0 rgba(255, 255, 255, .9); }
+.notes-page #notesGrid > div > .sf-card.note-card { padding: 1.1rem 1.2rem; height: 100%; display: flex; flex-direction: column; cursor: pointer; position: relative; }
+[data-bs-theme="dark"] .notes-page #notesGrid > div > .sf-card { background: linear-gradient(135deg, rgba(30, 41, 74, .70), rgba(17, 26, 46, .48)); border-color: rgba(148, 163, 184, .18); box-shadow: 0 22px 45px -26px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .05); }
+[data-bs-theme="dark"] .notes-page #notesGrid > div > .sf-card:hover { box-shadow: 0 28px 50px -26px rgba(var(--sf-primary-rgb), .45), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.notes-page #notesGrid .note-card .note-title { font-weight: 800; font-size: .98rem; margin-bottom: .35rem; padding-right: 2.1rem; letter-spacing: -.01em; }
+.notes-page #notesGrid .note-card .note-excerpt { font-size: .82rem; line-height: 1.6; }
+.notes-page #notesGrid .note-card .pin-btn {
+  position: absolute; top: .6rem; right: .6rem; border: none; background: rgba(255, 255, 255, .75); color: var(--sf-muted);
+  font-size: 1rem; padding: .32rem .42rem; border-radius: 10px; box-shadow: 0 6px 14px -10px rgba(15, 23, 42, .4);
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.notes-page #notesGrid .note-card .pin-btn:hover { background: rgba(255, 255, 255, .95); color: var(--sf-primary); transform: scale(1.06); }
+.notes-page #notesGrid .note-card .pin-btn.pinned { background: linear-gradient(135deg, rgba(245, 158, 11, .18), rgba(245, 158, 11, .12)); color: #D97706; }
+[data-bs-theme="dark"] .notes-page #notesGrid .note-card .pin-btn { background: rgba(148, 163, 184, .12); color: var(--sf-muted); }
+[data-bs-theme="dark"] .notes-page #notesGrid .note-card .pin-btn:hover { background: rgba(148, 163, 184, .22); color: #C7D2FE; }
+[data-bs-theme="dark"] .notes-page #notesGrid .note-card .pin-btn.pinned { color: #FBBF24; }
+.notes-page #notesGrid .note-card .subject-chip { margin-bottom: 2px; }
+.notes-page #notesGrid .note-card > div.border-top { border-color: rgba(255, 255, 255, .72) !important; margin-top: .7rem; padding-top: .65rem; }
+[data-bs-theme="dark"] .notes-page #notesGrid .note-card > div.border-top { border-color: rgba(148, 163, 184, .16) !important; }
+.notes-page #notesGrid .note-card > div.border-top .btn-icon.btn-sm { width: 30px; height: 30px; border-radius: 9px; }
+.notes-page #notesGrid > .col-12 > .sf-card { border-radius: 20px; padding: .25rem; background: linear-gradient(135deg, rgba(255, 255, 255, .74), rgba(255, 255, 255, .44)); border: 1px solid rgba(255, 255, 255, .80); box-shadow: 0 22px 45px -26px rgba(79, 70, 229, .32), inset 0 1px 0 rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+[data-bs-theme="dark"] .notes-page #notesGrid > .col-12 > .sf-card { background: linear-gradient(135deg, rgba(30, 41, 74, .70), rgba(17, 26, 46, .48)); border-color: rgba(148, 163, 184, .18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+
+/* Modals */
+.notes-page .modal-content { border-radius: 22px; border: 1px solid rgba(255, 255, 255, .8); background: linear-gradient(140deg, rgba(255, 255, 255, .97), rgba(244, 247, 255, .94)); box-shadow: 0 30px 70px -30px rgba(15, 23, 42, .5); }
+[data-bs-theme="dark"] .notes-page .modal-content { background: linear-gradient(140deg, rgba(23, 33, 60, .98), rgba(15, 23, 42, .96)); border-color: rgba(148, 163, 184, .18); }
+.notes-page .modal-header { background: linear-gradient(135deg, rgba(var(--sf-primary-rgb), .10), rgba(var(--sf-secondary-rgb), .07)); border-radius: 22px 22px 0 0; }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .notes-page .dash-content { padding: 1.25rem 1.1rem 2.25rem; }
+}
+@media (max-width: 767.98px) {
+  .notes-page .notes-search-panel { padding: .7rem .85rem; }
+  .notes-page .sf-search { max-width: none; flex: 1 1 100%; }
+  .notes-page .notes-search-panel .form-select { max-width: none; flex: 1 1 100%; }
+  .notes-page .notes-pinned-check { flex: 1 1 auto; justify-content: center; }
+  .notes-page #noteCount { margin-left: auto; }
+}
+@media (max-width: 575.98px) {
+  .notes-page .dash-content { padding: .9rem .8rem 2rem; }
+  .notes-page .notes-search-panel { padding: .65rem .8rem; }
+  .notes-page #notesGrid { --bs-gutter-y: 1rem; }
+  .notes-page #notesGrid > div > .sf-card.note-card { padding: 1rem 1.05rem; }
+  .notes-page #notesGrid .note-card .note-title { font-size: .94rem; }
+  .notes-page #notesGrid .note-card .note-excerpt { font-size: .78rem; }
+  .notes-page #noteCount { font-size: .72rem; padding: .36rem .7rem; }
+  .notes-page .notes-pinned-check { justify-content: center; }
+}
+
 
 

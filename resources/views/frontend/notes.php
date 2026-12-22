@@ -11,33 +11,44 @@
   <link href="assets/css/app.css" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="notes-page">
   <div class="app-shell" data-page="notes">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
 
-        <div class="sf-card mb-4">
-          <div class="sf-card-body d-flex flex-wrap gap-3 align-items-center justify-content-between">
-            <div class="sf-toolbar flex-grow-1">
-              <div class="sf-search">
-                <i class="bi bi-search"></i>
-                <input type="search" class="form-control" id="noteSearch" placeholder="Search notes by title or content…" aria-label="Search notes">
-              </div>
-              <select class="form-select" id="noteSubjectFilter" style="max-width:200px" aria-label="Filter by subject"><option value="">All subjects</option></select>
-              <div class="form-check m-0">
-                <input class="form-check-input" type="checkbox" id="notePinnedOnly">
-                <label class="form-check-label fs-13 fw-600" for="notePinnedOnly"><i class="bi bi-pin-angle me-1"></i>Pinned only</label>
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-sticky"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Capture every <span class="gradient-text">idea</span></h2>
+                <p class="pl-hero-sub mb-0">Keep formulas, summaries and key points organized by subject.</p>
               </div>
             </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge rounded-pill bg-soft-primary fs-13" id="noteCount">0 notes</span>
-              <button class="btn btn-primary" id="newNoteBtn"><i class="bi bi-plus-lg"></i> New Note</button>
-            </div>
+            <button class="btn btn-gradient pl-hero-btn" id="newNoteBtn"><i class="bi bi-plus-lg"></i> New Note</button>
           </div>
-        </div>
+        </section>
 
+        <!-- Search + filters -->
+        <section class="glass-panel notes-search-panel mb-4">
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="sf-search flex-grow-1">
+              <i class="bi bi-search"></i>
+              <input type="search" class="form-control" id="noteSearch" placeholder="Search notes by title or content…" aria-label="Search notes">
+            </div>
+            <select class="form-select" id="noteSubjectFilter" style="max-width:200px" aria-label="Filter by subject"><option value="">All subjects</option></select>
+            <div class="form-check notes-pinned-check m-0">
+              <input class="form-check-input" type="checkbox" id="notePinnedOnly">
+              <label class="form-check-label fs-13 fw-600" for="notePinnedOnly"><i class="bi bi-pin-angle me-1"></i>Pinned only</label>
+            </div>
+            <span class="badge rounded-pill bg-soft-primary fs-13" id="noteCount">0 notes</span>
+          </div>
+        </section>
+
+        <!-- Notes grid (rendered by notes.js) -->
         <div class="row g-4" id="notesGrid"></div>
         <div id="notesPagination" class="mt-4"></div>
 
