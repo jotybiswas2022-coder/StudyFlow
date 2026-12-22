@@ -8,20 +8,33 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/app.css?v=2" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="settings-page">
   <div class="app-shell" data-page="settings">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
+
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-gear-wide-connected"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Your <span class="gradient-text">settings</span></h2>
+                <p class="pl-hero-sub mb-0">Personalise StudyFlow to fit your study habits.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <div class="row g-4">
           <!-- Settings nav -->
           <div class="col-lg-3">
-            <div class="sf-card sf-card-body p-3">
+            <div class="glass-panel dash-panel p-3">
               <div class="settings-nav nav flex-column gap-1">
                 <a class="nav-link active" href="#appearance"><i class="bi bi-palette"></i> Appearance</a>
                 <a class="nav-link" href="#goal"><i class="bi bi-bullseye"></i> Daily Study Goal</a>
@@ -34,16 +47,22 @@
           <!-- Sections -->
           <div class="col-lg-9">
             <!-- Appearance -->
-            <div class="sf-card mb-4" id="appearance">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-palette text-primary"></i>Appearance</h3>
+            <div class="glass-panel dash-panel mb-4" id="appearance">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-primary"><i class="bi bi-palette"></i></span>
+                  <div>
+                    <h3>Appearance</h3>
+                    <p>Saved to your account</p>
+                  </div>
+                </div>
                 <span class="fs-12 text-muted">Saved to your account</span>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <p class="text-muted fs-14 mb-3">Choose how StudyFlow looks on this device. Your choice is saved to your student account.</p>
                 <div class="row g-3">
                   <div class="col-sm-6">
-                    <button type="button" class="theme-option sf-card w-100 p-3 text-start" data-theme-choice="light">
+                    <button type="button" class="theme-option glass-panel w-100 p-3 text-start" data-theme-choice="light">
                       <div class="d-flex align-items-center justify-content-between mb-2">
                         <span class="fw-700"><i class="bi bi-sun me-2"></i>Light</span>
                         <i class="bi bi-check-circle-fill theme-check text-primary"></i>
@@ -60,7 +79,7 @@
                     </button>
                   </div>
                   <div class="col-sm-6">
-                    <button type="button" class="theme-option sf-card w-100 p-3 text-start" data-theme-choice="dark">
+                    <button type="button" class="theme-option glass-panel w-100 p-3 text-start" data-theme-choice="dark">
                       <div class="d-flex align-items-center justify-content-between mb-2">
                         <span class="fw-700"><i class="bi bi-moon-stars me-2"></i>Dark</span>
                         <i class="bi bi-check-circle-fill theme-check text-primary"></i>
@@ -81,11 +100,17 @@
             </div>
 
             <!-- Daily goal -->
-            <div class="sf-card mb-4" id="goal">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-bullseye text-success"></i>Daily Study Goal</h3>
+            <div class="glass-panel dash-panel mb-4" id="goal">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-success"><i class="bi bi-bullseye"></i></span>
+                  <div>
+                    <h3>Daily Study Goal</h3>
+                    <p>Minutes per day</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <form id="goalForm" novalidate>
                   <div class="form-alert alert alert-danger d-none" role="alert"></div>
                   <label class="form-label" for="goalMinutes">Minutes of focused study per day</label>
@@ -107,11 +132,17 @@
             </div>
 
             <!-- Notifications -->
-            <div class="sf-card mb-4" id="notifications">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-bell text-warning"></i>Notification Preferences</h3>
+            <div class="glass-panel dash-panel mb-4" id="notifications">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-warning"><i class="bi bi-bell"></i></span>
+                  <div>
+                    <h3>Notification Preferences</h3>
+                    <p>Choose what to be reminded about</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <form id="notifPrefsForm" novalidate>
                   <div class="form-alert alert alert-danger d-none" role="alert"></div>
                   <div class="d-grid gap-3">
@@ -142,11 +173,17 @@
             </div>
 
             <!-- Account -->
-            <div class="sf-card" id="account">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-person-gear text-secondary"></i>Account</h3>
+            <div class="glass-panel dash-panel" id="account">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-secondary"><i class="bi bi-person-gear"></i></span>
+                  <div>
+                    <h3>Account</h3>
+                    <p>Your account details</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <div class="list-item py-2">
                   <span class="li-icon bg-soft-primary"><i class="bi bi-person"></i></span>
                   <div class="min-w-0 flex-grow-1"><div class="li-title">Name</div><div class="li-sub" id="accName">—</div></div>

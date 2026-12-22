@@ -647,7 +647,8 @@ body.subjects-page,
 body.notes-page,
 body.pomodoro-page,
 body.analytics-page,
-body.profile-page {
+body.profile-page,
+body.settings-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .20), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -664,7 +665,8 @@ body.profile-page {
 [data-bs-theme="dark"] body.notes-page,
 [data-bs-theme="dark"] body.pomodoro-page,
 [data-bs-theme="dark"] body.analytics-page,
-[data-bs-theme="dark"] body.profile-page {
+[data-bs-theme="dark"] body.profile-page,
+[data-bs-theme="dark"] body.settings-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .16), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -708,7 +710,8 @@ body.profile-page {
 .notes-page .glass-panel,
 .pomodoro-page .glass-panel,
 .analytics-page .glass-panel,
-.profile-page .glass-panel {
+.profile-page .glass-panel,
+.settings-page .glass-panel {
   position: relative;
   background: linear-gradient(135deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .44));
   border: 1px solid rgba(255, 255, 255, .78);
@@ -729,7 +732,8 @@ body.profile-page {
 [data-bs-theme="dark"] .notes-page .glass-panel,
 [data-bs-theme="dark"] .pomodoro-page .glass-panel,
 [data-bs-theme="dark"] .analytics-page .glass-panel,
-[data-bs-theme="dark"] .profile-page .glass-panel {
+[data-bs-theme="dark"] .profile-page .glass-panel,
+[data-bs-theme="dark"] .settings-page .glass-panel {
   background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46));
   border-color: rgba(148, 163, 184, .18);
   box-shadow:
@@ -1686,4 +1690,41 @@ body.profile-page {
 @media (max-width: 575.98px) {
   .profile-page .dash-content { padding: .9rem .8rem 2rem; }
   .profile-page .dash-panel-body { padding: .9rem 1rem 1rem; }
+}
+
+/* ==========================================================================
+   Settings page: Aqua Glass (no water waves)
+   ========================================================================== */
+.settings-page .dash-content { padding: 1.75rem 1.75rem 2.75rem; }
+
+/* Settings nav */
+.settings-page .settings-nav .nav-link { border-radius: 14px; padding: .6rem .85rem; font-weight: 700; font-size: .84rem; color: var(--sf-muted); transition: all var(--sf-transition); display: flex; align-items: center; gap: .6rem; }
+.settings-page .settings-nav .nav-link i { font-size: 1rem; }
+.settings-page .settings-nav .nav-link.active { background: linear-gradient(135deg, var(--sf-primary), var(--sf-secondary)); color: #fff; box-shadow: 0 10px 20px -10px rgba(var(--sf-primary-rgb), .5); }
+.settings-page .settings-nav .nav-link:hover:not(.active) { background: rgba(255, 255, 255, .55); color: var(--sf-text); }
+
+/* Theme option cards */
+.settings-page .theme-option { border-radius: 18px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.settings-page .theme-option:hover { transform: translateY(-2px); }
+.settings-page .theme-check { font-size: 1.05rem; }
+
+/* Form controls */
+.settings-page .dash-panel-body .form-control { background-color: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85); border-radius: 14px; font-size: .88rem; font-weight: 600; box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.settings-page .dash-panel-body .form-control:focus { background-color: rgba(255, 255, 255, .9); border-color: rgba(var(--sf-primary-rgb), .55); box-shadow: 0 0 0 .2rem rgba(var(--sf-primary-rgb), .15); }
+[data-bs-theme="dark"] .settings-page .dash-panel-body .form-control { background-color: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.settings-page .form-range { accent-color: var(--sf-primary); }
+.settings-page .form-check-input { cursor: pointer; }
+.settings-page .form-check-input:checked { background-color: var(--sf-primary); border-color: var(--sf-primary); }
+
+/* List items */
+.settings-page .list-item { align-items: center; gap: .75rem; padding: .55rem .6rem; margin-bottom: .25rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .72); background: rgba(255, 255, 255, .46); box-shadow: 0 10px 24px -22px rgba(15, 23, 42, .45), inset 0 1px 0 rgba(255, 255, 255, .8); }
+[data-bs-theme="dark"] .settings-page .list-item { background: rgba(148, 163, 184, .07); border-color: rgba(148, 163, 184, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .settings-page .dash-content { padding: 1.25rem 1.1rem 2.25rem; }
+}
+@media (max-width: 575.98px) {
+  .settings-page .dash-content { padding: .9rem .8rem 2rem; }
+  .settings-page .dash-panel-body { padding: .9rem 1rem 1rem; }
 }
