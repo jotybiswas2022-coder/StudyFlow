@@ -11,16 +11,41 @@
   <link href="assets/css/app.css" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="assignments-page">
   <div class="app-shell" data-page="assignments">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
 
-        <div class="sf-card">
-          <div class="sf-card-header">
-            <div class="sf-toolbar flex-grow-1">
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-journal-text"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Stay on top of every <span class="gradient-text">deadline</span></h2>
+                <p class="pl-hero-sub mb-0">Track tasks, due dates and priorities in one clear view.</p>
+              </div>
+            </div>
+            <button class="btn btn-gradient pl-hero-btn" id="newAsgBtn"><i class="bi bi-plus-lg"></i> Add Assignment</button>
+          </div>
+        </section>
+
+        <!-- Assignments panel -->
+        <section class="glass-panel dash-panel">
+          <div class="dash-panel-head">
+            <div class="dash-panel-title">
+              <span class="dp-icon tone-primary"><i class="bi bi-funnel"></i></span>
+              <div>
+                <h3>All Assignments</h3>
+                <p>Filter, sort and manage your tasks</p>
+              </div>
+            </div>
+          </div>
+          <div class="dash-panel-body">
+
+            <div class="sf-toolbar asg-toolbar mb-3">
               <div class="sf-search">
                 <i class="bi bi-search"></i>
                 <input type="search" class="form-control" id="asgSearch" placeholder="Search assignments…" aria-label="Search assignments">
@@ -38,27 +63,26 @@
                 <option value="in_progress">In Progress</option>
                 <option value="completed">Completed</option>
               </select>
-              <select class="form-select" id="asgSort" style="max-width:180px" aria-label="Sort assignments">
+              <select class="form-select" id="asgSort" style="max-width:200px" aria-label="Sort assignments">
                 <option value="due_date_asc">Deadline: soonest first</option>
                 <option value="due_date_desc">Deadline: latest first</option>
                 <option value="priority">Priority: high first</option>
                 <option value="created_at_desc">Newest first</option>
                 <option value="title_asc">Title: A–Z</option>
               </select>
-              <div class="form-check m-0">
+              <div class="form-check asg-overdue-check m-0">
                 <input class="form-check-input" type="checkbox" id="asgOverdue">
                 <label class="form-check-label fs-13 fw-600" for="asgOverdue">Overdue only</label>
               </div>
-              <button class="btn btn-soft-secondary btn-sm" id="asgClear" type="button" title="Clear filters"><i class="bi bi-x-circle"></i> Clear</button>
+              <button class="btn btn-soft-secondary btn-sm asg-clear-btn" id="asgClear" type="button" title="Clear filters"><i class="bi bi-x-circle"></i> Clear</button>
             </div>
-            <button class="btn btn-primary" id="newAsgBtn"><i class="bi bi-plus-lg"></i> Add Assignment</button>
-          </div>
-          <div class="sf-card-body">
-            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-              <span class="fs-13 text-muted" id="asgSummary">Loading…</span>
+
+            <div class="asg-summary-row mb-3">
+              <span id="asgSummary">Loading…</span>
             </div>
-            <div class="sf-table-wrap">
-              <table class="table table-hover align-middle">
+
+            <div class="sf-table-wrap asg-table-wrap">
+              <table class="table table-hover align-middle asg-table">
                 <thead>
                   <tr>
                     <th>Assignment</th>
@@ -73,9 +97,9 @@
                 </tbody>
               </table>
             </div>
-            <div id="asgPagination" class="mt-4"></div>
+            <div id="asgPagination" class="mt-3"></div>
           </div>
-        </div>
+        </section>
 
       </main>
     </div>

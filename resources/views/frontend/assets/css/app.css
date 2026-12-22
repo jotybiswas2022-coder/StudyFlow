@@ -640,7 +640,8 @@ tr.overdue-row td:first-child { box-shadow: inset 3px 0 0 var(--sf-danger); }
    Dashboard upgrade: Aurora Aqua Glass (water + glass effect)
    ========================================================================== */
 body.dash-page,
-body.planner-page {
+body.planner-page,
+body.assignments-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .20), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -650,7 +651,8 @@ body.planner-page {
   overflow-x: hidden;
 }
 [data-bs-theme="dark"] body.dash-page,
-[data-bs-theme="dark"] body.planner-page {
+[data-bs-theme="dark"] body.planner-page,
+[data-bs-theme="dark"] body.assignments-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .16), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -1067,5 +1069,120 @@ body.planner-page {
   .planner-page #planList .list-item .li-sub { font-size: .72rem; }
   .planner-page #planList .list-item > .d-flex.gap-1 { gap: .25rem !important; }
   .planner-page #planList .list-item > .d-flex.gap-1 .btn-icon.btn-sm { width: 30px; height: 30px; border-radius: 9px; }
+}
+
+/* ==========================================================================
+   Assignments page: Aqua Glass (no water waves)
+   ========================================================================== */
+.assignments-page .dash-content { padding: 1.75rem 1.75rem 2.75rem; }
+
+/* Filter toolbar */
+.assignments-page .asg-toolbar { gap: .6rem; align-items: center; }
+.assignments-page .sf-search { flex: 1 1 220px; max-width: 340px; }
+.assignments-page .sf-search i { color: var(--sf-primary); }
+.assignments-page .asg-toolbar .form-control,
+.assignments-page .asg-toolbar .form-select {
+  background-color: rgba(255, 255, 255, .60); border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px;
+  font-size: .84rem; font-weight: 600;
+  box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.assignments-page .asg-toolbar .form-control:focus,
+.assignments-page .asg-toolbar .form-select:focus { background-color: rgba(255, 255, 255, .9); border-color: rgba(var(--sf-primary-rgb), .55); box-shadow: 0 0 0 .2rem rgba(var(--sf-primary-rgb), .15); }
+[data-bs-theme="dark"] .assignments-page .asg-toolbar .form-control,
+[data-bs-theme="dark"] .assignments-page .asg-toolbar .form-select { background-color: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+[data-bs-theme="dark"] .assignments-page .asg-toolbar .form-control:focus,
+[data-bs-theme="dark"] .assignments-page .asg-toolbar .form-select:focus { background-color: rgba(148, 163, 184, .16); }
+.assignments-page .asg-overdue-check { display: inline-flex; align-items: center; gap: .45rem; padding: .48rem .85rem; border-radius: 999px; background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.assignments-page .asg-overdue-check .form-check-input { margin: 0; float: none; cursor: pointer; }
+.assignments-page .asg-overdue-check .form-check-label { cursor: pointer; }
+[data-bs-theme="dark"] .assignments-page .asg-overdue-check { background: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.assignments-page .asg-clear-btn { border-radius: 999px; padding: .48rem .9rem; font-weight: 700; }
+
+/* Summary chip */
+.asg-summary-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.assignments-page #asgSummary { display: inline-flex; align-items: center; gap: .3rem; padding: .4rem .85rem; border-radius: 999px; background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .82); box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .35); font-size: .77rem; font-weight: 600; color: var(--sf-muted); }
+.assignments-page #asgSummary i { color: var(--sf-primary); }
+.assignments-page #asgSummary .overdue-text { color: var(--sf-danger); font-weight: 800; }
+[data-bs-theme="dark"] .assignments-page #asgSummary { background: rgba(148, 163, 184, .09); border-color: rgba(148, 163, 184, .18); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+
+/* Table as glass rows (desktop) */
+.assignments-page .asg-table-wrap { overflow-x: auto; padding-bottom: 6px; }
+.assignments-page .asg-table { border-collapse: separate; border-spacing: 0 8px; margin-top: -8px; min-width: 660px; }
+.assignments-page .asg-table thead th { background: rgba(255, 255, 255, .5); border: none; color: var(--sf-muted); font-size: .68rem; letter-spacing: .08em; padding: .65rem .95rem; }
+.assignments-page .asg-table thead th:first-child { border-radius: 12px 0 0 12px; }
+.assignments-page .asg-table thead th:last-child { border-radius: 0 12px 12px 0; }
+[data-bs-theme="dark"] .assignments-page .asg-table thead th { background: rgba(148, 163, 184, .10); }
+.assignments-page #asgTableBody tr { background: transparent; }
+.assignments-page #asgTableBody td {
+  background: rgba(255, 255, 255, .48); border: none; border-top: 1px solid rgba(255, 255, 255, .72); border-bottom: 1px solid rgba(255, 255, 255, .72);
+  padding: .95rem 1rem; vertical-align: middle;
+  box-shadow: 0 10px 24px -24px rgba(15, 23, 42, .45);
+  transition: background .2s ease;
+}
+.assignments-page #asgTableBody td:first-child { border-left: 1px solid rgba(255, 255, 255, .72); border-radius: 14px 0 0 14px; }
+.assignments-page #asgTableBody td:last-child { border-right: 1px solid rgba(255, 255, 255, .72); border-radius: 0 14px 14px 0; }
+.assignments-page #asgTableBody tr:hover td { background: rgba(255, 255, 255, .74); }
+[data-bs-theme="dark"] .assignments-page #asgTableBody td { background: rgba(148, 163, 184, .07); border-color: rgba(148, 163, 184, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+[data-bs-theme="dark"] .assignments-page #asgTableBody tr:hover td { background: rgba(148, 163, 184, .12); }
+.assignments-page #asgTableBody td[colspan] { border-radius: 14px !important; border: 1px solid rgba(255, 255, 255, .72) !important; background: rgba(255, 255, 255, .42) !important; text-align: center; }
+[data-bs-theme="dark"] .assignments-page #asgTableBody td[colspan] { border-color: rgba(148, 163, 184, .16) !important; background: rgba(148, 163, 184, .06) !important; }
+.assignments-page tr.overdue-row td { background: rgba(255, 238, 238, .62) !important; border-color: rgba(239, 68, 68, .22) !important; }
+.assignments-page tr.overdue-row:hover td { background: rgba(255, 238, 238, .85) !important; }
+[data-bs-theme="dark"] .assignments-page tr.overdue-row td { background: rgba(239, 68, 68, .10) !important; border-color: rgba(239, 68, 68, .25) !important; }
+.assignments-page tr.overdue-row td:first-child { box-shadow: inset 4px 0 0 var(--sf-danger), 0 10px 24px -24px rgba(15, 23, 42, .45); }
+.assignments-page .asg-table .subject-chip { margin-top: 4px; }
+.assignments-page #asgTableBody .btn-icon.btn-sm { width: 32px; height: 32px; border-radius: 9px; }
+
+/* Pagination + modals (match the planner glass style) */
+.assignments-page .pagination .page-link { background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); color: var(--sf-text); border-radius: 999px !important; box-shadow: 0 6px 14px -12px rgba(15, 23, 42, .4); }
+.assignments-page .pagination .page-item.active .page-link { background: linear-gradient(135deg, var(--sf-primary), var(--sf-secondary)); border-color: transparent; color: #fff; }
+[data-bs-theme="dark"] .assignments-page .pagination .page-link { background: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); color: var(--sf-text); }
+.assignments-page .modal-content { border-radius: 22px; border: 1px solid rgba(255, 255, 255, .8); background: linear-gradient(140deg, rgba(255, 255, 255, .97), rgba(244, 247, 255, .94)); box-shadow: 0 30px 70px -30px rgba(15, 23, 42, .5); }
+[data-bs-theme="dark"] .assignments-page .modal-content { background: linear-gradient(140deg, rgba(23, 33, 60, .98), rgba(15, 23, 42, .96)); border-color: rgba(148, 163, 184, .18); }
+.assignments-page .modal-header { background: linear-gradient(135deg, rgba(var(--sf-primary-rgb), .10), rgba(var(--sf-secondary-rgb), .07)); border-radius: 22px 22px 0 0; }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .assignments-page .dash-content { padding: 1.25rem 1.1rem 2.25rem; }
+}
+@media (max-width: 767.98px) {
+  .assignments-page .dash-panel-body { padding: .3rem 1.05rem 1.05rem; }
+  /* Table becomes stacked glass cards */
+  .assignments-page .asg-table-wrap { overflow: visible; }
+  .assignments-page .asg-table { display: block; border-spacing: 0; margin-top: 0; min-width: 0; }
+  .assignments-page .asg-table thead { display: none; }
+  .assignments-page .asg-table tbody { display: block; }
+  .assignments-page #asgTableBody tr {
+    display: block; margin-bottom: .7rem; padding: .8rem .9rem; border-radius: 16px;
+    background: rgba(255, 255, 255, .5); border: 1px solid rgba(255, 255, 255, .74);
+    box-shadow: 0 12px 26px -24px rgba(15, 23, 42, .5), inset 0 1px 0 rgba(255, 255, 255, .85);
+  }
+  [data-bs-theme="dark"] .assignments-page #asgTableBody tr { background: rgba(148, 163, 184, .07); border-color: rgba(148, 163, 184, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+  .assignments-page #asgTableBody td {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .2rem .75rem;
+    background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+    padding: .32rem 0 !important;
+  }
+  .assignments-page #asgTableBody td::before { content: attr(data-label); font-size: .62rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--sf-muted); }
+  .assignments-page #asgTableBody td > * { grid-column: 2; justify-self: end; text-align: right; }
+  .assignments-page #asgTableBody td:first-child { display: block; padding-top: .1rem !important; padding-bottom: .5rem !important; border-bottom: 1px solid rgba(148, 163, 184, .16) !important; margin-bottom: .3rem; }
+  .assignments-page #asgTableBody td:first-child::before { display: block; margin-bottom: .2rem; }
+  .assignments-page #asgTableBody td:first-child > * { text-align: left; justify-self: start; }
+  .assignments-page #asgTableBody tr.overdue-row { background: rgba(255, 238, 238, .7) !important; border-color: rgba(239, 68, 68, .28) !important; box-shadow: inset 4px 0 0 var(--sf-danger), 0 12px 26px -24px rgba(239, 68, 68, .45); }
+  [data-bs-theme="dark"] .assignments-page #asgTableBody tr.overdue-row { background: rgba(239, 68, 68, .10) !important; border-color: rgba(239, 68, 68, .25) !important; }
+  .assignments-page #asgTableBody tr:not(.overdue-row) td[colspan] { border: none !important; background: transparent !important; box-shadow: none !important; padding: .5rem .25rem !important; }
+  .assignments-page .asg-toolbar .sf-search { flex: 1 1 100%; max-width: none; }
+  .assignments-page .asg-toolbar .form-select { flex: 1 1 calc(50% - .3rem); max-width: none !important; min-width: 0; }
+  .assignments-page .asg-toolbar #asgSort { flex: 1 1 100%; }
+  .assignments-page .asg-overdue-check { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 575.98px) {
+  .assignments-page .dash-content { padding: .9rem .8rem 2rem; }
+  .assignments-page .dash-panel-head { padding: .9rem .95rem .55rem; }
+  .assignments-page .dash-panel-body { padding: .3rem .85rem .9rem; }
+  .assignments-page .asg-toolbar .form-control,
+  .assignments-page .asg-toolbar .form-select { font-size: .8rem; padding-top: .5rem; padding-bottom: .5rem; }
+  .assignments-page #asgSummary { font-size: .72rem; padding: .36rem .7rem; }
+  .assignments-page #asgTableBody tr { padding: .75rem .8rem; }
 }
 

@@ -84,13 +84,13 @@
       const overdueBadge = a.is_overdue ? ' <span class="sf-badge badge-priority-high ms-1"><i class="bi bi-exclamation-triangle"></i>Overdue</span>' : '';
       const attachment = a.has_attachment ? ' <i class="bi bi-paperclip text-muted" title="' + ui.escapeHtml(a.attachment_name || 'Attachment') + '"></i>' : '';
       return '<tr class="' + (a.is_overdue ? 'overdue-row' : '') + '">' +
-        '<td><div class="fw-600">' + ui.escapeHtml(a.title) + overdueBadge + attachment + '</div>' +
+        '<td data-label="Assignment"><div class="fw-600">' + ui.escapeHtml(a.title) + overdueBadge + attachment + '</div>' +
         '<div class="fs-12 text-muted">' + (a.subject ? '' : '<span class="fs-12 text-muted">No subject</span>') + '</div>' + subj + '</td>' +
-        '<td><div class="fw-600 ' + (a.is_overdue ? 'overdue-text' : '') + '">' + ui.formatDateTime(a.due_date) + '</div>' +
+        '<td data-label="Due date"><div class="fw-600 ' + (a.is_overdue ? 'overdue-text' : '') + '">' + ui.formatDateTime(a.due_date) + '</div>' +
         '<div class="fs-12 ' + (a.is_overdue ? 'overdue-text' : 'text-muted') + '">' + dueText(a) + '</div></td>' +
-        '<td>' + ui.priorityBadge(a.priority) + '</td>' +
-        '<td>' + ui.statusBadge(a.status) + '</td>' +
-        '<td class="text-end"><div class="d-inline-flex gap-1">' +
+        '<td data-label="Priority">' + ui.priorityBadge(a.priority) + '</td>' +
+        '<td data-label="Status">' + ui.statusBadge(a.status) + '</td>' +
+        '<td class="text-end" data-label="Actions"><div class="d-inline-flex gap-1">' +
         (a.status !== 'completed'
           ? '<button class="btn btn-icon btn-sm btn-soft-success" data-action="complete" data-id="' + a.id + '" title="Mark as completed"><i class="bi bi-check2"></i></button>'
           : '<button class="btn btn-icon btn-sm btn-soft-secondary" data-action="reopen" data-id="' + a.id + '" title="Reopen assignment"><i class="bi bi-arrow-counterclockwise"></i></button>') +
