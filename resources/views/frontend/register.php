@@ -14,7 +14,7 @@
 <body>
   <div class="auth-page">
     <div class="auth-brand-panel">
-      <a href="index.php" class="auth-logo" style="color:#fff"><span class="brand-mark" style="background:rgba(255,255,255,.18);box-shadow:none"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
+      <a href="index" class="auth-logo" style="color:#fff"><span class="brand-mark" style="background:rgba(255,255,255,.18);box-shadow:none"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
       <div>
         <h1>Start your best study year today.</h1>
         <p class="mt-3 mb-0" style="opacity:.9;max-width:420px">Create a free student account and bring your schedule, deadlines, notes and focus time into one calm workspace.</p>
@@ -31,7 +31,7 @@
     <div class="auth-form-panel">
       <div class="auth-form-box">
         <div class="d-flex justify-content-between align-items-center mb-4">
-          <a href="index.php" class="auth-logo d-lg-none"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
+          <a href="index" class="auth-logo d-lg-none"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
           <button class="btn btn-icon btn-soft-secondary ms-auto" type="button" data-theme-toggle title="Toggle light/dark mode" aria-label="Toggle theme"><i class="bi bi-moon-stars" data-theme-icon></i></button>
         </div>
         <h2 class="fw-800 mb-1" style="font-size:1.7rem">Create your account</h2>
@@ -74,7 +74,7 @@
           <button type="submit" class="btn btn-gradient w-100 btn-lg mt-2"><i class="bi bi-rocket-takeoff"></i> Create Account</button>
         </form>
 
-        <p class="text-center text-muted mt-4 mb-0">Already have an account? <a href="login.php" class="fw-700">Sign in</a></p>
+        <p class="text-center text-muted mt-4 mb-0">Already have an account? <a href="login" class="fw-700">Sign in</a></p>
       </div>
     </div>
   </div>

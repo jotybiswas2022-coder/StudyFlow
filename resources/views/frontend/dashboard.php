@@ -137,7 +137,7 @@
             <div class="sf-card h-100">
               <div class="sf-card-header">
                 <h3 class="sf-card-title"><i class="bi bi-pie-chart text-secondary"></i>Assignment Completion</h3>
-                <a href="assignments.php" class="btn btn-soft-primary btn-sm">View all</a>
+                <a href="assignments" class="btn btn-soft-primary btn-sm">View all</a>
               </div>
               <div class="sf-card-body">
                 <div class="chart-box"><canvas id="statusChart"></canvas></div>
@@ -152,7 +152,7 @@
             <div class="sf-card h-100">
               <div class="sf-card-header">
                 <h3 class="sf-card-title"><i class="bi bi-calendar3 text-primary"></i>Today's Study Schedule</h3>
-                <a href="planner.php" class="btn btn-soft-primary btn-sm"><i class="bi bi-plus-lg"></i> Plan</a>
+                <a href="planner" class="btn btn-soft-primary btn-sm"><i class="bi bi-plus-lg"></i> Plan</a>
               </div>
               <div class="sf-card-body py-2" id="todayScheduleList"></div>
             </div>
@@ -161,7 +161,7 @@
             <div class="sf-card h-100">
               <div class="sf-card-header">
                 <h3 class="sf-card-title"><i class="bi bi-mortarboard text-secondary"></i>Upcoming Exams</h3>
-                <a href="exams.php" class="btn btn-soft-primary btn-sm">View all</a>
+                <a href="exams" class="btn btn-soft-primary btn-sm">View all</a>
               </div>
               <div class="sf-card-body py-2" id="upcomingExamsList"></div>
             </div>
@@ -174,7 +174,7 @@
             <div class="sf-card h-100">
               <div class="sf-card-header">
                 <h3 class="sf-card-title"><i class="bi bi-alarm text-warning"></i>Upcoming Assignment Deadlines</h3>
-                <a href="assignments.php" class="btn btn-soft-primary btn-sm">View all</a>
+                <a href="assignments" class="btn btn-soft-primary btn-sm">View all</a>
               </div>
               <div class="sf-card-body py-2" id="upcomingAssignmentsList"></div>
             </div>

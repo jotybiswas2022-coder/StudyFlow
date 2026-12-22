@@ -156,7 +156,7 @@
                   <div class="min-w-0 flex-grow-1"><div class="li-title">Email</div><div class="li-sub" id="accEmail">—</div></div>
                 </div>
                 <div class="d-flex flex-wrap gap-2 mt-3">
-                  <a href="profile.php" class="btn btn-soft-primary"><i class="bi bi-person-circle"></i> Edit Profile &amp; Password</a>
+                  <a href="profile" class="btn btn-soft-primary"><i class="bi bi-person-circle"></i> Edit Profile &amp; Password</a>
                   <button class="btn btn-soft-danger" id="settingsLogoutBtn"><i class="bi bi-box-arrow-right"></i> Log out</button>
                 </div>
               </div>

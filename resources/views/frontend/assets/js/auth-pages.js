@@ -71,7 +71,7 @@
           loginForm.querySelector('[name="password"]').value
         );
         ui.toast('Welcome back, ' + user.name + '!', 'success', 1500);
-        setTimeout(() => { location.href = 'dashboard.php'; }, 350);
+        setTimeout(() => { location.href = 'dashboard'; }, 350);
       } catch (err) {
         ui.showFormErrors(loginForm, err);
         ui.setButtonLoading(btn, false);
@@ -120,7 +120,7 @@
           password_confirmation: registerForm.querySelector('[name="password_confirmation"]').value
         });
         ui.toast('Welcome to StudyFlow, ' + user.name + '!', 'success', 1500);
-        setTimeout(() => { location.href = 'dashboard.php'; }, 350);
+        setTimeout(() => { location.href = 'dashboard'; }, 350);
       } catch (err) {
         ui.showFormErrors(registerForm, err);
         ui.setButtonLoading(btn, false);
@@ -161,7 +161,7 @@
             '<h5 class="fw-700">Check your inbox</h5>' +
             '<p class="text-muted fs-14">If an account exists for <strong>' + ui.escapeHtml(forgotForm.querySelector('[name="email"]').value.trim()) + '</strong>, we sent a password reset link.</p>' +
             extra +
-            '<a href="login.php" class="btn btn-soft-secondary mt-3"><i class="bi bi-arrow-left"></i> Back to login</a></div>';
+            '<a href="login" class="btn btn-soft-secondary mt-3"><i class="bi bi-arrow-left"></i> Back to login</a></div>';
           const devLink = document.getElementById('devResetLink');
           if (devLink) {
             devLink.addEventListener('click', (ev) => {
@@ -193,7 +193,7 @@
         invalidBox.classList.remove('d-none');
         invalidBox.innerHTML = '<div class="text-center py-3"><div class="state-icon bg-soft-danger text-danger mx-auto mb-3" style="width:60px;height:60px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.5rem"><i class="bi bi-link-45deg"></i></div>' +
           '<h5 class="fw-700">Invalid reset link</h5><p class="text-muted fs-14">This password reset link is missing or incomplete.</p>' +
-          '<a href="forgot-password.php" class="btn btn-primary">Request a new link</a></div>';
+          '<a href="forgot-password" class="btn btn-primary">Request a new link</a></div>';
       }
     } else {
       validate.bindLiveClear(resetForm);
@@ -217,7 +217,7 @@
             password_confirmation: resetForm.querySelector('[name="password_confirmation"]').value
           }, { skipAuthRedirect: true });
           ui.toast('Password reset successfully. You can now log in.', 'success');
-          setTimeout(() => { location.href = 'login.php?reset=1'; }, 900);
+          setTimeout(() => { location.href = 'login?reset=1'; }, 900);
         } catch (err) {
           ui.showFormErrors(resetForm, err);
           ui.setButtonLoading(btn, false);

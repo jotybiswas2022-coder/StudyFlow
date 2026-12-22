@@ -7,19 +7,19 @@
 
   const NAV = [
     { group: 'Main' },
-    { id: 'dashboard', label: 'Dashboard', icon: 'bi-grid-1x2', href: 'dashboard.php' },
-    { id: 'planner', label: 'Study Planner', icon: 'bi-calendar3', href: 'planner.php' },
-    { id: 'assignments', label: 'Assignments', icon: 'bi-journal-text', href: 'assignments.php' },
-    { id: 'exams', label: 'Exams', icon: 'bi-mortarboard', href: 'exams.php' },
-    { id: 'subjects', label: 'Subjects', icon: 'bi-book', href: 'subjects.php' },
-    { id: 'notes', label: 'Notes', icon: 'bi-sticky', href: 'notes.php' },
+    { id: 'dashboard', label: 'Dashboard', icon: 'bi-grid-1x2', href: 'dashboard' },
+    { id: 'planner', label: 'Study Planner', icon: 'bi-calendar3', href: 'planner' },
+    { id: 'assignments', label: 'Assignments', icon: 'bi-journal-text', href: 'assignments' },
+    { id: 'exams', label: 'Exams', icon: 'bi-mortarboard', href: 'exams' },
+    { id: 'subjects', label: 'Subjects', icon: 'bi-book', href: 'subjects' },
+    { id: 'notes', label: 'Notes', icon: 'bi-sticky', href: 'notes' },
     { group: 'Focus & Insights' },
-    { id: 'pomodoro', label: 'Pomodoro Timer', icon: 'bi-stopwatch', href: 'pomodoro.php' },
-    { id: 'analytics', label: 'Analytics', icon: 'bi-bar-chart-line', href: 'analytics.php' },
-    { id: 'notifications', label: 'Notifications', icon: 'bi-bell', href: 'notifications.php', badge: 'notif' },
+    { id: 'pomodoro', label: 'Pomodoro Timer', icon: 'bi-stopwatch', href: 'pomodoro' },
+    { id: 'analytics', label: 'Analytics', icon: 'bi-bar-chart-line', href: 'analytics' },
+    { id: 'notifications', label: 'Notifications', icon: 'bi-bell', href: 'notifications', badge: 'notif' },
     { group: 'Account' },
-    { id: 'profile', label: 'Profile', icon: 'bi-person-circle', href: 'profile.php' },
-    { id: 'settings', label: 'Settings', icon: 'bi-gear', href: 'settings.php' }
+    { id: 'profile', label: 'Profile', icon: 'bi-person-circle', href: 'profile' },
+    { id: 'settings', label: 'Settings', icon: 'bi-gear', href: 'settings' }
   ];
 
   let currentUser = null;
@@ -63,7 +63,7 @@
       '<div class="notif-head"><strong class="fs-14">Notifications</strong>' +
       '<button class="btn btn-link btn-sm p-0 text-decoration-none fs-12 fw-600" id="markAllReadTop">Mark all read</button></div>' +
       '<div class="notif-list" id="notifDropdownList">' + ui.loadingState('Loading…') + '</div>' +
-      '<div class="p-2 border-top text-center"><a href="notifications.php" class="btn btn-soft-primary btn-sm w-100">View all notifications</a></div>' +
+      '<div class="p-2 border-top text-center"><a href="notifications" class="btn btn-soft-primary btn-sm w-100">View all notifications</a></div>' +
       '</div></div>' +
       '<div class="dropdown">' +
       '<button class="btn btn-soft-secondary d-flex align-items-center gap-2 p-1 pe-2" data-bs-toggle="dropdown" aria-expanded="false" aria-label="User menu" style="border-radius:999px" id="userMenuBtn">' +
@@ -72,9 +72,9 @@
       '<ul class="dropdown-menu dropdown-menu-end" style="min-width:220px">' +
       '<li class="px-3 py-2"><div class="fw-700 fs-14 text-truncate" id="menuUserName">Student</div><div class="fs-12 text-muted text-truncate" id="menuUserEmail"></div></li>' +
       '<li><hr class="dropdown-divider"></li>' +
-      '<li><a class="dropdown-item" href="profile.php"><i class="bi bi-person me-2"></i>My Profile</a></li>' +
-      '<li><a class="dropdown-item" href="settings.php"><i class="bi bi-gear me-2"></i>Settings</a></li>' +
-      '<li><a class="dropdown-item" href="analytics.php"><i class="bi bi-bar-chart-line me-2"></i>Analytics</a></li>' +
+      '<li><a class="dropdown-item" href="profile"><i class="bi bi-person me-2"></i>My Profile</a></li>' +
+      '<li><a class="dropdown-item" href="settings"><i class="bi bi-gear me-2"></i>Settings</a></li>' +
+      '<li><a class="dropdown-item" href="analytics"><i class="bi bi-bar-chart-line me-2"></i>Analytics</a></li>' +
       '<li><hr class="dropdown-divider"></li>' +
       '<li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>' +
       '</ul></div></div>';
@@ -119,7 +119,7 @@
       el.addEventListener('click', async () => {
         try {
           await SF.api.post('/notifications/' + el.dataset.id + '/read');
-          location.href = 'notifications.php';
+          location.href = 'notifications';
         } catch (e) { ui.toast(e.message, 'danger'); }
       });
     });

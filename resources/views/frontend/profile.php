@@ -37,7 +37,7 @@
               <div class="sf-card-body border-top pt-3" style="border-color:var(--sf-border)!important">
                 <div class="list-item py-2"><span class="li-icon bg-soft-primary"><i class="bi bi-calendar-check"></i></span><div><div class="li-title">Member since</div><div class="li-sub" id="profileJoined">—</div></div></div>
                 <div class="list-item py-2"><span class="li-icon bg-soft-success"><i class="bi bi-bullseye"></i></span><div><div class="li-title">Daily study goal</div><div class="li-sub" id="profileGoal">—</div></div></div>
-                <a href="settings.php" class="btn btn-soft-secondary w-100 mt-3"><i class="bi bi-gear"></i> Open Settings</a>
+                <a href="settings" class="btn btn-soft-secondary w-100 mt-3"><i class="bi bi-gear"></i> Open Settings</a>
               </div>
             </div>
           </div>

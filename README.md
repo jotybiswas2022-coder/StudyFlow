@@ -167,7 +167,7 @@ The StudyFlow pages are served by the main Laravel app (the workspace root, star
 
 Open **http://localhost/** (Apache must run, and the backend API must run on port 8000).
 
-- Each page works with or without `.php`: `/login` and `/login.php` both open `login.php`. Old `.html` links redirect to the `.php` page.
+- Each page has a clean URL: `/login`, `/dashboard`, `/planner` and so on. Old `.php` and `.html` links redirect to the clean URL.
 - `/assets/css/app.css` and `/assets/js/*.js` are served by the same app.
 - The old `/contact` page is still available at `http://localhost/contact`.
 

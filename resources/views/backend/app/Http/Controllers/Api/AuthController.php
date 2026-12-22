@@ -185,7 +185,7 @@ class AuthController extends Controller
         if ($user) {
             $token = Password::broker()->createToken($user);
             $frontend = rtrim(config('app.frontend_url'), '/');
-            $resetUrl = $frontend.'/reset-password.php?token='.urlencode($token).'&email='.urlencode($user->email);
+            $resetUrl = $frontend.'/reset-password?token='.urlencode($token).'&email='.urlencode($user->email);
 
             try {
                 $user->notify(new ResetPasswordNotification($resetUrl));
