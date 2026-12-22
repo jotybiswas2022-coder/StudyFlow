@@ -29,7 +29,7 @@
     NAV.forEach((item) => {
       if (item.group) { links += '<div class="sf-nav-label">' + item.group + '</div>'; return; }
       links += '<a class="sf-nav-link ' + (item.id === active ? 'active' : '') + '" href="' + item.href + '">' +
-        '<i class="bi ' + item.icon + '"></i><span>' + item.label + '</span>' +
+        '<span class="nav-ico"><i class="bi ' + item.icon + '"></i></span><span class="nav-text text-truncate">' + item.label + '</span>' +
         (item.badge ? '<span class="nav-badge d-none" id="navNotifBadge">0</span>' : '') + '</a>';
     });
 
@@ -42,9 +42,10 @@
       '<nav class="sf-nav" aria-label="Main navigation">' + links + '</nav>' +
       '<div class="sf-sidebar-footer">' +
       '<div class="goal-mini">' +
-      '<div class="d-flex justify-content-between align-items-center mb-2"><span class="fs-12 fw-700 text-muted"><i class="bi bi-bullseye me-1"></i>Daily Goal</span>' +
-      '<span class="fs-12 fw-700" id="sidebarGoalText">0 / ' + goal + 'm</span></div>' +
-      '<div class="progress" style="height:6px"><div class="progress-bar" id="sidebarGoalBar" style="width:0%"></div></div>' +
+      '<div class="goal-mini-head"><span class="goal-mini-icon"><i class="bi bi-bullseye"></i></span>' +
+      '<span class="goal-mini-title">Daily Goal</span>' +
+      '<span class="goal-mini-value" id="sidebarGoalText">0 / ' + goal + 'm</span></div>' +
+      '<div class="goal-mini-track"><div class="goal-mini-fill" id="sidebarGoalBar" style="width:0%"></div></div>' +
       '</div></div>';
   }
 
