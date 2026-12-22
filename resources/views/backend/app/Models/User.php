@@ -31,6 +31,7 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'is_admin',
         'password',
         'avatar_path',
         'theme',
@@ -62,6 +63,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'daily_study_goal_minutes' => 'integer',
             'notification_preferences' => 'array',
+            'is_admin' => 'boolean',
         ];
     }
 
