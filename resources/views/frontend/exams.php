@@ -11,60 +11,93 @@
   <link href="assets/css/app.css" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="exams-page">
   <div class="app-shell" data-page="exams">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
+
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-mortarboard"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Prepare with <span class="gradient-text">confidence</span></h2>
+                <p class="pl-hero-sub mb-0">Keep every exam date, countdown and location in one view.</p>
+              </div>
+            </div>
+            <button class="btn btn-gradient pl-hero-btn" id="newExamBtn"><i class="bi bi-plus-lg"></i> Add Exam</button>
+          </div>
+        </section>
 
         <div class="row g-4">
           <!-- Exam list -->
           <div class="col-xl-7">
-            <div class="sf-card">
-              <div class="sf-card-header">
-                <ul class="nav nav-tabs border-0 flex-wrap" id="examTabs">
-                  <li class="nav-item"><button class="nav-link active" data-scope="upcoming" type="button">Upcoming</button></li>
-                  <li class="nav-item"><button class="nav-link" data-scope="past" type="button">Past History</button></li>
-                  <li class="nav-item"><button class="nav-link" data-scope="all" type="button">All Exams</button></li>
-                </ul>
-                <button class="btn btn-primary" id="newExamBtn"><i class="bi bi-plus-lg"></i> Add Exam</button>
+            <div class="glass-panel dash-panel h-100">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-secondary"><i class="bi bi-journal-bookmark"></i></span>
+                  <div>
+                    <h3>Exams</h3>
+                    <p>Upcoming, past and all exam schedules</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
-                <div class="sf-toolbar mb-3">
+              <div class="dash-panel-body">
+                <div class="plan-tabs-wrap mb-3">
+                  <ul class="nav plan-tabs" id="examTabs">
+                    <li class="nav-item"><button class="nav-link active" data-scope="upcoming" type="button">Upcoming</button></li>
+                    <li class="nav-item"><button class="nav-link" data-scope="past" type="button">Past History</button></li>
+                    <li class="nav-item"><button class="nav-link" data-scope="all" type="button">All Exams</button></li>
+                  </ul>
+                </div>
+
+                <div class="sf-toolbar exam-toolbar mb-3">
                   <div class="sf-search">
                     <i class="bi bi-search"></i>
                     <input type="search" class="form-control" id="examSearch" placeholder="Search exams…" aria-label="Search exams">
                   </div>
                   <select class="form-select" id="examSubject" style="max-width:190px" aria-label="Filter by subject"><option value="">All subjects</option></select>
-                  <button class="btn btn-soft-secondary btn-sm d-none" id="examDateClear" type="button"><i class="bi bi-x-circle"></i> <span id="examDateLabel">Clear date</span></button>
+                  <button class="btn btn-soft-secondary btn-sm exam-date-clear d-none" id="examDateClear" type="button"><i class="bi bi-x-circle"></i> <span id="examDateLabel">Clear date</span></button>
                   <span class="badge rounded-pill bg-soft-primary ms-auto fs-13" id="examCount">0 exams</span>
                 </div>
+
                 <div id="examList"></div>
                 <div id="examPagination" class="mt-3"></div>
               </div>
             </div>
           </div>
 
-          <!-- Calendar -->
+          <!-- Calendar + countdown -->
           <div class="col-xl-5">
-            <div class="sf-card">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-calendar2-week text-primary"></i><span id="examCalLabel">Month</span></h3>
-                <div class="d-flex gap-1">
-                  <button class="btn btn-icon btn-sm btn-soft-secondary" id="examCalPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>
-                  <button class="btn btn-sm btn-soft-secondary" id="examCalToday">Today</button>
-                  <button class="btn btn-icon btn-sm btn-soft-secondary" id="examCalNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button>
+            <div class="glass-panel dash-panel">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-primary"><i class="bi bi-calendar2-week"></i></span>
+                  <div>
+                    <h3 id="examCalLabel">Month</h3>
+                    <p>Exam days at a glance</p>
+                  </div>
+                </div>
+                <div class="cal-nav">
+                  <button class="btn btn-icon btn-sm cal-nav-btn" id="examCalPrev" aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>
+                  <button class="btn btn-sm cal-nav-btn cal-today-btn" id="examCalToday">Today</button>
+                  <button class="btn btn-icon btn-sm cal-nav-btn" id="examCalNext" aria-label="Next month"><i class="bi bi-chevron-right"></i></button>
                 </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <div class="sf-calendar" id="examCalendar"></div>
-                <div class="fs-12 text-muted mt-3"><span class="subject-dot me-1" style="background:var(--sf-secondary)"></span>Exam day — click a day to filter exams</div>
+                <div class="cal-legend">
+                  <span><span class="subject-dot me-1" style="background:var(--sf-secondary)"></span>Exam day</span>
+                  <span class="cal-legend-hint"><i class="bi bi-cursor"></i> Click a day to filter exams</span>
+                </div>
               </div>
             </div>
 
             <!-- Next exam countdown card -->
-            <div class="sf-card mt-4" id="nextExamCard"></div>
+            <div class="glass-panel dash-panel mt-4" id="nextExamCard"></div>
           </div>
         </div>
 

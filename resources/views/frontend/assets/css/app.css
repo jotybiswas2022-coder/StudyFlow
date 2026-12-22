@@ -641,7 +641,8 @@ tr.overdue-row td:first-child { box-shadow: inset 3px 0 0 var(--sf-danger); }
    ========================================================================== */
 body.dash-page,
 body.planner-page,
-body.assignments-page {
+body.assignments-page,
+body.exams-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .20), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -652,7 +653,8 @@ body.assignments-page {
 }
 [data-bs-theme="dark"] body.dash-page,
 [data-bs-theme="dark"] body.planner-page,
-[data-bs-theme="dark"] body.assignments-page {
+[data-bs-theme="dark"] body.assignments-page,
+[data-bs-theme="dark"] body.exams-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .16), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -689,7 +691,8 @@ body.assignments-page {
 
 /* Glass panel base */
 .dash-page .glass-panel,
-.planner-page .glass-panel {
+.planner-page .glass-panel,
+.exams-page .glass-panel {
   position: relative;
   background: linear-gradient(135deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .44));
   border: 1px solid rgba(255, 255, 255, .78);
@@ -703,7 +706,8 @@ body.assignments-page {
   overflow: hidden;
 }
 [data-bs-theme="dark"] .dash-page .glass-panel,
-[data-bs-theme="dark"] .planner-page .glass-panel {
+[data-bs-theme="dark"] .planner-page .glass-panel,
+[data-bs-theme="dark"] .exams-page .glass-panel {
   background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46));
   border-color: rgba(148, 163, 184, .18);
   box-shadow:
@@ -1185,4 +1189,131 @@ body.assignments-page {
   .assignments-page #asgSummary { font-size: .72rem; padding: .36rem .7rem; }
   .assignments-page #asgTableBody tr { padding: .75rem .8rem; }
 }
+
+/* ==========================================================================
+   Exams page: Aqua Glass (no water waves)
+   ========================================================================== */
+.exams-page .dash-content { padding: 1.75rem 1.75rem 2.75rem; }
+
+/* Toolbar */
+.exams-page .exam-toolbar { gap: .6rem; align-items: center; }
+.exams-page .sf-search { max-width: 300px; }
+.exams-page .sf-search i { color: var(--sf-primary); }
+.exams-page .exam-toolbar .form-control,
+.exams-page .exam-toolbar .form-select {
+  background-color: rgba(255, 255, 255, .60); border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px;
+  font-size: .85rem; font-weight: 600;
+  box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.exams-page .exam-toolbar .form-control:focus,
+.exams-page .exam-toolbar .form-select:focus { background-color: rgba(255, 255, 255, .88); border-color: rgba(var(--sf-primary-rgb), .55); box-shadow: 0 0 0 .2rem rgba(var(--sf-primary-rgb), .15); }
+[data-bs-theme="dark"] .exams-page .exam-toolbar .form-control,
+[data-bs-theme="dark"] .exams-page .exam-toolbar .form-select { background-color: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+[data-bs-theme="dark"] .exams-page .exam-toolbar .form-control:focus,
+[data-bs-theme="dark"] .exams-page .exam-toolbar .form-select:focus { background-color: rgba(148, 163, 184, .16); }
+.exams-page .exam-toolbar .exam-date-clear { border-radius: 999px; padding: .48rem .9rem; font-weight: 700; font-size: .78rem; background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); color: var(--sf-text); box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8); }
+[data-bs-theme="dark"] .exams-page .exam-toolbar .exam-date-clear { background: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); color: var(--sf-text); }
+.exams-page #examCount { padding: .42rem .8rem; font-weight: 800; background: linear-gradient(135deg, rgba(var(--sf-primary-rgb), .16), rgba(var(--sf-secondary-rgb), .14)); color: var(--sf-primary-dark); border: 1px solid rgba(var(--sf-primary-rgb), .25); }
+[data-bs-theme="dark"] .exams-page #examCount { color: #C7D2FE; background: rgba(var(--sf-primary-rgb), .18); }
+
+/* Exam rows as glass cards */
+.exams-page #examList .list-item {
+  align-items: flex-start; gap: .8rem; padding: .85rem .9rem; margin-bottom: .55rem;
+  border-radius: 16px; border: 1px solid rgba(255, 255, 255, .72); border-bottom: 1px solid rgba(255, 255, 255, .72);
+  background: rgba(255, 255, 255, .46);
+  box-shadow: 0 10px 24px -22px rgba(15, 23, 42, .45), inset 0 1px 0 rgba(255, 255, 255, .8);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.exams-page #examList .list-item:hover { background: rgba(255, 255, 255, .72); transform: translateY(-2px); box-shadow: 0 18px 30px -24px rgba(79, 70, 229, .6), inset 0 1px 0 rgba(255, 255, 255, .9); }
+[data-bs-theme="dark"] .exams-page #examList .list-item { background: rgba(148, 163, 184, .07); border-color: rgba(148, 163, 184, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+[data-bs-theme="dark"] .exams-page #examList .list-item:hover { background: rgba(148, 163, 184, .12); }
+.exams-page #examList .list-item .li-icon { width: 40px; height: 40px; border-radius: 12px; font-size: 1.05rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.exams-page #examList .list-item .li-title { font-size: .92rem; font-weight: 700; }
+.exams-page #examList .list-item .li-sub { font-size: .76rem; }
+.exams-page #examList .sf-state { padding: 2rem 1rem; }
+.exams-page #examList .subject-chip { margin-top: 4px; }
+
+/* Calendar grid (same glass look as the planner) */
+.exams-page .sf-calendar { gap: 7px; }
+.exams-page .sf-calendar .cal-head { font-size: .67rem; letter-spacing: .08em; color: var(--sf-muted); font-weight: 800; padding: .15rem 0 .3rem; }
+.exams-page .sf-calendar .cal-day {
+  min-height: 86px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, .75);
+  background: rgba(255, 255, 255, .48); padding: .38rem .42rem;
+  box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+.exams-page .sf-calendar .cal-day:hover { transform: translateY(-2px); border-color: rgba(var(--sf-primary-rgb), .5); background: rgba(255, 255, 255, .76); box-shadow: 0 14px 24px -18px rgba(79, 70, 229, .55); }
+.exams-page .sf-calendar .cal-day.out { opacity: .35; }
+.exams-page .sf-calendar .cal-day.today { border-color: rgba(var(--sf-primary-rgb), .65); background: rgba(var(--sf-primary-rgb), .10); box-shadow: 0 0 0 2px rgba(var(--sf-primary-rgb), .18); }
+.exams-page .sf-calendar .cal-day.today .cal-num { color: var(--sf-primary-dark); }
+.exams-page .sf-calendar .cal-day.selected {
+  background: linear-gradient(135deg, rgba(var(--sf-primary-rgb), .95), rgba(var(--sf-secondary-rgb), .88));
+  border-color: transparent; color: #fff;
+  box-shadow: 0 16px 28px -14px rgba(var(--sf-primary-rgb), .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.exams-page .sf-calendar .cal-day.selected .cal-num,
+.exams-page .sf-calendar .cal-day.selected .cal-more { color: #fff; }
+.exams-page .sf-calendar .cal-day.selected .cal-more { opacity: .85; }
+.exams-page .sf-calendar .cal-day.selected .cal-event { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+.exams-page .sf-calendar .cal-num { font-size: .82rem; font-weight: 700; }
+.exams-page .sf-calendar .cal-event { border-radius: 6px; padding: 2px 5px; font-size: .62rem; font-weight: 700; }
+.exams-page .sf-calendar .cal-more { font-size: .64rem; }
+[data-bs-theme="dark"] .exams-page .sf-calendar .cal-day { background: rgba(148, 163, 184, .08); border-color: rgba(148, 163, 184, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+[data-bs-theme="dark"] .exams-page .sf-calendar .cal-day:hover { background: rgba(148, 163, 184, .14); }
+[data-bs-theme="dark"] .exams-page .sf-calendar .cal-day.today { background: rgba(var(--sf-primary-rgb), .16); border-color: rgba(var(--sf-primary-rgb), .55); }
+[data-bs-theme="dark"] .exams-page .sf-calendar .cal-day.today .cal-num { color: #C7D2FE; }
+[data-bs-theme="dark"] .exams-page .sf-calendar .cal-day.selected { background: linear-gradient(135deg, rgba(var(--sf-primary-rgb), .9), rgba(var(--sf-secondary-rgb), .8)); border-color: transparent; }
+
+/* Next exam countdown card (content injected by exams.js) */
+.exams-page #nextExamCard .sf-card-body { padding: 1.2rem 1.35rem; }
+.exams-page #nextExamCard .eyebrow { font-size: .7rem; letter-spacing: .1em; }
+.exams-page #nextExamCard .rounded-12 { box-shadow: 0 16px 28px -12px rgba(var(--sf-primary-rgb), .7), inset 0 1px 0 rgba(255, 255, 255, .35); }
+
+/* Pagination + modal */
+.exams-page .pagination .page-link { background: rgba(255, 255, 255, .6); border: 1px solid rgba(255, 255, 255, .85); color: var(--sf-text); border-radius: 999px !important; box-shadow: 0 6px 14px -12px rgba(15, 23, 42, .4); }
+.exams-page .pagination .page-item.active .page-link { background: linear-gradient(135deg, var(--sf-primary), var(--sf-secondary)); border-color: transparent; color: #fff; }
+[data-bs-theme="dark"] .exams-page .pagination .page-link { background: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); color: var(--sf-text); }
+.exams-page .modal-content { border-radius: 22px; border: 1px solid rgba(255, 255, 255, .8); background: linear-gradient(140deg, rgba(255, 255, 255, .97), rgba(244, 247, 255, .94)); box-shadow: 0 30px 70px -30px rgba(15, 23, 42, .5); }
+[data-bs-theme="dark"] .exams-page .modal-content { background: linear-gradient(140deg, rgba(23, 33, 60, .98), rgba(15, 23, 42, .96)); border-color: rgba(148, 163, 184, .18); }
+.exams-page .modal-header { background: linear-gradient(135deg, rgba(var(--sf-primary-rgb), .10), rgba(var(--sf-secondary-rgb), .07)); border-radius: 22px 22px 0 0; }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .exams-page .dash-content { padding: 1.25rem 1.1rem 2.25rem; }
+}
+@media (max-width: 767.98px) {
+  .exams-page .dash-panel-body { padding: .35rem 1.05rem 1.05rem; }
+}
+@media (max-width: 575.98px) {
+  .exams-page .dash-content { padding: .9rem .8rem 2rem; }
+  .exams-page .dash-panel-head { padding: .9rem .95rem .55rem; }
+  .exams-page .dash-panel-body { padding: .3rem .95rem .95rem; }
+  .cal-nav { padding: 2px; gap: .15rem; }
+  .cal-nav-btn { padding: .32rem .45rem; }
+  .cal-nav .cal-today-btn { padding: .32rem .65rem; }
+  .exams-page .sf-calendar { gap: 5px; }
+  .exams-page .sf-calendar .cal-head { font-size: .6rem; letter-spacing: .02em; }
+  .exams-page .sf-calendar .cal-day { min-height: 62px; padding: .28rem .25rem; border-radius: 11px; }
+  .exams-page .sf-calendar .cal-num { font-size: .74rem; }
+  .exams-page .sf-calendar .cal-more { display: block; line-height: 1.2; }
+  .exams-page .sf-calendar .cal-dot { display: inline-block; margin-top: 2px; }
+  .cal-legend { gap: .3rem .8rem; font-size: .7rem; margin-top: .75rem; }
+  .cal-legend .cal-legend-hint { margin-left: 0; flex-basis: 100%; }
+  .plan-tabs-wrap { overflow: visible; }
+  .plan-tabs { flex-wrap: wrap; width: 100%; border-radius: 18px; }
+  .plan-tabs .nav-item { flex: 1 1 auto; }
+  .plan-tabs .nav-link { width: 100%; text-align: center; padding: .42rem .6rem; font-size: .76rem; }
+  .exams-page .sf-search { max-width: none; flex: 1 1 100%; }
+  .exams-page .exam-toolbar .form-select { flex: 1 1 auto; max-width: none !important; min-width: 0; }
+  .exams-page .exam-toolbar .exam-date-clear { flex: 1 1 auto; justify-content: center; }
+  .exams-page #examCount { margin-left: 0 !important; }
+  .exams-page #examList .list-item { padding: .72rem .7rem; gap: .6rem; border-radius: 14px; margin-bottom: .45rem; }
+  .exams-page #examList .list-item .li-icon { width: 36px; height: 36px; border-radius: 11px; font-size: .95rem; }
+  .exams-page #examList .list-item .li-title { font-size: .86rem; }
+  .exams-page #examList .list-item .li-sub { font-size: .72rem; }
+  .exams-page #examList .list-item > .d-flex.gap-1 { gap: .25rem !important; }
+  .exams-page #examList .list-item > .d-flex.gap-1 .btn-icon.btn-sm { width: 30px; height: 30px; border-radius: 9px; }
+  .exams-page #nextExamCard .sf-card-body { padding: 1rem 1.05rem; }
+}
+
 
