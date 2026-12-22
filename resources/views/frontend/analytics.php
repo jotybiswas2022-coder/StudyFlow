@@ -8,19 +8,32 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/app.css?v=2" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="analytics-page">
   <div class="app-shell" data-page="analytics">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
+
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-graph-up-arrow"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Your <span class="gradient-text">study analytics</span></h2>
+                <p class="pl-hero-sub mb-0">Understand your study habits with real data.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- Period toolbar -->
-        <div class="sf-card mb-4">
-          <div class="sf-card-body d-flex flex-wrap gap-3 align-items-center justify-content-between">
+        <div class="glass-panel dash-panel mb-4">
+          <div class="dash-panel-body d-flex flex-wrap gap-3 align-items-center justify-content-between">
             <ul class="nav nav-tabs border-0" id="periodTabs">
               <li class="nav-item"><button class="nav-link active" data-period="week" type="button"><i class="bi bi-calendar-week me-1"></i>Weekly view</button></li>
               <li class="nav-item"><button class="nav-link" data-period="month" type="button"><i class="bi bi-calendar-month me-1"></i>Monthly view</button></li>
@@ -57,7 +70,7 @@
         <!-- Summary cards -->
         <div class="row g-3 mb-4">
           <div class="col-sm-6 col-xl-4 col-xxl-2">
-            <div class="sf-card stat-card h-100">
+            <div class="glass-panel an-stat h-100">
               <span class="stat-icon bg-soft-primary mb-2"><i class="bi bi-sun"></i></span>
               <div class="stat-label">Daily Study</div>
               <div class="stat-value" id="sumToday">—</div>
@@ -65,7 +78,7 @@
             </div>
           </div>
           <div class="col-sm-6 col-xl-4 col-xxl-2">
-            <div class="sf-card stat-card h-100">
+            <div class="glass-panel an-stat h-100">
               <span class="stat-icon bg-soft-info mb-2"><i class="bi bi-calendar-week"></i></span>
               <div class="stat-label">Weekly Study</div>
               <div class="stat-value" id="sumWeek">—</div>
@@ -73,7 +86,7 @@
             </div>
           </div>
           <div class="col-sm-6 col-xl-4 col-xxl-2">
-            <div class="sf-card stat-card h-100">
+            <div class="glass-panel an-stat h-100">
               <span class="stat-icon bg-soft-secondary mb-2"><i class="bi bi-calendar-month"></i></span>
               <div class="stat-label">Monthly Study</div>
               <div class="stat-value" id="sumMonth">—</div>
@@ -81,7 +94,7 @@
             </div>
           </div>
           <div class="col-sm-6 col-xl-4 col-xxl-2">
-            <div class="sf-card stat-card h-100">
+            <div class="glass-panel an-stat h-100">
               <span class="stat-icon bg-soft-success mb-2"><i class="bi bi-check2-circle"></i></span>
               <div class="stat-label">Completion Rate</div>
               <div class="stat-value" id="sumCompletion">—</div>
@@ -89,7 +102,7 @@
             </div>
           </div>
           <div class="col-sm-6 col-xl-4 col-xxl-2">
-            <div class="sf-card stat-card h-100">
+            <div class="glass-panel an-stat h-100">
               <span class="stat-icon bg-soft-warning mb-2"><i class="bi bi-graph-up-arrow"></i></span>
               <div class="stat-label">Consistency</div>
               <div class="stat-value" id="sumConsistency">—</div>
@@ -97,7 +110,7 @@
             </div>
           </div>
           <div class="col-sm-6 col-xl-4 col-xxl-2">
-            <div class="sf-card stat-card h-100">
+            <div class="glass-panel an-stat h-100">
               <span class="stat-icon bg-soft-danger mb-2"><i class="bi bi-fire"></i></span>
               <div class="stat-label">Study Streak</div>
               <div class="stat-value" id="sumStreak">—</div>
@@ -108,31 +121,43 @@
 
         <!-- Period insights -->
         <div class="row g-3 mb-4">
-          <div class="col-md-3"><div class="sf-card p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-primary"><i class="bi bi-hourglass"></i></span><div><div class="fs-12 text-muted fw-600">Period Study Time</div><div class="fw-800 fs-5" id="sumPeriodMinutes">—</div></div></div></div>
-          <div class="col-md-3"><div class="sf-card p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-success"><i class="bi bi-stopwatch"></i></span><div><div class="fs-12 text-muted fw-600">Sessions Completed</div><div class="fw-800 fs-5" id="sumSessions">—</div></div></div></div>
-          <div class="col-md-3"><div class="sf-card p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-info"><i class="bi bi-bar-chart"></i></span><div><div class="fs-12 text-muted fw-600">Average Per Day</div><div class="fw-800 fs-5" id="sumAverage">—</div></div></div></div>
-          <div class="col-md-3"><div class="sf-card p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-warning"><i class="bi bi-trophy"></i></span><div><div class="fs-12 text-muted fw-600">Best Day</div><div class="fw-800 fs-5" id="sumBestDay">—</div><div class="fs-12 text-muted" id="sumBestDaySub">&nbsp;</div></div></div></div>
+          <div class="col-md-3"><div class="glass-panel an-mini p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-primary"><i class="bi bi-hourglass"></i></span><div><div class="fs-12 text-muted fw-600">Period Study Time</div><div class="fw-800 fs-5" id="sumPeriodMinutes">—</div></div></div></div>
+          <div class="col-md-3"><div class="glass-panel an-mini p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-success"><i class="bi bi-stopwatch"></i></span><div><div class="fs-12 text-muted fw-600">Sessions Completed</div><div class="fw-800 fs-5" id="sumSessions">—</div></div></div></div>
+          <div class="col-md-3"><div class="glass-panel an-mini p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-info"><i class="bi bi-bar-chart"></i></span><div><div class="fs-12 text-muted fw-600">Average Per Day</div><div class="fw-800 fs-5" id="sumAverage">—</div></div></div></div>
+          <div class="col-md-3"><div class="glass-panel an-mini p-3 d-flex align-items-center gap-3"><span class="li-icon bg-soft-warning"><i class="bi bi-trophy"></i></span><div><div class="fs-12 text-muted fw-600">Best Day</div><div class="fw-800 fs-5" id="sumBestDay">—</div><div class="fs-12 text-muted" id="sumBestDaySub">&nbsp;</div></div></div></div>
         </div>
 
         <!-- Charts -->
         <div class="row g-4 mb-4">
           <div class="col-xl-8">
-            <div class="sf-card h-100">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-graph-up text-primary"></i>Productivity Trend</h3>
+            <div class="glass-panel dash-panel h-100">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-primary"><i class="bi bi-graph-up"></i></span>
+                  <div>
+                    <h3>Productivity Trend</h3>
+                    <p>Study minutes and assignments completed per day</p>
+                  </div>
+                </div>
                 <span class="fs-12 text-muted">Study minutes and assignments completed per day</span>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <div class="chart-box"><canvas id="trendChart"></canvas></div>
               </div>
             </div>
           </div>
           <div class="col-xl-4">
-            <div class="sf-card h-100">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-pie-chart text-secondary"></i>Assignment Status</h3>
+            <div class="glass-panel dash-panel h-100">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-secondary"><i class="bi bi-pie-chart"></i></span>
+                  <div>
+                    <h3>Assignment Status</h3>
+                    <p>Completed, in progress, pending</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <div class="chart-box"><canvas id="assignmentChart"></canvas></div>
               </div>
             </div>
@@ -141,22 +166,34 @@
 
         <div class="row g-4">
           <div class="col-xl-5">
-            <div class="sf-card h-100">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-book text-primary"></i>Subject-wise Study Time</h3>
+            <div class="glass-panel dash-panel h-100">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-primary"><i class="bi bi-book"></i></span>
+                  <div>
+                    <h3>Subject-wise Study Time</h3>
+                    <p>Where your time went</p>
+                  </div>
+                </div>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <div class="chart-box chart-sm"><canvas id="subjectChart"></canvas></div>
               </div>
             </div>
           </div>
           <div class="col-xl-7">
-            <div class="sf-card h-100">
-              <div class="sf-card-header">
-                <h3 class="sf-card-title"><i class="bi bi-list-check text-success"></i>Study Time Breakdown</h3>
+            <div class="glass-panel dash-panel h-100">
+              <div class="dash-panel-head">
+                <div class="dash-panel-title">
+                  <span class="dp-icon tone-success"><i class="bi bi-list-check"></i></span>
+                  <div>
+                    <h3>Study Time Breakdown</h3>
+                    <p>By subject and priority</p>
+                  </div>
+                </div>
                 <span class="fs-12 text-muted" id="subjectTotalLabel">&nbsp;</span>
               </div>
-              <div class="sf-card-body">
+              <div class="dash-panel-body">
                 <div id="subjectBreakdown"></div>
                 <hr style="border-color:var(--sf-border)">
                 <h6 class="fw-700 fs-14 mb-3"><i class="bi bi-flag me-1"></i>Assignments by Priority</h6>

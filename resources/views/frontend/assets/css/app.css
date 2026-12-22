@@ -645,7 +645,8 @@ body.assignments-page,
 body.exams-page,
 body.subjects-page,
 body.notes-page,
-body.pomodoro-page {
+body.pomodoro-page,
+body.analytics-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .20), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -660,7 +661,8 @@ body.pomodoro-page {
 [data-bs-theme="dark"] body.exams-page,
 [data-bs-theme="dark"] body.subjects-page,
 [data-bs-theme="dark"] body.notes-page,
-[data-bs-theme="dark"] body.pomodoro-page {
+[data-bs-theme="dark"] body.pomodoro-page,
+[data-bs-theme="dark"] body.analytics-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .16), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -702,7 +704,8 @@ body.pomodoro-page {
 .exams-page .glass-panel,
 .subjects-page .glass-panel,
 .notes-page .glass-panel,
-.pomodoro-page .glass-panel {
+.pomodoro-page .glass-panel,
+.analytics-page .glass-panel {
   position: relative;
   background: linear-gradient(135deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .44));
   border: 1px solid rgba(255, 255, 255, .78);
@@ -721,7 +724,8 @@ body.pomodoro-page {
 [data-bs-theme="dark"] .exams-page .glass-panel,
 [data-bs-theme="dark"] .subjects-page .glass-panel,
 [data-bs-theme="dark"] .notes-page .glass-panel,
-[data-bs-theme="dark"] .pomodoro-page .glass-panel {
+[data-bs-theme="dark"] .pomodoro-page .glass-panel,
+[data-bs-theme="dark"] .analytics-page .glass-panel {
   background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46));
   border-color: rgba(148, 163, 184, .18);
   box-shadow:
@@ -1582,6 +1586,58 @@ body.pomodoro-page {
   .pomodoro-page .pomodoro-controls { gap: .5rem; }
   .pomodoro-page .pomodoro-controls .btn-lg { padding: .55rem 1rem; font-size: .85rem; }
   .pomodoro-page .pomo-tip { padding: .7rem .85rem; }
+}
+
+/* ==========================================================================
+   Analytics page: Aqua Glass (no water waves)
+   ========================================================================== */
+.analytics-page .dash-content { padding: 1.75rem 1.75rem 2.75rem; }
+
+/* Period toolbar */
+.analytics-page .dash-panel-body .nav-tabs { gap: .35rem; }
+.analytics-page .dash-panel-body .nav-tabs .nav-link { border: none; border-radius: 999px; padding: .45rem .9rem; font-weight: 700; font-size: .82rem; color: var(--sf-muted); background: transparent; transition: all var(--sf-transition); }
+.analytics-page .dash-panel-body .nav-tabs .nav-link.active { background: linear-gradient(135deg, var(--sf-primary), var(--sf-secondary)); color: #fff; box-shadow: 0 8px 18px -8px rgba(var(--sf-primary-rgb), .5); }
+.analytics-page .dash-panel-body .form-control { background-color: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px; font-size: .84rem; font-weight: 600; box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.analytics-page .dash-panel-body .form-control:focus { background-color: rgba(255, 255, 255, .9); border-color: rgba(var(--sf-primary-rgb), .55); box-shadow: 0 0 0 .2rem rgba(var(--sf-primary-rgb), .15); }
+[data-bs-theme="dark"] .analytics-page .dash-panel-body .form-control { background-color: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.analytics-page .dash-panel-body .btn-primary { border-radius: 999px; font-weight: 700; padding: .45rem 1rem; box-shadow: 0 10px 20px -10px rgba(var(--sf-primary-rgb), .55); }
+
+/* Stat cards */
+.analytics-page .glass-panel.an-stat { padding: 1.05rem 1.15rem; display: flex; flex-direction: column; gap: .15rem; }
+.analytics-page .glass-panel.an-stat .stat-icon { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+.analytics-page .glass-panel.an-stat .stat-label { font-size: .72rem; color: var(--sf-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; margin-top: .35rem; }
+.analytics-page .glass-panel.an-stat .stat-value { font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
+.analytics-page .glass-panel.an-stat .stat-sub { font-size: .74rem; color: var(--sf-muted); }
+
+/* Mini insight cards */
+.analytics-page .glass-panel.an-mini { border-radius: 16px; }
+.analytics-page .glass-panel.an-mini .li-icon { width: 38px; height: 38px; border-radius: 11px; font-size: .95rem; }
+
+/* Charts */
+.analytics-page .dash-panel .chart-box { min-height: 260px; }
+.analytics-page .dash-panel .chart-box.chart-sm { min-height: 230px; }
+.analytics-page .dash-panel-body canvas { max-width: 100%; }
+.analytics-page .dash-panel .subject-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; }
+.analytics-page .dash-panel-body .progress { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .82); border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 6px rgba(15, 23, 42, .10); }
+[data-bs-theme="dark"] .analytics-page .dash-panel-body .progress { background: rgba(15, 23, 42, .55); border-color: rgba(148, 163, 184, .18); }
+.analytics-page .dash-panel-body .progress-bar { border-radius: 999px; }
+.analytics-page .dash-panel-body hr { border-color: var(--sf-border); opacity: .6; }
+
+/* Range label */
+.analytics-page .eyebrow { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sf-muted); }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .analytics-page .dash-content { padding: 1.25rem 1.1rem 2.25rem; }
+}
+@media (max-width: 767.98px) {
+  .analytics-page .dash-panel-body .nav-tabs .nav-link { padding: .4rem .7rem; font-size: .76rem; }
+  .analytics-page .glass-panel.an-stat { padding: .9rem 1rem; }
+  .analytics-page .glass-panel.an-stat .stat-value { font-size: 1.35rem; }
+}
+@media (max-width: 575.98px) {
+  .analytics-page .dash-content { padding: .9rem .8rem 2rem; }
+  .analytics-page .dash-panel-body { padding: .9rem 1rem 1rem; }
 }
 
 
