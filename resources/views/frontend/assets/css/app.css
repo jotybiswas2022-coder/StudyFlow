@@ -644,7 +644,8 @@ body.planner-page,
 body.assignments-page,
 body.exams-page,
 body.subjects-page,
-body.notes-page {
+body.notes-page,
+body.pomodoro-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .20), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -658,7 +659,8 @@ body.notes-page {
 [data-bs-theme="dark"] body.assignments-page,
 [data-bs-theme="dark"] body.exams-page,
 [data-bs-theme="dark"] body.subjects-page,
-[data-bs-theme="dark"] body.notes-page {
+[data-bs-theme="dark"] body.notes-page,
+[data-bs-theme="dark"] body.pomodoro-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .16), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -699,7 +701,8 @@ body.notes-page {
 .assignments-page .glass-panel,
 .exams-page .glass-panel,
 .subjects-page .glass-panel,
-.notes-page .glass-panel {
+.notes-page .glass-panel,
+.pomodoro-page .glass-panel {
   position: relative;
   background: linear-gradient(135deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .44));
   border: 1px solid rgba(255, 255, 255, .78);
@@ -717,7 +720,8 @@ body.notes-page {
 [data-bs-theme="dark"] .assignments-page .glass-panel,
 [data-bs-theme="dark"] .exams-page .glass-panel,
 [data-bs-theme="dark"] .subjects-page .glass-panel,
-[data-bs-theme="dark"] .notes-page .glass-panel {
+[data-bs-theme="dark"] .notes-page .glass-panel,
+[data-bs-theme="dark"] .pomodoro-page .glass-panel {
   background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46));
   border-color: rgba(148, 163, 184, .18);
   box-shadow:
@@ -1502,6 +1506,84 @@ body.notes-page {
   .notes-page #noteCount { font-size: .72rem; padding: .36rem .7rem; }
   .notes-page .notes-pinned-check { justify-content: center; }
 }
+
+/* ==========================================================================
+   Pomodoro page: Aqua Glass (no water waves)
+   ========================================================================== */
+.pomodoro-page .dash-content { padding: 1.75rem 1.75rem 2.75rem; }
+
+/* Glass mode pill */
+.pomodoro-page .pomodoro-mode-pill {
+  display: inline-flex; background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 999px; padding: 4px; gap: 2px; margin-bottom: 1.8rem; flex-wrap: wrap; justify-content: center;
+  box-shadow: 0 10px 22px -18px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.pomodoro-page .pomodoro-mode-pill button { border: none; background: transparent; color: var(--sf-muted); font-weight: 700; font-size: .82rem; padding: .5rem 1rem; border-radius: 999px; transition: all var(--sf-transition); }
+.pomodoro-page .pomodoro-mode-pill button.active { background: linear-gradient(135deg, var(--sf-primary), var(--sf-secondary)); color: #fff; box-shadow: 0 8px 18px -8px rgba(var(--sf-primary-rgb), .55); }
+.pomodoro-page .pomodoro-mode-pill button.active.break-active { background: linear-gradient(135deg, #10B981, #34D399); box-shadow: 0 8px 18px -8px rgba(16, 185, 129, .55); }
+[data-bs-theme="dark"] .pomodoro-page .pomodoro-mode-pill { background: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+
+/* Ring + time */
+.pomodoro-page .pomodoro-ring { position: relative; width: min(300px, 76vw); height: min(300px, 76vw); margin: 0 auto 1.8rem; }
+.pomodoro-page .pomodoro-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.pomodoro-page .pomodoro-ring .ring-bg { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 12; }
+[data-bs-theme="dark"] .pomodoro-page .pomodoro-ring .ring-bg { stroke: rgba(148, 163, 184, .18); }
+.pomodoro-page .pomodoro-ring .ring-fg { fill: none; stroke: url(#pomoGradient); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+.pomodoro-page .pomodoro-time { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.pomodoro-page .pomodoro-time .time { font-size: clamp(2.8rem, 8vw, 4rem); font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+.pomodoro-page .pomodoro-time .label { font-size: .8rem; color: var(--sf-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin-top: .5rem; }
+
+/* Controls */
+.pomodoro-page .pomodoro-controls { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+.pomodoro-page .pomodoro-panel .dash-panel-body { padding: 1.5rem 1.35rem 1.75rem; }
+
+/* Settings card */
+.pomodoro-page .dash-panel-body .form-select {
+  background-color: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85); border-radius: 999px;
+  font-size: .86rem; font-weight: 600;
+  box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .4), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.pomodoro-page .dash-panel-body .form-select:focus { background-color: rgba(255, 255, 255, .9); border-color: rgba(var(--sf-primary-rgb), .55); box-shadow: 0 0 0 .2rem rgba(var(--sf-primary-rgb), .15); }
+[data-bs-theme="dark"] .pomodoro-page .dash-panel-body .form-select { background-color: rgba(148, 163, 184, .10); border-color: rgba(148, 163, 184, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.pomodoro-page .progress { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .82); border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 6px rgba(15, 23, 42, .10); }
+[data-bs-theme="dark"] .pomodoro-page .progress { background: rgba(15, 23, 42, .55); border-color: rgba(148, 163, 184, .18); }
+.pomodoro-page .progress-bar { background: linear-gradient(90deg, #38BDF8 0%, #6366F1 55%, #8B5CF6 100%); border-radius: 999px; box-shadow: 0 0 18px rgba(56, 189, 248, .55); }
+.pomodoro-page .pomo-tip { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .82); border-radius: 16px; padding: .85rem 1rem; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8); }
+[data-bs-theme="dark"] .pomodoro-page .pomo-tip { background: rgba(148, 163, 184, .09); border-color: rgba(148, 163, 184, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+
+/* Today's sessions list */
+.pomodoro-page #todaySessionsList .list-item { align-items: center; gap: .75rem; padding: .65rem .75rem; margin-bottom: .4rem; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .72); background: rgba(255, 255, 255, .46); box-shadow: 0 10px 24px -22px rgba(15, 23, 42, .45), inset 0 1px 0 rgba(255, 255, 255, .8); transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.pomodoro-page #todaySessionsList .list-item:hover { background: rgba(255, 255, 255, .72); transform: translateY(-2px); }
+[data-bs-theme="dark"] .pomodoro-page #todaySessionsList .list-item { background: rgba(148, 163, 184, .07); border-color: rgba(148, 163, 184, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04); }
+[data-bs-theme="dark"] .pomodoro-page #todaySessionsList .list-item:hover { background: rgba(148, 163, 184, .12); }
+.pomodoro-page #todaySessionsList .list-item .li-icon { width: 36px; height: 36px; border-radius: 11px; font-size: .95rem; }
+.pomodoro-page #todaySessionsList .list-item .li-title { font-size: .86rem; font-weight: 700; }
+.pomodoro-page #todaySessionsList .list-item .li-sub { font-size: .72rem; }
+.pomodoro-page #todaySessionsList .sf-state { padding: 1.5rem 1rem; }
+
+/* Modals none (no modal on this page) */
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .pomodoro-page .dash-content { padding: 1.25rem 1.1rem 2.25rem; }
+}
+@media (max-width: 767.98px) {
+  .pomodoro-page .pomodoro-panel .dash-panel-body { padding: .5rem 1rem 1.25rem; }
+  .pomodoro-page .pomodoro-ring { width: min(260px, 78vw); height: min(260px, 78vw); }
+  .pomodoro-page .pomodoro-time .time { font-size: clamp(2.4rem, 10vw, 3.2rem); }
+}
+@media (max-width: 575.98px) {
+  .pomodoro-page .dash-content { padding: .9rem .8rem 2rem; }
+  .pomodoro-page .pomodoro-panel .dash-panel-head { padding: .9rem .95rem .55rem; }
+  .pomodoro-page .pomodoro-panel .dash-panel-body { padding: .3rem .95rem 1.1rem; }
+  .pomodoro-page .pomodoro-mode-pill { margin-bottom: 1.2rem; }
+  .pomodoro-page .pomodoro-mode-pill button { padding: .45rem .8rem; font-size: .76rem; }
+  .pomodoro-page .pomodoro-controls { gap: .5rem; }
+  .pomodoro-page .pomodoro-controls .btn-lg { padding: .55rem 1rem; font-size: .85rem; }
+  .pomodoro-page .pomo-tip { padding: .7rem .85rem; }
+}
+
 
 
 
