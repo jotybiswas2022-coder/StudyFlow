@@ -10,9 +10,20 @@
 
   function greeting() {
     const h = new Date().getHours();
-    if (h < 12) return 'Good morning';
-    if (h < 18) return 'Good afternoon';
-    return 'Good evening';
+    if (h >= 5 && h < 12) return 'Good morning';
+    if (h >= 12 && h < 17) return 'Good afternoon';
+    if (h >= 17 && h < 21) return 'Good evening';
+    return 'Good night';
+  }
+
+  let greetingUser = null;
+
+  // Keep the greeting and date in sync with the real clock.
+  function refreshGreeting(user) {
+    if (user) greetingUser = user;
+    const now = new Date();
+    setText('welcomeDate', greeting().toUpperCase() + ' · ' + ui.formatDateLong(now).toUpperCase());
+    if (greetingUser) setText('welcomeName', greetingUser.name.split(' ')[0]);
   }
 
   function setText(id, value) {
@@ -183,8 +194,7 @@
     const s = data.stats;
 
     // Welcome
-    setText('welcomeDate', greeting().toUpperCase() + ' · ' + ui.formatDateLong(new Date()).toUpperCase());
-    setText('welcomeName', user.name.split(' ')[0]);
+    refreshGreeting(user);
     let sub = "Let's make today a productive study day.";
     if (s.overdue_assignments > 0) sub = 'You have ' + s.overdue_assignments + ' overdue assignment' + (s.overdue_assignments === 1 ? '' : 's') + '. Let\'s catch up!';
     else if (s.upcoming_exams > 0) sub = 'You have ' + s.upcoming_exams + ' upcoming exam' + (s.upcoming_exams === 1 ? '' : 's') + ' to prepare for.';
@@ -256,6 +266,9 @@
     }
 
     await load();
+
+    // Update the greeting when the clock moves to another part of the day
+    setInterval(() => refreshGreeting(), 30000);
 
     // Refresh when user comes back to the tab (e.g. after finishing a pomodoro)
     document.addEventListener('visibilitychange', () => {
