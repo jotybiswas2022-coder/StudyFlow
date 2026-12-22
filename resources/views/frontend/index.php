@@ -8,346 +8,676 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366F1'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='white'/%3E%3C/svg%3E">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    .pd-bars { display: flex; align-items: flex-end; gap: 10px; height: 120px; padding: 8px 4px 0; }
-    .pd-bars .pd-bar { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #8B5CF6, #6366F1); opacity: .85; min-height: 8px; transition: height .8s ease; }
-    .pd-chart-title { font-size: .68rem; font-weight: 700; color: var(--sf-muted); margin-bottom: 2px; }
-    .pd-todo { display: flex; align-items: center; gap: .5rem; font-size: .68rem; padding: .35rem .5rem; border: 1px solid var(--sf-border); border-radius: 8px; background: var(--sf-surface); }
-    .pd-todo .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --primary: #6366F1;
+      --violet: #8B5CF6;
+      --green: #10B981;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --border: #E2E8F0;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body.landing-page {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin: 0; }
+    .container { max-width: 1120px; }
+    .section { padding: 72px 0; }
+    .section + .section { border-top: 1px solid var(--border); }
+    .eyebrow { font-size: 13px; font-weight: 600; color: var(--primary); text-transform: none; letter-spacing: 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 14px; }
+
+    /* Navbar */
+    .landing-nav { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .landing-nav .navbar-brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: var(--text); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .landing-nav .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+    .landing-nav .nav-link { color: var(--text); font-weight: 500; font-size: 15px; padding: 8px 12px !important; }
+    .landing-nav .nav-link:hover { color: var(--primary); }
+    .landing-nav .btn { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-md); }
+    .landing-nav .btn-primary { background: var(--primary); border: none; color: #fff; }
+    .landing-nav .btn-primary:hover { background: #4F46E5; }
+    .landing-nav .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .landing-nav .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Hero */
+    .hero { padding: 56px 0 64px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin-bottom: 16px; }
+    .hero .lead { font-size: 17px; color: var(--muted); max-width: 480px; margin-bottom: 24px; }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .hero .actions .btn { padding: 12px 20px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); }
+    .hero .actions .btn-primary { background: var(--primary); border: none; color: #fff; }
+    .hero .actions .btn-primary:hover { background: #4F46E5; }
+    .hero .actions .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .hero .sample-note { font-size: 13px; color: var(--muted); }
+    .hero-right { position: relative; }
+
+    /* Timetable */
+    .timetable { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; }
+    .timetable-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .timetable-head h3 { font-size: 16px; }
+    .timetable-head .sample { font-size: 12px; color: var(--muted); }
+    .tt-grid { display: grid; grid-template-columns: 48px repeat(7, 1fr); gap: 4px; position: relative; }
+    .tt-corner { }
+    .tt-day { font-size: 12px; font-weight: 600; text-align: center; color: var(--muted); padding: 4px 0; }
+    .tt-day.today { color: var(--primary); font-weight: 700; }
+    .tt-hour { font-size: 11px; color: var(--muted); text-align: right; padding-right: 6px; height: 44px; display: flex; align-items: flex-start; }
+    .tt-cell { height: 44px; border: 1px solid var(--border); border-radius: 4px; position: relative; background: var(--surface); }
+    .tt-task { position: absolute; left: 2px; right: 2px; border-radius: 4px; padding: 2px 4px; font-size: 11px; font-weight: 500; color: #fff; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity .2s, transform .2s; }
+    .tt-task.done { text-decoration: line-through; opacity: .5; }
+    .tt-task .subj { font-size: 10px; opacity: .85; }
+    .tt-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--primary); z-index: 5; pointer-events: none; }
+    .tt-now::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    .tt-progress { margin-top: 12px; }
+    .tt-progress .bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .tt-progress .fill { height: 100%; background: var(--primary); width: 0%; transition: width .4s ease; }
+    .tt-progress .label { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; }
+    .tt-controls { display: flex; gap: 8px; margin-top: 10px; }
+    .tt-controls button { font-size: 12px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+    .tt-controls button:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Features */
+    .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0; }
+    .feature-row.reverse { direction: rtl; }
+    .feature-row.reverse > * { direction: ltr; }
+    .feature-row h2 { font-size: 26px; margin-bottom: 12px; }
+    .feature-row p { color: var(--muted); margin-bottom: 12px; max-width: 440px; }
+    .feature-row ul { list-style: none; padding: 0; margin: 0; }
+    .feature-row li { padding: 4px 0; font-size: 15px; display: flex; gap: 8px; }
+    .feature-row li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin-top: 9px; flex-shrink: 0; }
+    .feature-visual { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; min-height: 200px; }
+    .compact-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px 0 40px; }
+    .compact-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+    .compact-card h4 { font-size: 15px; margin-bottom: 4px; }
+    .compact-card p { font-size: 13px; color: var(--muted); margin: 0; }
+    .compact-card .icon { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; color: #fff; font-size: 15px; }
+
+    /* How it works */
+    .steps { display: flex; gap: 24px; align-items: flex-start; }
+    .step { flex: 1; }
+    .step-num { width: 36px; height: 36px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .step h4 { font-size: 17px; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 14px; margin: 0; }
+    .step-arrow { align-self: center; color: var(--muted); font-size: 20px; margin-top: 12px; }
+
+    /* Benefits */
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .benefit-col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; min-height: 280px; position: relative; overflow: hidden; }
+    .benefit-col h3 { font-size: 18px; margin-bottom: 12px; }
+    .benefit-block { position: absolute; border-radius: 6px; padding: 6px 8px; font-size: 12px; font-weight: 500; color: #fff; transition: all .5s ease; }
+    .benefit-toggle { display: flex; gap: 8px; margin-bottom: 16px; }
+    .benefit-toggle button { padding: 8px 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; }
+    .benefit-toggle button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Dashboard preview */
+    .dash-preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 20px; position: relative; }
+    .dash-preview .callout { position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px; font-size: 13px; max-width: 200px; box-shadow: 0 4px 12px rgba(15,23,42,.08); }
+    .callout::before { content: ''; position: absolute; width: 8px; height: 8px; background: var(--primary); border-radius: 50%; }
+    .callout.c1 { top: -12px; right: 24px; }
+    .callout.c2 { bottom: 24px; left: -12px; }
+    .callout.c3 { top: 50%; right: -12px; }
+
+    /* CTA */
+    .cta { background: var(--primary); color: #fff; border-radius: var(--radius-xl); padding: 48px 32px; text-align: center; }
+    .cta h2 { color: #fff; font-size: 30px; margin-bottom: 8px; }
+    .cta p { color: rgba(255,255,255,.85); margin-bottom: 24px; }
+    .cta .btn { background: #fff; color: var(--primary); border: none; padding: 12px 24px; font-weight: 600; border-radius: var(--radius-md); }
+    .cta .btn:hover { background: #F1F5F9; }
+
+    /* Footer */
+    .landing-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 40px 0 24px; }
+    .landing-footer a { color: var(--muted); font-size: 14px; text-decoration: none; }
+    .landing-footer a:hover { color: var(--primary); }
+    .landing-footer .fw-bold { font-weight: 700; color: var(--text); }
+
+    /* Pomodoro mini */
+    .pomo-mini { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .pomo-ring { position: relative; width: 140px; height: 140px; }
+    .pomo-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .pomo-ring .bg { fill: none; stroke: var(--border); stroke-width: 8; }
+    .pomo-ring .fg { fill: none; stroke: var(--primary); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .5s linear; }
+    .pomo-time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; }
+    .pomo-btns { display: flex; gap: 8px; }
+    .pomo-btns button { padding: 6px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; }
+    .pomo-btns button:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Exam countdown */
+    .exam-countdown { font-size: 13px; color: var(--muted); }
+    .exam-countdown b { color: var(--red); font-weight: 700; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .feature-row { grid-template-columns: 1fr; gap: 24px; }
+      .feature-row.reverse { direction: ltr; }
+      .benefits { grid-template-columns: 1fr; }
+      .compact-features { grid-template-columns: 1fr; }
+      .steps { flex-direction: column; gap: 16px; }
+      .step-arrow { display: none; }
+      .hero { padding: 32px 0 40px; }
+      .hero-right { margin-top: 32px; }
+    }
+    @media (max-width: 600px) {
+      .tt-grid { grid-template-columns: 40px repeat(7, 1fr); }
+      .tt-day { font-size: 10px; }
+      .tt-task { font-size: 10px; }
+      .hero h1 { font-size: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tt-now, .benefit-block, .pomo-ring .fg { transition: none !important; animation: none !important; }
+    }
+    /* Focus */
+    a:focus, button:focus, input:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
   </style>
 </head>
 <body class="landing-page">
-  <!-- ============ NAVBAR ============ -->
-  <nav class="navbar navbar-expand-lg landing-nav" id="landingNav">
-    <div class="container">
+  <!-- Navbar -->
+  <nav class="landing-nav">
+    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
       <a class="navbar-brand" href="index">
         <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow
       </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavMenu" aria-controls="landingNavMenu" aria-expanded="false" aria-label="Toggle navigation">
-        <i class="bi bi-list fs-2"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="landingNavMenu">
-        <ul class="navbar-nav mx-auto gap-lg-1">
-          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-          <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
-          <li class="nav-item"><a class="nav-link" href="#preview">Preview</a></li>
-        </ul>
-        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0 flex-wrap">
-          <button class="btn btn-icon btn-soft-secondary" type="button" data-theme-toggle title="Toggle light/dark mode" aria-label="Toggle theme"><i class="bi bi-moon-stars" data-theme-icon></i></button>
-          <a href="login" class="btn btn-soft-secondary" data-auth="guest">Login</a>
-          <a href="dashboard" class="btn btn-primary d-none" data-auth="user"><i class="bi bi-grid-1x2"></i> Dashboard</a>
-          <a href="register" class="btn btn-gradient" data-auth="guest">Get Started <i class="bi bi-arrow-right"></i></a>
-        </div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="btn btn-ghost" href="login">Login</a>
+        <a class="btn btn-primary" href="register">Get Started</a>
       </div>
     </div>
   </nav>
 
-  <!-- ============ HERO ============ -->
-  <header class="hero">
+  <!-- Hero -->
+  <section class="hero">
     <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <span class="hero-badge"><i class="bi bi-stars"></i> Built for students who want to achieve more</span>
-          <h1 class="mt-3">Take Control of Your <span class="gradient-text">Study Life.</span></h1>
-          <p class="lead mt-3">Organize your schedule, manage assignments, track study hours, and achieve your academic goals with StudyFlow.</p>
-          <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="register" class="btn btn-gradient btn-lg"><i class="bi bi-rocket-takeoff"></i> Get Started</a>
-            <a href="login" class="btn btn-soft-secondary btn-lg"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <h1>Take Control of Your Study Life.</h1>
+          <p class="lead">Organize your schedule, manage assignments, track study hours, and achieve your academic goals with StudyFlow.</p>
+          <div class="actions">
+            <a href="register" class="btn btn-primary">Get Started</a>
+            <a href="login" class="btn btn-ghost">Login</a>
           </div>
-          <div class="d-flex flex-wrap gap-4 mt-4 small text-muted">
-            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Free to use</span>
-            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Private student data</span>
-            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Works on every device</span>
-          </div>
-          <div class="hero-stats">
-            <div><div class="num gradient-text">10+</div><div class="lbl">Built-in study tools</div></div>
-            <div><div class="num gradient-text">24/7</div><div class="lbl">Pomodoro focus timer</div></div>
-            <div><div class="num gradient-text">100%</div><div class="lbl">Real progress tracking</div></div>
-          </div>
+          <p class="sample-note">Sample data shown. Your own schedule appears after you sign in.</p>
         </div>
-        <div class="col-lg-6">
-          <div class="hero-visual">
-            <div class="preview-window">
-              <div class="pw-bar">
-                <span class="pw-dot" style="background:#EF4444"></span>
-                <span class="pw-dot" style="background:#F59E0B"></span>
-                <span class="pw-dot" style="background:#10B981"></span>
-                <span class="ms-2 fs-12 text-muted fw-600">studyflow.app/dashboard</span>
-              </div>
-              <div class="preview-dash">
-                <div class="pd-side">
-                  <span class="on"><i class="bi bi-grid-1x2"></i>Dashboard</span>
-                  <span><i class="bi bi-calendar3"></i>Planner</span>
-                  <span><i class="bi bi-journal-text"></i>Assignments</span>
-                  <span><i class="bi bi-mortarboard"></i>Exams</span>
-                  <span><i class="bi bi-book"></i>Subjects</span>
-                  <span><i class="bi bi-stopwatch"></i>Pomodoro</span>
-                  <span><i class="bi bi-bar-chart-line"></i>Analytics</span>
-                </div>
-                <div class="pd-body">
-                  <div class="pd-stats">
-                    <div class="pd-stat"><small>Assignments</small><b>12</b></div>
-                    <div class="pd-stat"><small>Study Hours</small><b>24.5h</b></div>
-                    <div class="pd-stat"><small>Study Streak</small><b>5 days</b></div>
-                  </div>
-                  <div class="pd-chart">
-                    <div class="pd-chart-title">Weekly Study Activity</div>
-                    <div class="pd-bars">
-                      <div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div>
-                      <div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div>
-                    </div>
-                  </div>
-                  <div class="d-grid gap-1">
-                    <div class="pd-todo"><span class="dot" style="background:#EF4444"></span> Calculus Problem Set · High priority</div>
-                    <div class="pd-todo"><span class="dot" style="background:#6366F1"></span> Binary Search Tree · In progress</div>
-                  </div>
-                </div>
-              </div>
+        <div class="col-lg-7 hero-right">
+          <div class="timetable" id="timetable">
+            <div class="timetable-head">
+              <h3>This week</h3>
+              <span class="sample">Sample routine</span>
             </div>
-            <div class="float-card fc-1">
-              <span class="stat-icon bg-soft-success" style="width:38px;height:38px;font-size:1rem"><i class="bi bi-check2-circle"></i></span>
-              <div><div class="fw-700 fs-13">Focus session done</div><div class="fs-12 text-muted">25 minutes tracked</div></div>
+            <div class="tt-grid" id="ttGrid"></div>
+            <div class="tt-progress">
+              <div class="bar"><div class="fill" id="ttFill"></div></div>
+              <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
             </div>
-            <div class="float-card fc-2">
-              <span class="stat-icon bg-soft-warning" style="width:38px;height:38px;font-size:1rem"><i class="bi bi-fire"></i></span>
-              <div><div class="fw-700 fs-13">Study streak</div><div class="fs-12 text-muted">Keep it going!</div></div>
+            <div class="tt-controls">
+              <button type="button" id="ttPause">Pause demo</button>
+              <button type="button" id="ttReset">Reset</button>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <!-- ============ FEATURES ============ -->
+  <!-- Features -->
   <section class="section" id="features">
     <div class="container">
-      <div class="text-center">
-        <div class="eyebrow">Features</div>
-        <h2 class="section-title mt-2">Everything you need to <span class="gradient-text">study smarter</span></h2>
-        <p class="section-sub">StudyFlow brings your classes, deadlines, notes and focus sessions into one clean workspace.</p>
+      <p class="eyebrow">Features</p>
+      <h2 style="font-size:28px;margin-bottom:8px">Everything you need to study smarter</h2>
+      <p class="muted" style="max-width:560px;margin-bottom:32px">StudyFlow brings your classes, deadlines, notes and focus sessions into one place.</p>
+
+      <!-- Row 1: Planner -->
+      <div class="feature-row">
+        <div>
+          <h2>Smart Study Planner</h2>
+          <p>Plan your day and week with a calendar view. Get a warning when two study blocks overlap.</p>
+          <ul>
+            <li>Weekly and daily views</li>
+            <li>Overlap warnings</li>
+            <li>Color coded by subject</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+            <div style="height:8px;background:var(--primary);border-radius:4px"></div>
+            <div style="height:8px;background:var(--violet);border-radius:4px"></div>
+            <div style="height:8px;background:var(--green);border-radius:4px"></div>
+            <div style="height:8px;background:var(--amber);border-radius:4px"></div>
+            <div style="height:8px;background:var(--red);border-radius:4px"></div>
+            <div style="height:8px;background:var(--primary);border-radius:4px"></div>
+            <div style="height:8px;background:var(--violet);border-radius:4px"></div>
+          </div>
+          <div style="margin-top:12px;font-size:13px;color:var(--muted)">Mon 8:00 Accounting review, 10:00 Business Law reading, 14:00 study block.</div>
+        </div>
       </div>
-      <div class="row g-4 mt-4">
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-panel feature-card">
-            <span class="feature-icon bg-soft-primary"><i class="bi bi-calendar3"></i></span>
-            <h5>Smart Study Planner</h5>
-            <p class="text-muted mb-0">Plan your day and week with a calendar view. Get a warning when two study blocks overlap.</p>
+
+      <!-- Row 2: Assignments -->
+      <div class="feature-row reverse">
+        <div>
+          <h2>Assignment Tracker</h2>
+          <p>Track every assignment with priority, status and deadlines. Overdue work is highlighted at a glance.</p>
+          <ul>
+            <li>Priority and status labels</li>
+            <li>Due date reminders</li>
+            <li>Subject linked</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:6px"><span style="font-size:13px">Accounting problem set</span><span style="font-size:12px;color:var(--red);font-weight:600">Due Sunday</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:6px"><span style="font-size:13px">Business Law essay draft</span><span style="font-size:12px;color:var(--amber);font-weight:600">In progress</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:6px"><span style="font-size:13px">Statistics quiz prep</span><span style="font-size:12px;color:var(--green);font-weight:600">Done</span></div>
           </div>
         </div>
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-panel feature-card">
-            <span class="feature-icon bg-soft-secondary"><i class="bi bi-journal-check"></i></span>
-            <h5>Assignment Tracker</h5>
-            <p class="text-muted mb-0">Track every assignment with priority, status and deadlines. Overdue work is highlighted at a glance.</p>
+      </div>
+
+      <!-- Row 3: Pomodoro -->
+      <div class="feature-row">
+        <div>
+          <h2>Pomodoro Timer</h2>
+          <p>Focus for 25 minutes, then take a break. Completed sessions are saved and counted as real study time.</p>
+          <ul>
+            <li>25 minute focus blocks</li>
+            <li>Short and long breaks</li>
+            <li>Sessions saved to history</li>
+          </ul>
+        </div>
+        <div class="feature-visual pomo-mini">
+          <div class="pomo-ring">
+            <svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"></circle><circle class="fg" id="pomoFg" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="0"></circle></svg>
+            <div class="pomo-time" id="pomoTime">25:00</div>
+          </div>
+          <div class="pomo-btns">
+            <button type="button" id="pomoStart">Start</button>
+            <button type="button" id="pomoPause">Pause</button>
+            <button type="button" id="pomoResume">Resume</button>
+            <button type="button" id="pomoReset">Reset</button>
           </div>
         </div>
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-panel feature-card">
-            <span class="feature-icon bg-soft-warning"><i class="bi bi-mortarboard"></i></span>
-            <h5>Exam Countdown</h5>
-            <p class="text-muted mb-0">Never miss an exam. See the days remaining, the time, the room and a full exam history.</p>
-          </div>
+      </div>
+
+      <!-- Compact features -->
+      <div class="compact-features">
+        <div class="compact-card">
+          <span class="icon" style="background:var(--amber)"><i class="bi bi-mortarboard"></i></span>
+          <h4>Exam Countdown</h4>
+          <p>See days remaining, time, room and a full exam history. Midterm in 6 days.</p>
+          <p class="exam-countdown" style="margin-top:6px">Next exam: <b id="examCountdown">-- days</b></p>
         </div>
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-panel feature-card">
-            <span class="feature-icon bg-soft-danger"><i class="bi bi-stopwatch"></i></span>
-            <h5>Pomodoro Timer</h5>
-            <p class="text-muted mb-0">Focus for 25 minutes, then take a break. Completed sessions are saved and counted as real study time.</p>
-          </div>
+        <div class="compact-card">
+          <span class="icon" style="background:var(--violet)"><i class="bi bi-sticky"></i></span>
+          <h4>Subjects and Notes</h4>
+          <p>Organise subjects with colors, write rich notes, pin the important ones.</p>
         </div>
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-panel feature-card">
-            <span class="feature-icon bg-soft-success"><i class="bi bi-bar-chart-line"></i></span>
-            <h5>Progress Analytics</h5>
-            <p class="text-muted mb-0">Interactive charts show study hours by day, week and month, plus consistency and completion rate.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-4 reveal">
-          <div class="glass-panel feature-card">
-            <span class="feature-icon bg-soft-info"><i class="bi bi-sticky"></i></span>
-            <h5>Subjects &amp; Notes</h5>
-            <p class="text-muted mb-0">Organise subjects with colors, write rich notes, and pin the important ones for quick access.</p>
-          </div>
+        <div class="compact-card">
+          <span class="icon" style="background:var(--green)"><i class="bi bi-bar-chart-line"></i></span>
+          <h4>Progress Analytics</h4>
+          <p>Interactive charts show study hours by day, week and month, plus consistency.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="section" id="how-it-works" style="background:var(--sf-surface);border-top:1px solid var(--sf-border);border-bottom:1px solid var(--sf-border)">
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
     <div class="container">
-      <div class="text-center">
-        <div class="eyebrow">How It Works</div>
-        <h2 class="section-title mt-2">Three simple steps to a better study routine</h2>
-        <p class="section-sub">Start in minutes. No setup needed.</p>
-      </div>
-      <div class="row g-4 mt-4">
-        <div class="col-md-4 reveal">
-          <div class="text-center px-3">
-            <div class="step-num">1</div>
-            <h5>Create your account</h5>
-            <p class="text-muted mb-0">Sign up as a student and add your subjects with name, code and color.</p>
-          </div>
+      <p class="eyebrow">How it works</p>
+      <h2 style="font-size:28px;margin-bottom:8px">Three steps to a better routine</h2>
+      <p class="muted" style="max-width:560px;margin-bottom:32px">Start in minutes. No setup needed.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Create your account</h4>
+          <p>Sign up and add your subjects with name, code and color.</p>
         </div>
-        <div class="col-md-4 reveal">
-          <div class="text-center px-3">
-            <div class="step-num">2</div>
-            <h5>Plan and track your work</h5>
-            <p class="text-muted mb-0">Add study plans, assignments and exams. Use the Pomodoro timer while you study.</p>
-          </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Plan and track</h4>
+          <p>Add study plans, assignments and exams. Use the Pomodoro timer while you study.</p>
         </div>
-        <div class="col-md-4 reveal">
-          <div class="text-center px-3">
-            <div class="step-num">3</div>
-            <h5>Review and improve</h5>
-            <p class="text-muted mb-0">Follow your streak, study hours and completion rate to build better habits.</p>
-          </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Review and improve</h4>
+          <p>Follow your streak, study hours and completion rate to build better habits.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ BENEFITS ============ -->
+  <!-- Benefits -->
   <section class="section" id="benefits">
     <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <div class="eyebrow">Benefits for Students</div>
-          <h2 class="section-title mt-2">Less stress. More focus. Better results.</h2>
-          <p class="text-muted mt-3">Students lose hours every week deciding what to study next. StudyFlow removes the guesswork so you can spend your energy on learning.</p>
-          <div class="d-grid gap-3 mt-4">
-            <div class="benefit-item"><i class="bi bi-check-circle-fill"></i><div><div class="fw-700">Never miss a deadline</div><div class="text-muted fs-14">Deadline and exam reminders keep you ahead of your schedule.</div></div></div>
-            <div class="benefit-item"><i class="bi bi-check-circle-fill"></i><div><div class="fw-700">Study with real focus</div><div class="text-muted fs-14">The Pomodoro timer turns study time into short, focused sessions.</div></div></div>
-            <div class="benefit-item"><i class="bi bi-check-circle-fill"></i><div><div class="fw-700">See your progress clearly</div><div class="text-muted fs-14">Charts show how many hours you studied and how consistent you are.</div></div></div>
-            <div class="benefit-item"><i class="bi bi-check-circle-fill"></i><div><div class="fw-700">Keep your work organised</div><div class="text-muted fs-14">Subjects, notes and assignments stay connected in one place.</div></div></div>
-            <div class="benefit-item"><i class="bi bi-check-circle-fill"></i><div><div class="fw-700">Your data stays private</div><div class="text-muted fs-14">Every record belongs to your account only. No other student can see it.</div></div></div>
-          </div>
+      <p class="eyebrow">Benefits</p>
+      <h2 style="font-size:28px;margin-bottom:8px">Less stress. More focus. Better results.</h2>
+      <p class="muted" style="max-width:560px;margin-bottom:24px">Students lose hours deciding what to study next. StudyFlow removes the guesswork.</p>
+      <div class="benefit-toggle">
+        <button type="button" class="active" data-view="messy">Messy week</button>
+        <button type="button" data-view="planned">Planned week</button>
+      </div>
+      <div class="benefits">
+        <div class="benefit-col" id="messyCol">
+          <h3>Messy exam week</h3>
+          <div class="benefit-block" style="top:40px;left:10px;width:120px;background:var(--red)">Assignment due Sunday</div>
+          <div class="benefit-block" style="top:90px;left:60px;width:110px;background:var(--amber)">Midterm Tuesday</div>
+          <div class="benefit-block" style="top:150px;left:20px;width:130px;background:var(--violet)">Reading not done</div>
+          <div class="benefit-block" style="top:210px;left:80px;width:100px;background:var(--red)">Overdue task</div>
         </div>
-        <div class="col-lg-6">
-          <div class="row g-3">
-            <div class="col-6 reveal"><div class="glass-panel p-4"><span class="stat-icon bg-soft-primary mb-3"><i class="bi bi-calendar-week"></i></span><div class="fw-700">Weekly Schedule</div><div class="text-muted fs-13">Daily and weekly study views</div></div></div>
-            <div class="col-6 reveal"><div class="sf-card p-4 mt-4"><span class="stat-icon bg-soft-warning mb-3"><i class="bi bi-bell"></i></span><div class="fw-700">Smart Reminders</div><div class="text-muted fs-13">Deadlines, exams and goals</div></div></div>
-            <div class="col-6 reveal"><div class="glass-panel p-4"><span class="stat-icon bg-soft-success mb-3"><i class="bi bi-fire"></i></span><div class="fw-700">Study Streaks</div><div class="text-muted fs-13">Stay motivated every day</div></div></div>
-            <div class="col-6 reveal"><div class="sf-card p-4 mt-4"><span class="stat-icon bg-soft-danger mb-3"><i class="bi bi-pie-chart"></i></span><div class="fw-700">Subject Insights</div><div class="text-muted fs-13">Time spent per subject</div></div></div>
+        <div class="benefit-col" id="plannedCol">
+          <h3>Planned exam week</h3>
+          <div class="benefit-block" data-planned="1" style="top:40px;left:10px;width:120px;background:var(--green)">Mon 8:00 review</div>
+          <div class="benefit-block" data-planned="2" style="top:40px;left:140px;width:110px;background:var(--primary)">Tue exam prep</div>
+          <div class="benefit-block" data-planned="3" style="top:90px;left:10px;width:130px;background:var(--violet)">Wed reading block</div>
+          <div class="benefit-block" data-planned="4" style="top:90px;left:150px;width:100px;background:var(--amber)">Thu practice quiz</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard preview -->
+  <section class="section" id="preview">
+    <div class="container">
+      <p class="eyebrow">Dashboard preview</p>
+      <h2 style="font-size:28px;margin-bottom:8px">Your whole study life in one view</h2>
+      <p class="muted" style="max-width:560px;margin-bottom:24px">Statistics, schedules, deadlines, exams and charts update from your real records.</p>
+      <div class="dash-preview">
+        <div class="callout c1">Today's schedule and upcoming deadlines</div>
+        <div class="callout c2">Weekly study hours from real sessions</div>
+        <div class="callout c3">Streak and goal progress</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Assignments</div><div style="font-size:20px;font-weight:700">12</div></div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Completed</div><div style="font-size:20px;font-weight:700">4</div></div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Pending</div><div style="font-size:20px;font-weight:700">8</div></div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Exams</div><div style="font-size:20px;font-weight:700">4</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:140px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:8px">Weekly Study Activity</div>
+            <div style="display:flex;align-items:flex-end;gap:6px;height:90px">
+              <div style="flex:1;background:var(--primary);border-radius:4px;height:40%"></div>
+              <div style="flex:1;background:var(--primary);border-radius:4px;height:65%"></div>
+              <div style="flex:1;background:var(--primary);border-radius:4px;height:50%"></div>
+              <div style="flex:1;background:var(--primary);border-radius:4px;height:80%"></div>
+              <div style="flex:1;background:var(--primary);border-radius:4px;height:60%"></div>
+              <div style="flex:1;background:var(--primary);border-radius:4px;height:90%"></div>
+              <div style="flex:1;background:var(--primary);border-radius:4px;height:70%"></div>
+            </div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px">
+            <div style="font-size:12px;font-weight:600;margin-bottom:8px">Today's Schedule</div>
+            <div style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">08:00 Morning calculus review</div>
+            <div style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">14:00 Data structures study</div>
+            <div style="font-size:12px;padding:4px 0">19:00 Physics lab report</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ DASHBOARD PREVIEW ============ -->
-  <section class="section" id="preview" style="background:var(--sf-surface);border-top:1px solid var(--sf-border);border-bottom:1px solid var(--sf-border)">
+  <!-- Final CTA -->
+  <section class="section">
     <div class="container">
-      <div class="text-center">
-        <div class="eyebrow">Dashboard Preview</div>
-        <h2 class="section-title mt-2">Your whole study life in one view</h2>
-        <p class="section-sub">Statistics, schedules, deadlines, exams and charts update from your real records.</p>
-      </div>
-      <div class="row justify-content-center mt-5">
-        <div class="col-lg-10">
-          <div class="preview-window reveal">
-            <div class="pw-bar">
-              <span class="pw-dot" style="background:#EF4444"></span>
-              <span class="pw-dot" style="background:#F59E0B"></span>
-              <span class="pw-dot" style="background:#10B981"></span>
-              <span class="ms-2 fs-12 text-muted fw-600">Dashboard overview</span>
-            </div>
-            <div class="p-3 p-md-4" style="background:var(--sf-bg)">
-              <div class="row g-3">
-                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-primary"><i class="bi bi-journal-text"></i></span><div class="mt-2"><div class="stat-label">Total Assignments</div><div class="stat-value">12</div></div></div></div>
-                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-success"><i class="bi bi-check2-circle"></i></span><div class="mt-2"><div class="stat-label">Completed</div><div class="stat-value">4</div></div></div></div>
-                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-warning"><i class="bi bi-hourglass-split"></i></span><div class="mt-2"><div class="stat-label">Pending</div><div class="stat-value">8</div></div></div></div>
-                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-secondary"><i class="bi bi-mortarboard"></i></span><div class="mt-2"><div class="stat-label">Upcoming Exams</div><div class="stat-value">4</div></div></div></div>
-              </div>
-              <div class="row g-3 mt-1">
-                <div class="col-md-7">
-                  <div class="glass-panel p-3">
-                    <div class="d-flex justify-content-between align-items-center mb-2"><strong class="fs-14">Weekly Study Activity</strong><span class="sf-badge bg-soft-primary">Last 7 days</span></div>
-                    <div class="pd-bars" style="height:150px">
-                      <div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div>
-                      <div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-5">
-                  <div class="sf-card p-3 h-100">
-                    <strong class="fs-14 d-block mb-2">Today's Schedule</strong>
-                    <div class="d-grid gap-2">
-                      <div class="pd-todo"><span class="dot" style="background:#10B981"></span> 08:00 · Morning calculus review</div>
-                      <div class="pd-todo"><span class="dot" style="background:#6366F1"></span> 14:00 · Data structures study</div>
-                      <div class="pd-todo"><span class="dot" style="background:#F59E0B"></span> 19:00 · Physics lab report</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA ============ -->
-  <section class="section pb-5">
-    <div class="container">
-      <div class="cta-band reveal">
+      <div class="cta">
         <h2>Ready to take control of your study life?</h2>
-        <p>Join StudyFlow today and turn your goals into a plan you can actually follow.</p>
-        <div class="d-flex flex-wrap gap-3 justify-content-center">
-          <a href="register" class="btn btn-light btn-lg fw-700 text-primary"><i class="bi bi-rocket-takeoff"></i> Get Started</a>
-          <a href="login" class="btn btn-outline-light btn-lg"><i class="bi bi-box-arrow-in-right"></i> Login</a>
-        </div>
+        <p>Join StudyFlow today and turn your goals into a plan you can follow.</p>
+        <a href="register" class="btn">Get Started</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- Footer -->
   <footer class="landing-footer">
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <a class="auth-logo mb-3" href="index"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
-          <p class="text-muted fs-14 mt-3 mb-0">Plan Better. Study Smarter. Achieve More.<br>StudyFlow is a student productivity platform for planning study time, tracking assignments and exams, taking notes and measuring real progress.</p>
+          <a class="navbar-brand mb-2" href="index" style="display:inline-flex"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
+          <p class="muted small mt-2 mb-0">Plan Better. Study Smarter. Achieve More.<br>StudyFlow is a student productivity platform for planning study time, tracking assignments and exams, taking notes and measuring real progress.</p>
         </div>
         <div class="col-6 col-lg-2">
-          <div class="fw-700 mb-2 fs-14">Product</div>
+          <div class="fw-bold mb-2 small">Product</div>
           <div class="d-grid gap-2">
             <a href="#features">Features</a>
-            <a href="#how-it-works">How It Works</a>
-            <a href="#preview">Dashboard Preview</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#preview">Dashboard preview</a>
             <a href="#benefits">Benefits</a>
           </div>
         </div>
         <div class="col-6 col-lg-2">
-          <div class="fw-700 mb-2 fs-14">Account</div>
+          <div class="fw-bold mb-2 small">Account</div>
           <div class="d-grid gap-2">
             <a href="login">Login</a>
-            <a href="register">Create Account</a>
-            <a href="forgot-password">Forgot Password</a>
+            <a href="register">Create account</a>
+            <a href="forgot-password">Forgot password</a>
           </div>
         </div>
         <div class="col-lg-4">
-          <div class="fw-700 mb-2 fs-14">Built for students</div>
-          <p class="text-muted fs-14 mb-0">Use StudyFlow on your laptop, tablet or phone. The interface adapts to every screen size and supports light and dark mode.</p>
+          <div class="fw-bold mb-2 small">Built for students</div>
+          <p class="muted small mb-0">Use StudyFlow on your laptop, tablet or phone. The interface adapts to every screen size.</p>
         </div>
       </div>
-      <hr class="my-4" style="border-color:var(--sf-border)">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 text-muted fs-13">
+      <hr style="border-color:var(--border);margin:24px 0 12px">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 muted small">
         <span>&copy; <span id="footerYear">2026</span> StudyFlow. All rights reserved.</span>
         <span>Plan Better. Study Smarter. Achieve More.</span>
       </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/ui.js"></script>
-  <script src="assets/js/validation.js"></script>
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/landing.js"></script>
+  <script>
+    // Footer year
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    // Timetable data (sample)
+    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    const hours = [8,9,10,11,12,13,14,15,16,17];
+    const tasks = [
+      {day:0,hour:8,dur:1,title:'Accounting review',subject:'Accounting',color:'#6366F1'},
+      {day:0,hour:10,dur:2,title:'Business Law reading',subject:'Business Law',color:'#8B5CF6'},
+      {day:1,hour:9,dur:1,title:'Statistics practice',subject:'Statistics',color:'#10B981'},
+      {day:1,hour:14,dur:2,title:'Essay draft',subject:'Business Law',color:'#8B5CF6'},
+      {day:2,hour:8,dur:1,title:'Accounting problem set',subject:'Accounting',color:'#6366F1'},
+      {day:2,hour:13,dur:1,title:'Quiz prep',subject:'Statistics',color:'#10B981'},
+      {day:3,hour:10,dur:2,title:'Law case study',subject:'Business Law',color:'#8B5CF6'},
+      {day:4,hour:9,dur:1,title:'Accounting review',subject:'Accounting',color:'#6366F1'},
+      {day:4,hour:15,dur:1,title:'Statistics quiz',subject:'Statistics',color:'#10B981'},
+    ];
+    const todayIdx = (new Date().getDay() + 6) % 7; // Mon=0
+    const grid = document.getElementById('ttGrid');
+    // header
+    const corner = document.createElement('div'); corner.className='tt-corner'; grid.appendChild(corner);
+    days.forEach((d,i) => {
+      const el = document.createElement('div'); el.className = 'tt-day' + (i===todayIdx?' today':''); el.textContent = d; grid.appendChild(el);
+    });
+    hours.forEach(h => {
+      const hl = document.createElement('div'); hl.className='tt-hour'; hl.textContent = h + ':00'; grid.appendChild(hl);
+      for (let d=0; d<7; d++) {
+        const cell = document.createElement('div'); cell.className='tt-cell'; cell.dataset.day=d; cell.dataset.hour=h; grid.appendChild(cell);
+      }
+    });
+    // place tasks
+    const taskEls = [];
+    tasks.forEach((t,i) => {
+      const cell = grid.querySelector(`.tt-cell[data-day="${t.day}"][data-hour="${t.hour}"]`);
+      if (!cell) return;
+      const el = document.createElement('div');
+      el.className = 'tt-task';
+      el.style.background = t.color;
+      el.style.top = '2px';
+      el.style.height = (t.dur*44 - 4) + 'px';
+      el.textContent = t.title;
+      el.title = t.subject;
+      el.dataset.index = i;
+      cell.appendChild(el);
+      taskEls.push(el);
+    });
+    // progress
+    const totalTasks = taskEls.length;
+    let doneCount = 0;
+    function updateProgress() {
+      const pct = totalTasks ? Math.round(doneCount/totalTasks*100) : 0;
+      document.getElementById('ttFill').style.width = pct + '%';
+      document.getElementById('ttDone').textContent = doneCount + ' of ' + totalTasks + ' tasks done';
+      document.getElementById('ttPct').textContent = pct + '%';
+    }
+    taskEls.forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.toggle('done');
+        doneCount = document.querySelectorAll('.tt-task.done').length;
+        updateProgress();
+        stopDemo();
+      });
+    });
+
+    // Now line
+    const nowLine = document.createElement('div'); nowLine.className='tt-now'; grid.appendChild(nowLine);
+    function positionNow() {
+      const now = new Date();
+      const day = (now.getDay() + 6) % 7;
+      const hour = now.getHours() + now.getMinutes()/60;
+      if (hour < 8 || hour > 18) { nowLine.style.display='none'; return; }
+      nowLine.style.display='block';
+      const colWidth = grid.clientWidth / 8; // 1 hour label + 7 days
+      const left = colWidth + day * colWidth;
+      const top = (hour - 8) * 44 + 48; // 48 = header row height approx
+      nowLine.style.left = left + 'px';
+      nowLine.style.width = colWidth + 'px';
+      nowLine.style.top = top + 'px';
+    }
+    positionNow();
+    setInterval(positionNow, 60000);
+
+    // Auto demo tick
+    let demoIndex = 0;
+    let demoTimer = null;
+    let demoPaused = false;
+    let demoStopped = false;
+    function tickDemo() {
+      if (demoStopped || demoPaused) return;
+      if (demoIndex >= taskEls.length) { demoIndex = 0; taskEls.forEach(e => e.classList.remove('done')); doneCount = 0; updateProgress(); }
+      const el = taskEls[demoIndex];
+      if (el && !el.classList.contains('done')) { el.classList.add('done'); doneCount++; updateProgress(); }
+      demoIndex++;
+    }
+    function startDemo() { if (demoStopped) return; demoTimer = setInterval(tickDemo, 2200); }
+    function stopDemo() { demoStopped = true; if (demoTimer) clearInterval(demoTimer); }
+    document.getElementById('ttPause').addEventListener('click', () => {
+      demoPaused = !demoPaused;
+      document.getElementById('ttPause').textContent = demoPaused ? 'Resume demo' : 'Pause demo';
+      if (!demoPaused && !demoStopped) { if (demoTimer) clearInterval(demoTimer); demoTimer = setInterval(tickDemo, 2200); }
+      else if (demoPaused && demoTimer) { clearInterval(demoTimer); }
+    });
+    document.getElementById('ttReset').addEventListener('click', () => {
+      taskEls.forEach(e => e.classList.remove('done')); doneCount = 0; demoIndex = 0; demoStopped = false; demoPaused = false;
+      document.getElementById('ttPause').textContent = 'Pause demo';
+      updateProgress();
+      if (demoTimer) clearInterval(demoTimer);
+      demoTimer = setInterval(tickDemo, 2200);
+    });
+    // pause when tab hidden or off screen
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { if (demoTimer) { clearInterval(demoTimer); demoTimer = null; } }
+      else if (!demoPaused && !demoStopped) { demoTimer = setInterval(tickDemo, 2200); }
+    });
+    const ttObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) { if (demoTimer) { clearInterval(demoTimer); demoTimer = null; } }
+        else if (!demoPaused && !demoStopped && !demoTimer) { demoTimer = setInterval(tickDemo, 2200); }
+      });
+    });
+    ttObserver.observe(document.getElementById('timetable'));
+    startDemo();
+
+    // Pomodoro mini
+    const POMO_TOTAL = 25*60;
+    let pomoRemaining = POMO_TOTAL;
+    let pomoRunning = false;
+    let pomoInterval = null;
+    let pomoEnd = null;
+    const CIRC = 2*Math.PI*60;
+    function renderPomo() {
+      const m = Math.floor(pomoRemaining/60); const s = pomoRemaining%60;
+      document.getElementById('pomoTime').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+      const frac = pomoRemaining/POMO_TOTAL;
+      document.getElementById('pomoFg').style.strokeDashoffset = CIRC*(1-frac);
+    }
+    function pomoTick() {
+      if (!pomoRunning) return;
+      const msLeft = pomoEnd - Date.now();
+      const secs = Math.max(0, Math.ceil(msLeft/1000));
+      if (secs !== pomoRemaining) { pomoRemaining = secs; renderPomo(); }
+      if (msLeft <= 0) { pomoRunning = false; clearInterval(pomoInterval); pomoRemaining = 0; renderPomo(); }
+    }
+    document.getElementById('pomoStart').addEventListener('click', () => {
+      if (pomoRunning) return;
+      if (pomoRemaining <= 0) pomoRemaining = POMO_TOTAL;
+      pomoEnd = Date.now() + pomoRemaining*1000;
+      pomoRunning = true;
+      pomoInterval = setInterval(pomoTick, 250);
+    });
+    document.getElementById('pomoPause').addEventListener('click', () => {
+      if (!pomoRunning) return;
+      pomoRunning = false; clearInterval(pomoInterval);
+      pomoRemaining = Math.max(0, Math.ceil((pomoEnd-Date.now())/1000));
+      renderPomo();
+    });
+    document.getElementById('pomoResume').addEventListener('click', () => {
+      if (pomoRunning || pomoRemaining<=0) return;
+      pomoEnd = Date.now() + pomoRemaining*1000;
+      pomoRunning = true;
+      pomoInterval = setInterval(pomoTick, 250);
+    });
+    document.getElementById('pomoReset').addEventListener('click', () => {
+      pomoRunning = false; clearInterval(pomoInterval); pomoRemaining = POMO_TOTAL; renderPomo();
+    });
+    renderPomo();
+
+    // Exam countdown: sample exam 6 days from today
+    const examDate = new Date(); examDate.setDate(examDate.getDate()+6); examDate.setHours(9,0,0,0);
+    function updateExam() {
+      const diff = examDate - new Date();
+      const days = Math.max(0, Math.ceil(diff/(1000*60*60*24)));
+      document.getElementById('examCountdown').textContent = days + (days===1?' day':' days');
+    }
+    updateExam();
+    setInterval(updateExam, 60000);
+
+    // Benefits toggle
+    const messyBlocks = document.querySelectorAll('#messyCol .benefit-block');
+    const plannedBlocks = document.querySelectorAll('#plannedCol .benefit-block');
+    // initial: show messy fully, planned faded
+    plannedBlocks.forEach(b => { b.style.opacity = '.35'; });
+    document.querySelectorAll('.benefit-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.benefit-toggle button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const view = btn.dataset.view;
+        if (view === 'messy') {
+          messyBlocks.forEach(b => { b.style.opacity='1'; b.style.transform='translate(0,0)'; });
+          plannedBlocks.forEach(b => { b.style.opacity='.35'; });
+        } else {
+          messyBlocks.forEach(b => { b.style.opacity='.35'; });
+          plannedBlocks.forEach((b,i) => { b.style.opacity='1'; b.style.transform='translate(0,0)'; });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
