@@ -7,7 +7,7 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 /**
  * Serves the StudyFlow frontend pages kept in resources/views/frontend.
  *
- * The pages are plain HTML files (with assets in resources/views/frontend/assets).
+ * The pages are plain PHP files (with assets in resources/views/frontend/assets).
  * They talk to the StudyFlow API (resources/views/backend) over HTTP.
  */
 class StudyFlowController extends Controller
@@ -55,13 +55,13 @@ class StudyFlowController extends Controller
     ];
 
     /**
-     * Serve one StudyFlow HTML page.
+     * Serve one StudyFlow page.
      */
     public function page(string $page = 'index'): BinaryFileResponse
     {
         abort_unless(in_array($page, self::PAGES, true), 404);
 
-        $file = resource_path('views/frontend/' . $page . '.html');
+        $file = resource_path('views/frontend/' . $page . '.php');
 
         abort_unless(is_file($file), 404);
 

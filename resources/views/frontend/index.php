@@ -22,7 +22,7 @@
   <!-- ============ NAVBAR ============ -->
   <nav class="navbar navbar-expand-lg landing-nav" id="landingNav">
     <div class="container">
-      <a class="navbar-brand" href="index.html">
+      <a class="navbar-brand" href="index.php">
         <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#landingNavMenu" aria-controls="landingNavMenu" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,9 +37,9 @@
         </ul>
         <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0 flex-wrap">
           <button class="btn btn-icon btn-soft-secondary" type="button" data-theme-toggle title="Toggle light/dark mode" aria-label="Toggle theme"><i class="bi bi-moon-stars" data-theme-icon></i></button>
-          <a href="login.html" class="btn btn-soft-secondary" data-auth="guest">Login</a>
-          <a href="dashboard.html" class="btn btn-primary d-none" data-auth="user"><i class="bi bi-grid-1x2"></i> Dashboard</a>
-          <a href="register.html" class="btn btn-gradient" data-auth="guest">Get Started <i class="bi bi-arrow-right"></i></a>
+          <a href="login.php" class="btn btn-soft-secondary" data-auth="guest">Login</a>
+          <a href="dashboard.php" class="btn btn-primary d-none" data-auth="user"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+          <a href="register.php" class="btn btn-gradient" data-auth="guest">Get Started <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -54,8 +54,8 @@
           <h1 class="mt-3">Take Control of Your <span class="gradient-text">Study Life.</span></h1>
           <p class="lead mt-3">Organize your schedule, manage assignments, track study hours, and achieve your academic goals with StudyFlow.</p>
           <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="register.html" class="btn btn-gradient btn-lg"><i class="bi bi-rocket-takeoff"></i> Get Started</a>
-            <a href="login.html" class="btn btn-soft-secondary btn-lg"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+            <a href="register.php" class="btn btn-gradient btn-lg"><i class="bi bi-rocket-takeoff"></i> Get Started</a>
+            <a href="login.php" class="btn btn-soft-secondary btn-lg"><i class="bi bi-box-arrow-in-right"></i> Login</a>
           </div>
           <div class="d-flex flex-wrap gap-4 mt-4 small text-muted">
             <span><i class="bi bi-check-circle-fill text-success me-1"></i>Free to use</span>
@@ -297,8 +297,8 @@
         <h2>Ready to take control of your study life?</h2>
         <p>Join StudyFlow today and turn your goals into a plan you can actually follow.</p>
         <div class="d-flex flex-wrap gap-3 justify-content-center">
-          <a href="register.html" class="btn btn-light btn-lg fw-700 text-primary"><i class="bi bi-rocket-takeoff"></i> Get Started</a>
-          <a href="login.html" class="btn btn-outline-light btn-lg"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+          <a href="register.php" class="btn btn-light btn-lg fw-700 text-primary"><i class="bi bi-rocket-takeoff"></i> Get Started</a>
+          <a href="login.php" class="btn btn-outline-light btn-lg"><i class="bi bi-box-arrow-in-right"></i> Login</a>
         </div>
       </div>
     </div>
@@ -309,7 +309,7 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <a class="auth-logo mb-3" href="index.html"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
+          <a class="auth-logo mb-3" href="index.php"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
           <p class="text-muted fs-14 mt-3 mb-0">Plan Better. Study Smarter. Achieve More.<br>StudyFlow is a student productivity platform for planning study time, tracking assignments and exams, taking notes and measuring real progress.</p>
         </div>
         <div class="col-6 col-lg-2">
@@ -324,9 +324,9 @@
         <div class="col-6 col-lg-2">
           <div class="fw-700 mb-2 fs-14">Account</div>
           <div class="d-grid gap-2">
-            <a href="login.html">Login</a>
-            <a href="register.html">Create Account</a>
-            <a href="forgot-password.html">Forgot Password</a>
+            <a href="login.php">Login</a>
+            <a href="register.php">Create Account</a>
+            <a href="forgot-password.php">Forgot Password</a>
           </div>
         </div>
         <div class="col-lg-4">

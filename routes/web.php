@@ -23,8 +23,8 @@ Auth::routes();
 |--------------------------------------------------------------------------
 |
 | The StudyFlow frontend lives in resources/views/frontend.
-| Each page can be opened as /name or /name.html (for example /login
-| or /login.html). The files call the StudyFlow API over HTTP.
+| Each page can be opened as /name or /name.php (for example /login
+| or /login.php). The files call the StudyFlow API over HTTP.
 |
 */
 
@@ -54,10 +54,15 @@ foreach ([
         $route->name($page);
     }
 
-    Route::get('/' . $page . '.html', [StudyFlowController::class, 'page'])->defaults('page', $page);
+    Route::get('/' . $page . '.php', [StudyFlowController::class, 'page'])->defaults('page', $page);
+
+    // Old .html links redirect to the .php page.
+    Route::redirect('/' . $page . '.html', '/' . $page . '.php', 301);
 }
 
-Route::get('/index.html', [StudyFlowController::class, 'page'])->defaults('page', 'index');
+Route::get('/index.php', [StudyFlowController::class, 'page'])->defaults('page', 'index');
+
+Route::redirect('/index.html', '/', 301);
 
 // StudyFlow static assets (resources/views/frontend/assets)
 Route::get('/assets/{path}', [StudyFlowController::class, 'asset'])->where('path', '.*');

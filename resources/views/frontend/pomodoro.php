@@ -84,7 +84,7 @@
             <div class="sf-card">
               <div class="sf-card-header">
                 <h3 class="sf-card-title"><i class="bi bi-clock-history text-success"></i>Today's Sessions</h3>
-                <a href="analytics.html" class="btn btn-soft-primary btn-sm">Analytics</a>
+                <a href="analytics.php" class="btn btn-soft-primary btn-sm">Analytics</a>
               </div>
               <div class="sf-card-body py-2" id="todaySessionsList"></div>
             </div>

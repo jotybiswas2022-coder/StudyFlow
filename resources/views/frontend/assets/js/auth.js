@@ -34,7 +34,7 @@
     } catch (e) { /* token may already be invalid */ }
     SF.api.setToken(null);
     setUser(null);
-    location.href = 'login.html';
+    location.href = 'login.php';
   }
 
   async function fetchUser() {
@@ -52,7 +52,7 @@
     if (!isLoggedIn()) return false;
     try {
       await fetchUser();
-      location.href = 'dashboard.html';
+      location.href = 'dashboard.php';
       return true;
     } catch (e) {
       return false;
@@ -62,7 +62,7 @@
   /* Guard an authenticated page. Returns the current user. */
   async function requireAuth() {
     if (!isLoggedIn()) {
-      location.href = 'login.html';
+      location.href = 'login.php';
       throw new Error('Not authenticated');
     }
     try {
@@ -70,7 +70,7 @@
     } catch (e) {
       SF.api.setToken(null);
       setUser(null);
-      location.href = 'login.html';
+      location.href = 'login.php';
       throw e;
     }
   }

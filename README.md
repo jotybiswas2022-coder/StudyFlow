@@ -58,11 +58,11 @@ The frontend never uses Blade templates. It talks to the backend only through th
 │   │   ├── routes/api.php           # REST endpoints
 │   │   └── tests/Feature/           # PHPUnit feature tests (12 tests)
 │   └── frontend/                # Static frontend (served by the main Laravel app)
-│       ├── index.html           # Landing page
-│       ├── login.html, register.html, forgot-password.html, reset-password.html
-│       ├── dashboard.html, planner.html, assignments.html, exams.html,
-│       │   subjects.html, notes.html, pomodoro.html, analytics.html,
-│       │   notifications.html, profile.html, settings.html
+│       ├── index.php            # Landing page
+│       ├── login.php, register.php, forgot-password.php, reset-password.php
+│       ├── dashboard.php, planner.php, assignments.php, exams.php,
+│       │   subjects.php, notes.php, pomodoro.php, analytics.php,
+│       │   notifications.php, profile.php, settings.php
 │       └── assets/
 │           ├── css/app.css      # StudyFlow design system
 │           └── js/              # config, api, ui, validation, charts, auth,
@@ -163,15 +163,15 @@ API base URL: `http://127.0.0.1:8000/api`
 
 ### 4.5 Open the frontend
 
-The StudyFlow pages are served by the main Laravel app (the workspace root, started by `C:/xampp/htdocs/index.php`). The routes in `routes/web.php` map each page to its HTML file in `resources/views/frontend`, and `/assets/...` to `resources/views/frontend/assets`.
+The StudyFlow pages are served by the main Laravel app (the workspace root, started by `C:/xampp/htdocs/index.php`). The routes in `routes/web.php` map each page to its `.php` file in `resources/views/frontend`, and `/assets/...` to `resources/views/frontend/assets`.
 
 Open **http://localhost/** (Apache must run, and the backend API must run on port 8000).
 
-- Each page works with or without `.html`: `/login` and `/login.html` both open `login.html`.
+- Each page works with or without `.php`: `/login` and `/login.php` both open `login.php`. Old `.html` links redirect to the `.php` page.
 - `/assets/css/app.css` and `/assets/js/*.js` are served by the same app.
 - The old `/contact` page is still available at `http://localhost/contact`.
 
-If you do not use Apache, run `php -S 127.0.0.1:5500 -t resources/views/frontend` from the workspace root and open `http://127.0.0.1:5500/index.html` (this origin is also allowed in `FRONTEND_URLS`).
+If you do not use Apache, run `php -S 127.0.0.1:5500 -t resources/views/frontend` from the workspace root and open `http://127.0.0.1:5500/index.php` (this origin is also allowed in `FRONTEND_URLS`).
 
 The frontend expects the API at `http://127.0.0.1:8000/api` (see `resources/views/frontend/assets/js/config.js`). You can override it in the browser console with `localStorage.setItem('sf_api_base', 'http://your-host:8000/api')` and reload.
 

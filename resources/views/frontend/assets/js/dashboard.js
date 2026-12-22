@@ -109,7 +109,7 @@
         icon: 'bi-calendar3',
         title: 'No study plans for today',
         text: 'Plan a study block to get the most out of your day.',
-        action: '<a href="planner.html" class="btn btn-soft-primary btn-sm"><i class="bi bi-plus-lg"></i> Add study plan</a>'
+        action: '<a href="planner.php" class="btn btn-soft-primary btn-sm"><i class="bi bi-plus-lg"></i> Add study plan</a>'
       });
     } else {
       scheduleEl.innerHTML = data.today_schedule.map((p) => {
@@ -150,7 +150,7 @@
         icon: 'bi-journal-check',
         title: 'No pending deadlines',
         text: 'You have no upcoming assignments. Add a new assignment to stay organised.',
-        action: '<a href="assignments.html" class="btn btn-soft-primary btn-sm"><i class="bi bi-plus-lg"></i> Add assignment</a>'
+        action: '<a href="assignments.php" class="btn btn-soft-primary btn-sm"><i class="bi bi-plus-lg"></i> Add assignment</a>'
       });
     } else {
       assignEl.innerHTML = items.slice(0, 6).map(({ a, overdue }) => {

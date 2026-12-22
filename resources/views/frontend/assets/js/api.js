@@ -77,8 +77,8 @@
       if (response.status === 401 && !options.skipAuthRedirect) {
         setToken(null);
         localStorage.removeItem(cfg.STORAGE_USER);
-        if (!/login\.html|register\.html|index\.html|forgot-password\.html|reset-password\.html/.test(location.pathname)) {
-          location.href = 'login.html?expired=1';
+        if (!/login\.php|register\.php|index\.php|forgot-password\.php|reset-password\.php/.test(location.pathname)) {
+          location.href = 'login.php?expired=1';
         }
       }
       throw new ApiError(message, response.status, errors, payload);
