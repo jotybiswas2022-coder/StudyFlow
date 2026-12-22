@@ -239,6 +239,22 @@
       }
     }
 
+    // Water ripple when the welcome hero is clicked
+    const hero = document.getElementById('welcomeCard');
+    if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      hero.addEventListener('click', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const size = 180;
+        const ripple = document.createElement('span');
+        ripple.className = 'dash-ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left) + 'px';
+        ripple.style.top = (e.clientY - rect.top) + 'px';
+        hero.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 700);
+      });
+    }
+
     await load();
 
     // Refresh when user comes back to the tab (e.g. after finishing a pomodoro)
