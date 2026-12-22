@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
     {
         JsonResource::withoutWrapping();
 
-        config(['app.frontend_url' => env('FRONTEND_URL', 'http://127.0.0.1:5500')]);
+        config(['app.frontend_url' => env('FRONTEND_URL', 'http://localhost')]);
 
         // General API limiter (per authenticated user, or per IP when guest)
         RateLimiter::for('api', function (Request $request) {

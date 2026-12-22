@@ -2,7 +2,7 @@
 
 $origins = array_values(array_filter(array_map(
     'trim',
-    explode(',', (string) env('FRONTEND_URLS', env('FRONTEND_URL', 'http://127.0.0.1:5500')))
+    explode(',', (string) env('FRONTEND_URLS', env('FRONTEND_URL', 'http://localhost')))
 )));
 
 return [
@@ -21,7 +21,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => $origins ?: ['http://127.0.0.1:5500'],
+    'allowed_origins' => $origins ?: ['http://localhost'],
 
     'allowed_origins_patterns' => [],
 

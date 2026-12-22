@@ -8,8 +8,10 @@ The project has two separate parts:
 
 | Part | Folder | Technology |
 |------|--------|------------|
-| REST API backend | `/backend` | Laravel 12, PHP 8.2, MySQL (MariaDB 10.4), Laravel Sanctum |
-| Static frontend | `/frontend` | HTML5, CSS3, Bootstrap 5, Bootstrap Icons, Vanilla JavaScript, Fetch API, Chart.js |
+| REST API backend | `resources/views/backend` | Laravel 12, PHP 8.2, MySQL (MariaDB 10.4), Laravel Sanctum |
+| Static frontend | `resources/views/frontend` | HTML5, CSS3, Bootstrap 5, Bootstrap Icons, Vanilla JavaScript, Fetch API, Chart.js |
+
+The frontend pages are served by the main Laravel app (workspace root) through the routes in `routes/web.php` and `app/Http/Controllers/StudyFlowController.php`.
 
 The frontend never uses Blade templates. It talks to the backend only through the REST API.
 
@@ -36,31 +38,34 @@ The frontend never uses Blade templates. It talks to the backend only through th
 
 ```
 .
-├── backend/                     # Laravel 12 REST API
-│   ├── app/
-│   │   ├── Http/Controllers/Api/ # API controllers
-│   │   ├── Http/Requests/       # Form Request validation
-│   │   ├── Http/Resources/      # JSON resources (consistent output)
-│   │   ├── Models/              # Eloquent models & relationships
-│   │   ├── Notifications/       # Database + password reset notifications
-│   │   ├── Services/            # StatsService, NotificationService
-│   │   └── Traits/ApiResponse.php
-│   ├── config/cors.php          # CORS for the separate frontend origin
-│   ├── database/migrations/     # users, subjects, study_plans, assignments,
-│   │                            # exams, notes, study_sessions, notifications,
-│   │                            # dismissed_notifications, sanctum tokens
-│   ├── database/seeders/        # Demo student + realistic sample data
-│   ├── routes/api.php           # REST endpoints
-│   └── tests/Feature/           # PHPUnit feature tests (12 tests)
-├── frontend/                    # Static frontend (serve with any HTTP server)
-│   ├── index.html               # Landing page
-│   ├── login.html, register.html, forgot-password.html, reset-password.html
-│   ├── dashboard.html, planner.html, assignments.html, exams.html,
-│   │   subjects.html, notes.html, pomodoro.html, analytics.html,
-│   │   notifications.html, profile.html, settings.html
-│   └── assets/
-│       ├── css/app.css          # StudyFlow design system
-│       └── js/                  # config, api, ui, validation, charts, auth,
+├── app/Http/Controllers/StudyFlowController.php  # Serves StudyFlow pages and assets
+├── routes/web.php               # StudyFlow page routes (/ , /login, /dashboard, /assets/...)
+├── resources/views/
+│   ├── backend/                 # Laravel 12 REST API
+│   │   ├── app/
+│   │   │   ├── Http/Controllers/Api/ # API controllers
+│   │   │   ├── Http/Requests/       # Form Request validation
+│   │   │   ├── Http/Resources/      # JSON resources (consistent output)
+│   │   │   ├── Models/              # Eloquent models & relationships
+│   │   │   ├── Notifications/       # Database + password reset notifications
+│   │   │   ├── Services/            # StatsService, NotificationService
+│   │   │   └── Traits/ApiResponse.php
+│   │   ├── config/cors.php          # CORS for the frontend origin
+│   │   ├── database/migrations/     # users, subjects, study_plans, assignments,
+│   │   │                            # exams, notes, study_sessions, notifications,
+│   │   │                            # dismissed_notifications, sanctum tokens
+│   │   ├── database/seeders/        # Demo student + realistic sample data
+│   │   ├── routes/api.php           # REST endpoints
+│   │   └── tests/Feature/           # PHPUnit feature tests (12 tests)
+│   └── frontend/                # Static frontend (served by the main Laravel app)
+│       ├── index.html           # Landing page
+│       ├── login.html, register.html, forgot-password.html, reset-password.html
+│       ├── dashboard.html, planner.html, assignments.html, exams.html,
+│       │   subjects.html, notes.html, pomodoro.html, analytics.html,
+│       │   notifications.html, profile.html, settings.html
+│       └── assets/
+│           ├── css/app.css      # StudyFlow design system
+│           └── js/              # config, api, ui, validation, charts, auth,
 │                                # layout, landing, auth-pages, dashboard,
 │                                # planner, assignments, exams, subjects,
 │                                # notes, pomodoro, analytics, notifications,
@@ -88,7 +93,7 @@ The frontend never uses Blade templates. It talks to the backend only through th
 - PHP 8.2+ with `pdo_mysql`, `mbstring`, `fileinfo`, `openssl`
 - Composer 2
 - MySQL 8 or MariaDB 10.4+
-- A static web server for the frontend (for example `php -S` or `python -m http.server`)
+- Apache (XAMPP) or `php artisan serve` for the main app that serves the frontend pages
 
 ### 4.1 Database setup
 
@@ -106,14 +111,14 @@ Start it (already running during this session):
 backend-mysql\start-mysql.cmd
 ```
 
-If you prefer to use your own MySQL on port 3306, skip this step and change `DB_PORT` in `backend/.env` to `3306`.
+If you prefer to use your own MySQL on port 3306, skip this step and change `DB_PORT` in `resources/views/backend/.env` to `3306`.
 
 ### 4.2 Backend setup
 
-The database is already migrated and seeded in this workspace, and `backend/vendor` is installed. To set it up from scratch:
+The database is already migrated and seeded in this workspace, and `resources/views/backend/vendor` is installed. To set it up from scratch:
 
 ```bash
-cd backend
+cd resources/views/backend
 composer install
 cp .env.example .env          # then set DB_PORT / DB_DATABASE / DB_USERNAME / DB_PASSWORD
 php artisan key:generate
@@ -121,7 +126,7 @@ php artisan storage:link      # needed for profile images and attachments
 php artisan migrate:fresh --seed
 ```
 
-### 4.3 Environment configuration (`backend/.env`)
+### 4.3 Environment configuration (`resources/views/backend/.env`)
 
 Key values used by StudyFlow:
 
@@ -141,8 +146,8 @@ FILESYSTEM_DISK=public
 MAIL_MAILER=log               # reset emails are written to storage/logs/laravel.log
 
 # Frontend origin(s): used for CORS and password reset links
-FRONTEND_URL=http://127.0.0.1:5500
-FRONTEND_URLS=http://127.0.0.1:5500,http://localhost:5500
+FRONTEND_URL=http://localhost
+FRONTEND_URLS=http://localhost,http://127.0.0.1:5500,http://localhost:5500,http://127.0.0.1:5173,http://localhost:5173
 ```
 
 If the frontend runs on another port, add its origin to `FRONTEND_URLS` and set `FRONTEND_URL`.
@@ -150,23 +155,25 @@ If the frontend runs on another port, add its origin to `FRONTEND_URLS` and set 
 ### 4.4 Start the backend
 
 ```bash
-cd backend
+cd resources/views/backend
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
 API base URL: `http://127.0.0.1:8000/api`
 
-### 4.5 Start the frontend
+### 4.5 Open the frontend
 
-Serve the `/frontend` folder over HTTP (do not open the HTML files directly with `file://`):
+The StudyFlow pages are served by the main Laravel app (the workspace root, started by `C:/xampp/htdocs/index.php`). The routes in `routes/web.php` map each page to its HTML file in `resources/views/frontend`, and `/assets/...` to `resources/views/frontend/assets`.
 
-```bash
-php -S 127.0.0.1:5500 -t frontend
-```
+Open **http://localhost/** (Apache must run, and the backend API must run on port 8000).
 
-Open **http://127.0.0.1:5500/index.html**.
+- Each page works with or without `.html`: `/login` and `/login.html` both open `login.html`.
+- `/assets/css/app.css` and `/assets/js/*.js` are served by the same app.
+- The old `/contact` page is still available at `http://localhost/contact`.
 
-The frontend expects the API at `http://127.0.0.1:8000/api` (see `frontend/assets/js/config.js`). You can override it in the browser console with `localStorage.setItem('sf_api_base', 'http://your-host:8000/api')` and reload.
+If you do not use Apache, run `php -S 127.0.0.1:5500 -t resources/views/frontend` from the workspace root and open `http://127.0.0.1:5500/index.html` (this origin is also allowed in `FRONTEND_URLS`).
+
+The frontend expects the API at `http://127.0.0.1:8000/api` (see `resources/views/frontend/assets/js/config.js`). You can override it in the browser console with `localStorage.setItem('sf_api_base', 'http://your-host:8000/api')` and reload.
 
 ---
 
@@ -342,7 +349,7 @@ Foreign keys use `cascadeOnDelete()` for `user_id` and `nullOnDelete()` for `sub
 Backend feature tests cover authentication, profile, password reset, subject CRUD + delete protection, planner conflicts, assignment CRUD/filters, exams/notes, ownership isolation, study session counting (incomplete and break sessions are not counted), dashboard/analytics values, and notifications.
 
 ```bash
-cd backend
+cd resources/views/backend
 php artisan test
 ```
 
@@ -352,11 +359,11 @@ Result in this workspace: **12 tests passed (222 assertions)**, using in-memory 
 
 ## 10. Troubleshooting
 
-- **"Cannot reach the server"** — make sure the backend runs on `http://127.0.0.1:8000` and the frontend on an origin listed in `FRONTEND_URLS` (default `http://127.0.0.1:5500`).
-- **CORS error** — add the frontend origin to `FRONTEND_URLS` in `backend/.env`, then run `php artisan config:clear`.
+- **"Cannot reach the server"** — make sure the backend runs on `http://127.0.0.1:8000` and the frontend is opened from an origin listed in `FRONTEND_URLS` (default `http://localhost`).
+- **CORS error** — add the frontend origin to `FRONTEND_URLS` in `resources/views/backend/.env`, then run `php artisan config:clear`.
 - **"Too Many Attempts"** — the auth endpoints allow 10 requests per minute per IP. Wait one minute.
-- **Images or attachments return 404** — run `php artisan storage:link` in `backend`.
-- **Password reset email** — with `MAIL_MAILER=log` the email is written to `backend/storage/logs/laravel.log`. In debug mode the forgot-password page also shows a direct reset link.
+- **Images or attachments return 404** — run `php artisan storage:link` in `resources/views/backend`.
+- **Password reset email** — with `MAIL_MAILER=log` the email is written to `resources/views/backend/storage/logs/laravel.log`. In debug mode the forgot-password page also shows a direct reset link.
 - **MySQL on port 3307 not running** — run `backend-mysql\start-mysql.cmd`, and check `backend-mysql/mysqld.log`.
 - **Frontend charts missing** — Chart.js loads from `cdn.jsdelivr.net`; check internet access or self-host the file.
 
@@ -364,6 +371,7 @@ Result in this workspace: **12 tests passed (222 assertions)**, using in-memory 
 
 ## 11. Notes on the Workspace
 
-- The original files in the workspace root (a different Laravel skeleton) were left untouched. StudyFlow lives only in `/backend`, `/frontend` and `/backend-mysql`.
-- `backend/public/storage` is linked to `backend/storage/app/public`.
+- StudyFlow lives in `resources/views/backend` (Laravel API), `resources/views/frontend` (pages and assets) and `backend-mysql` (local database). The old project's Blade views (`resources/views/frontend/*.blade.php`, `resources/views/backend/*.blade.php`) are kept next to them.
+- `routes/web.php` and `app/Http/Controllers/StudyFlowController.php` serve the StudyFlow pages through the main app.
+- `resources/views/backend/public/storage` is linked to `resources/views/backend/storage/app/public`.
 - Nothing in the frontend contains secrets; the API base URL and public endpoints are the only configuration.
