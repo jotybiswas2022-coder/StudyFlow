@@ -11,26 +11,39 @@
   <link href="assets/css/app.css" rel="stylesheet">
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
+<body class="subjects-page">
   <div class="app-shell" data-page="subjects">
     <aside class="sf-sidebar" id="sfSidebar"></aside>
     <div class="sf-main">
       <header class="sf-topbar" id="sfTopbar"></header>
-      <main class="sf-content">
+      <main class="sf-content dash-content">
 
-        <div class="sf-card mb-4">
-          <div class="sf-card-body d-flex flex-wrap gap-3 align-items-center justify-content-between">
+        <!-- Hero -->
+        <section class="glass-panel planner-hero mb-4">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 position-relative pl-hero-inner">
+            <div class="d-flex align-items-center gap-3 min-w-0">
+              <span class="pl-hero-icon"><i class="bi bi-book"></i></span>
+              <div class="min-w-0">
+                <h2 class="pl-hero-title mb-1">Organise your <span class="gradient-text">courses</span></h2>
+                <p class="pl-hero-sub mb-0">Group assignments, notes, exams and plans by subject color.</p>
+              </div>
+            </div>
+            <button class="btn btn-gradient pl-hero-btn" id="newSubjectBtn"><i class="bi bi-plus-lg"></i> Add Subject</button>
+          </div>
+        </section>
+
+        <!-- Search + count -->
+        <section class="glass-panel subjects-search-panel mb-4">
+          <div class="d-flex flex-wrap align-items-center gap-3">
             <div class="sf-search flex-grow-1">
               <i class="bi bi-search"></i>
               <input type="search" class="form-control" id="subjectSearch" placeholder="Search subjects by name or code…" aria-label="Search subjects">
             </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge rounded-pill bg-soft-primary fs-13" id="subjectCount">0 subjects</span>
-              <button class="btn btn-primary" id="newSubjectBtn"><i class="bi bi-plus-lg"></i> Add Subject</button>
-            </div>
+            <span class="badge rounded-pill bg-soft-primary fs-13" id="subjectCount">0 subjects</span>
           </div>
-        </div>
+        </section>
 
+        <!-- Subject cards (rendered by subjects.js) -->
         <div class="row g-4" id="subjectGrid"></div>
 
       </main>
