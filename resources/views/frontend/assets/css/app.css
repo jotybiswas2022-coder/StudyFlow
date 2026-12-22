@@ -648,7 +648,8 @@ body.notes-page,
 body.pomodoro-page,
 body.analytics-page,
 body.profile-page,
-body.settings-page {
+body.settings-page,
+body.landing-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .20), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -666,7 +667,8 @@ body.settings-page {
 [data-bs-theme="dark"] body.pomodoro-page,
 [data-bs-theme="dark"] body.analytics-page,
 [data-bs-theme="dark"] body.profile-page,
-[data-bs-theme="dark"] body.settings-page {
+[data-bs-theme="dark"] body.settings-page,
+[data-bs-theme="dark"] body.landing-page {
   background:
     radial-gradient(1000px 520px at 88% -10%, rgba(56, 189, 248, .16), transparent 65%),
     radial-gradient(900px 520px at -10% 18%, rgba(139, 92, 246, .18), transparent 65%),
@@ -711,7 +713,8 @@ body.settings-page {
 .pomodoro-page .glass-panel,
 .analytics-page .glass-panel,
 .profile-page .glass-panel,
-.settings-page .glass-panel {
+.settings-page .glass-panel,
+.landing-page .glass-panel {
   position: relative;
   background: linear-gradient(135deg, rgba(255, 255, 255, .76), rgba(255, 255, 255, .44));
   border: 1px solid rgba(255, 255, 255, .78);
@@ -733,7 +736,8 @@ body.settings-page {
 [data-bs-theme="dark"] .pomodoro-page .glass-panel,
 [data-bs-theme="dark"] .analytics-page .glass-panel,
 [data-bs-theme="dark"] .profile-page .glass-panel,
-[data-bs-theme="dark"] .settings-page .glass-panel {
+[data-bs-theme="dark"] .settings-page .glass-panel,
+[data-bs-theme="dark"] .landing-page .glass-panel {
   background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46));
   border-color: rgba(148, 163, 184, .18);
   box-shadow:
@@ -1727,4 +1731,39 @@ body.settings-page {
 @media (max-width: 575.98px) {
   .settings-page .dash-content { padding: .9rem .8rem 2rem; }
   .settings-page .dash-panel-body { padding: .9rem 1rem 1rem; }
+}
+
+/* ==========================================================================
+   Landing page: Aqua Glass (no water waves)
+   ========================================================================== */
+.landing-page .hero { padding: 8rem 0 4rem; }
+.landing-page .hero::before {
+  background:
+    radial-gradient(700px 400px at 15% 10%, rgba(56, 189, 248, .22), transparent 70%),
+    radial-gradient(600px 380px at 85% 20%, rgba(139, 92, 246, .20), transparent 70%),
+    radial-gradient(800px 500px at 50% 110%, rgba(99, 102, 241, .18), transparent 70%);
+}
+.landing-page .hero-visual .preview-window { background: linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .4)); border: 1px solid rgba(255, 255, 255, .78); backdrop-filter: blur(18px); }
+[data-bs-theme="dark"] .landing-page .hero-visual .preview-window { background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46)); border-color: rgba(148, 163, 184, .18); }
+.landing-page .float-card { background: linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .4)); border: 1px solid rgba(255, 255, 255, .78); backdrop-filter: blur(14px); }
+[data-bs-theme="dark"] .landing-page .float-card { background: linear-gradient(135deg, rgba(30, 41, 74, .68), rgba(17, 26, 46, .46)); border-color: rgba(148, 163, 184, .18); }
+.landing-page .glass-panel.feature-card { padding: 1.5rem; }
+.landing-page .glass-panel.feature-card:hover { transform: translateY(-3px); transition: transform .18s ease; }
+.landing-page .cta-band { background: linear-gradient(135deg, rgba(79, 70, 229, .85) 0%, rgba(99, 102, 241, .85) 45%, rgba(139, 92, 246, .85) 100%); backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, .25); box-shadow: 0 22px 45px -24px rgba(79, 70, 229, .45); }
+.landing-page .landing-footer { background: linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .3)); backdrop-filter: blur(14px); border-top: 1px solid rgba(255, 255, 255, .78); }
+[data-bs-theme="dark"] .landing-page .landing-footer { background: linear-gradient(135deg, rgba(30, 41, 74, .6), rgba(17, 26, 46, .4)); border-top-color: rgba(148, 163, 184, .18); }
+.landing-page .preview-dash .pd-side,
+.landing-page .preview-dash .pd-stat,
+.landing-page .preview-dash .pd-chart { background: linear-gradient(135deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34)); border: 1px solid rgba(255, 255, 255, .72); backdrop-filter: blur(10px); }
+[data-bs-theme="dark"] .landing-page .preview-dash .pd-side,
+[data-bs-theme="dark"] .landing-page .preview-dash .pd-stat,
+[data-bs-theme="dark"] .landing-page .preview-dash .pd-chart { background: linear-gradient(135deg, rgba(30, 41, 74, .55), rgba(17, 26, 46, .35)); border-color: rgba(148, 163, 184, .16); }
+.landing-page .section { padding: 4.5rem 0; }
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .landing-page .hero { padding: 7rem 0 3rem; }
+}
+@media (max-width: 575.98px) {
+  .landing-page .hero { padding: 6rem 0 2.5rem; }
 }

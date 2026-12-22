@@ -18,7 +18,7 @@
     .pd-todo .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
   </style>
 </head>
-<body>
+<body class="landing-page">
   <!-- ============ NAVBAR ============ -->
   <nav class="navbar navbar-expand-lg landing-nav" id="landingNav">
     <div class="container">
@@ -131,42 +131,42 @@
       </div>
       <div class="row g-4 mt-4">
         <div class="col-md-6 col-lg-4 reveal">
-          <div class="sf-card feature-card">
+          <div class="glass-panel feature-card">
             <span class="feature-icon bg-soft-primary"><i class="bi bi-calendar3"></i></span>
             <h5>Smart Study Planner</h5>
             <p class="text-muted mb-0">Plan your day and week with a calendar view. Get a warning when two study blocks overlap.</p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4 reveal">
-          <div class="sf-card feature-card">
+          <div class="glass-panel feature-card">
             <span class="feature-icon bg-soft-secondary"><i class="bi bi-journal-check"></i></span>
             <h5>Assignment Tracker</h5>
             <p class="text-muted mb-0">Track every assignment with priority, status and deadlines. Overdue work is highlighted at a glance.</p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4 reveal">
-          <div class="sf-card feature-card">
+          <div class="glass-panel feature-card">
             <span class="feature-icon bg-soft-warning"><i class="bi bi-mortarboard"></i></span>
             <h5>Exam Countdown</h5>
             <p class="text-muted mb-0">Never miss an exam. See the days remaining, the time, the room and a full exam history.</p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4 reveal">
-          <div class="sf-card feature-card">
+          <div class="glass-panel feature-card">
             <span class="feature-icon bg-soft-danger"><i class="bi bi-stopwatch"></i></span>
             <h5>Pomodoro Timer</h5>
             <p class="text-muted mb-0">Focus for 25 minutes, then take a break. Completed sessions are saved and counted as real study time.</p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4 reveal">
-          <div class="sf-card feature-card">
+          <div class="glass-panel feature-card">
             <span class="feature-icon bg-soft-success"><i class="bi bi-bar-chart-line"></i></span>
             <h5>Progress Analytics</h5>
             <p class="text-muted mb-0">Interactive charts show study hours by day, week and month, plus consistency and completion rate.</p>
           </div>
         </div>
         <div class="col-md-6 col-lg-4 reveal">
-          <div class="sf-card feature-card">
+          <div class="glass-panel feature-card">
             <span class="feature-icon bg-soft-info"><i class="bi bi-sticky"></i></span>
             <h5>Subjects &amp; Notes</h5>
             <p class="text-muted mb-0">Organise subjects with colors, write rich notes, and pin the important ones for quick access.</p>
@@ -228,9 +228,9 @@
         </div>
         <div class="col-lg-6">
           <div class="row g-3">
-            <div class="col-6 reveal"><div class="sf-card p-4"><span class="stat-icon bg-soft-primary mb-3"><i class="bi bi-calendar-week"></i></span><div class="fw-700">Weekly Schedule</div><div class="text-muted fs-13">Daily and weekly study views</div></div></div>
+            <div class="col-6 reveal"><div class="glass-panel p-4"><span class="stat-icon bg-soft-primary mb-3"><i class="bi bi-calendar-week"></i></span><div class="fw-700">Weekly Schedule</div><div class="text-muted fs-13">Daily and weekly study views</div></div></div>
             <div class="col-6 reveal"><div class="sf-card p-4 mt-4"><span class="stat-icon bg-soft-warning mb-3"><i class="bi bi-bell"></i></span><div class="fw-700">Smart Reminders</div><div class="text-muted fs-13">Deadlines, exams and goals</div></div></div>
-            <div class="col-6 reveal"><div class="sf-card p-4"><span class="stat-icon bg-soft-success mb-3"><i class="bi bi-fire"></i></span><div class="fw-700">Study Streaks</div><div class="text-muted fs-13">Stay motivated every day</div></div></div>
+            <div class="col-6 reveal"><div class="glass-panel p-4"><span class="stat-icon bg-soft-success mb-3"><i class="bi bi-fire"></i></span><div class="fw-700">Study Streaks</div><div class="text-muted fs-13">Stay motivated every day</div></div></div>
             <div class="col-6 reveal"><div class="sf-card p-4 mt-4"><span class="stat-icon bg-soft-danger mb-3"><i class="bi bi-pie-chart"></i></span><div class="fw-700">Subject Insights</div><div class="text-muted fs-13">Time spent per subject</div></div></div>
           </div>
         </div>
@@ -257,14 +257,14 @@
             </div>
             <div class="p-3 p-md-4" style="background:var(--sf-bg)">
               <div class="row g-3">
-                <div class="col-6 col-md-3"><div class="sf-card stat-card"><span class="stat-icon bg-soft-primary"><i class="bi bi-journal-text"></i></span><div class="mt-2"><div class="stat-label">Total Assignments</div><div class="stat-value">12</div></div></div></div>
-                <div class="col-6 col-md-3"><div class="sf-card stat-card"><span class="stat-icon bg-soft-success"><i class="bi bi-check2-circle"></i></span><div class="mt-2"><div class="stat-label">Completed</div><div class="stat-value">4</div></div></div></div>
-                <div class="col-6 col-md-3"><div class="sf-card stat-card"><span class="stat-icon bg-soft-warning"><i class="bi bi-hourglass-split"></i></span><div class="mt-2"><div class="stat-label">Pending</div><div class="stat-value">8</div></div></div></div>
-                <div class="col-6 col-md-3"><div class="sf-card stat-card"><span class="stat-icon bg-soft-secondary"><i class="bi bi-mortarboard"></i></span><div class="mt-2"><div class="stat-label">Upcoming Exams</div><div class="stat-value">4</div></div></div></div>
+                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-primary"><i class="bi bi-journal-text"></i></span><div class="mt-2"><div class="stat-label">Total Assignments</div><div class="stat-value">12</div></div></div></div>
+                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-success"><i class="bi bi-check2-circle"></i></span><div class="mt-2"><div class="stat-label">Completed</div><div class="stat-value">4</div></div></div></div>
+                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-warning"><i class="bi bi-hourglass-split"></i></span><div class="mt-2"><div class="stat-label">Pending</div><div class="stat-value">8</div></div></div></div>
+                <div class="col-6 col-md-3"><div class="glass-panel stat-card"><span class="stat-icon bg-soft-secondary"><i class="bi bi-mortarboard"></i></span><div class="mt-2"><div class="stat-label">Upcoming Exams</div><div class="stat-value">4</div></div></div></div>
               </div>
               <div class="row g-3 mt-1">
                 <div class="col-md-7">
-                  <div class="sf-card p-3">
+                  <div class="glass-panel p-3">
                     <div class="d-flex justify-content-between align-items-center mb-2"><strong class="fs-14">Weekly Study Activity</strong><span class="sf-badge bg-soft-primary">Last 7 days</span></div>
                     <div class="pd-bars" style="height:150px">
                       <div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div><div class="pd-bar"></div>
