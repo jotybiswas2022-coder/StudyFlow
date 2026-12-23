@@ -75,5 +75,3 @@ Route::get('/assets/{path}', [FocuslyController::class, 'asset'])->where('path',
 
 Route::get('/contact', [SiteController::class, 'contact'])->name('contact');
 
-// Include admin route file
-include('admin.php');
