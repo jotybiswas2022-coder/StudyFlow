@@ -83,15 +83,27 @@
     .landing-nav .nav-menu { display: flex; align-items: center; gap: 8px; }
     .landing-nav .nav-toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
     .landing-nav .nav-toggle:hover { border-color: var(--primary); color: var(--primary); }
+    .landing-nav .nav-link-icon, .landing-nav .nav-theme-label { display: none; }
+    @keyframes navDrop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 767.98px) {
       .landing-nav .nav-toggle { display: inline-flex; }
-      .landing-nav .nav-menu { display: none; position: absolute; top: calc(100% + 12px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: 0 18px 40px rgba(15,23,42,.14); z-index: 120; }
-      .landing-nav .nav-menu.open { display: flex; }
-      .landing-nav .nav-menu .nav-link { padding: 10px 12px !important; border-radius: 10px; }
-      .landing-nav .nav-menu .btn { width: 100%; }
-      .landing-nav .nav-menu .btn-icon { width: 100% !important; }
-      [data-bs-theme="dark"] .landing-nav .nav-menu { background: var(--surface); border-color: var(--border); }
+      .landing-nav .nav-menu { display: none; position: absolute; top: calc(100% + 12px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 6px; background: rgba(255,255,255,.98); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); border: 1px solid var(--border); border-radius: 20px; padding: 14px; box-shadow: 0 24px 60px rgba(15,23,42,.18), 0 2px 8px rgba(15,23,42,.06); z-index: 120; }
+      .landing-nav .nav-menu.open { display: flex; animation: navDrop .22s ease; }
+      .landing-nav .nav-menu .nav-link { display: flex; align-items: center; gap: 10px; padding: 12px 14px !important; border-radius: 12px; font-weight: 600; font-size: 15px; color: var(--text); transition: background .15s ease, color .15s ease, transform .15s ease; }
+      .landing-nav .nav-menu .nav-link:hover { background: rgba(99,102,241,.10); color: var(--primary); transform: translateX(2px); }
+      .landing-nav .nav-link-icon { display: inline-flex; font-size: 1.05rem; color: var(--primary); }
+      .landing-nav .nav-theme-label { display: inline; font-size: 15px; font-weight: 600; }
+      .landing-nav .nav-menu .btn { width: 100%; height: auto !important; justify-content: flex-start; padding: 12px 14px !important; border-radius: 12px; font-size: 15px; }
+      .landing-nav .nav-menu .btn-icon { width: 100% !important; background: transparent; border: 1px solid var(--border); color: var(--text); gap: 10px; }
+      .landing-nav .nav-menu .btn-icon:hover { border-color: var(--primary); color: var(--primary); }
+      .landing-nav .nav-menu .btn-ghost { border: 1px solid var(--border); background: transparent; color: var(--text); }
+      .landing-nav .nav-menu .btn-ghost:hover { border-color: var(--primary); color: var(--primary); background: rgba(99,102,241,.06); }
+      .landing-nav .nav-menu .btn-primary { background: linear-gradient(135deg, #6366F1, #8B5CF6); border: none; color: #fff; justify-content: center; box-shadow: 0 8px 20px rgba(99,102,241,.34); }
+      .landing-nav .nav-menu .btn-primary:hover { box-shadow: 0 10px 26px rgba(99,102,241,.46); }
+      [data-bs-theme="dark"] .landing-nav .nav-menu { background: rgba(17,26,46,.97); border-color: var(--border); }
       [data-bs-theme="dark"] .landing-nav .nav-toggle { background: var(--surface); }
+      [data-bs-theme="dark"] .landing-nav .nav-menu .nav-link:hover { background: rgba(129,140,248,.14); color: #A5B4FC; }
+      [data-bs-theme="dark"] .landing-nav .nav-menu .btn-ghost { background: transparent; color: #E2E8F0; border-color: var(--border); }
     }
 
     /* Hero */
@@ -332,11 +344,13 @@
         <i class="bi bi-list" id="navToggleIcon"></i>
       </button>
       <div class="nav-menu" id="navMenu">
-        <a class="nav-link" href="#features">Features</a>
-        <a class="nav-link" href="#how-it-works">How it works</a>
-        <button class="btn btn-icon btn-ghost" type="button" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle theme" style="width:38px;height:38px;padding:0"><i class="bi bi-moon-stars" id="themeIcon"></i></button>
-        <a class="btn btn-ghost" href="login">Login</a>
-        <a class="btn btn-primary" href="register">Get Started</a>
+        <a class="nav-link" href="#features"><i class="bi bi-stars nav-link-icon"></i>Features</a>
+        <a class="nav-link" href="#how-it-works"><i class="bi bi-lightning-charge nav-link-icon"></i>How it works</a>
+        <button class="btn btn-icon btn-ghost" type="button" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle theme" style="width:38px;height:38px;padding:0"><i class="bi bi-moon-stars" id="themeIcon"></i><span class="nav-theme-label">Theme</span></button>
+        <a class="btn btn-ghost" href="login" data-auth="guest">Login</a>
+        <a class="btn btn-primary" href="register" data-auth="guest">Get Started</a>
+        <a class="btn btn-ghost d-none" href="dashboard" data-auth="user">Dashboard</a>
+        <a class="btn btn-primary d-none" href="#" id="navLogoutBtn" data-auth="user">Logout</a>
       </div>
     </div>
   </nav>
@@ -667,6 +681,27 @@
         if (!menu.contains(e.target) && !toggle.contains(e.target)) close();
       });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    })();
+
+    // Auth-aware header (show Dashboard + Logout after login)
+    (function () {
+      let token = null;
+      try { token = localStorage.getItem('sf_token'); } catch (e) {}
+      if (!token) return;
+      document.querySelectorAll('[data-auth="guest"]').forEach((el) => el.classList.add('d-none'));
+      document.querySelectorAll('[data-auth="user"]').forEach((el) => el.classList.remove('d-none'));
+      const logoutBtn = document.getElementById('navLogoutBtn');
+      if (logoutBtn) logoutBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        try {
+          const base = localStorage.getItem('sf_api_base') || 'http://127.0.0.1:8000/api';
+          await fetch(base + '/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + token, Accept: 'application/json' } });
+        } catch (err) {}
+        try { localStorage.removeItem('sf_token'); localStorage.removeItem('sf_user'); } catch (err) {}
+        const menu = document.getElementById('navMenu');
+        if (menu) menu.classList.remove('open');
+        window.location.reload();
+      });
     })();
 
 
