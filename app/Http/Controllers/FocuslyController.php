@@ -16,6 +16,7 @@ class FocuslyController extends Controller
      * Pages allowed to be served. Anything else is a 404.
      */
     private const PAGES = [
+        'admin',
         'analytics',
         'assignments',
         'dashboard',

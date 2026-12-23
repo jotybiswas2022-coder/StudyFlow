@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\AssignmentController;
 use App\Http\Controllers\Api\AuthController;
@@ -92,4 +93,14 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::delete('/notifications/clear', [NotificationController::class, 'clearAll']);
     Route::post('/notifications/{notification}/read', [NotificationController::class, 'markAsRead']);
     Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy']);
+
+    // Admin panel (requires is_admin = 1)
+    Route::prefix('admin')->middleware('admin')->group(function () {
+        Route::get('/overview', [AdminController::class, 'overview']);
+        Route::get('/users', [AdminController::class, 'users']);
+        Route::patch('/users/{user}/admin', [AdminController::class, 'updateAdmin']);
+        Route::delete('/users/{user}', [AdminController::class, 'destroyUser']);
+        Route::get('/contacts', [AdminController::class, 'contacts']);
+        Route::delete('/contacts/{contact}', [AdminController::class, 'destroyContact']);
+    });
 });

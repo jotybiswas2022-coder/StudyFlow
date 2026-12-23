@@ -19,14 +19,18 @@
     { id: 'notifications', label: 'Notifications', icon: 'bi-bell', href: 'notifications', badge: 'notif' },
     { group: 'Account' },
     { id: 'profile', label: 'Profile', icon: 'bi-person-circle', href: 'profile' },
-    { id: 'settings', label: 'Settings', icon: 'bi-gear', href: 'settings' }
+    { id: 'settings', label: 'Settings', icon: 'bi-gear', href: 'settings' },
+    { group: 'Admin', adminOnly: true },
+    { id: 'admin', label: 'Admin Panel', icon: 'bi-shield-lock', href: 'admin', adminOnly: true }
   ];
 
   let currentUser = null;
 
   function buildSidebar(active, user) {
     let links = '';
+    const isAdmin = !!(user && user.is_admin);
     NAV.forEach((item) => {
+      if (item.adminOnly && !isAdmin) return;
       if (item.group) { links += '<div class="sf-nav-label">' + item.group + '</div>'; return; }
       links += '<a class="sf-nav-link ' + (item.id === active ? 'active' : '') + '" href="' + item.href + '">' +
         '<span class="nav-ico"><i class="bi ' + item.icon + '"></i></span><span class="nav-text text-truncate">' + item.label + '</span>' +
@@ -51,7 +55,8 @@
       '</div></div>';
   }
 
-  function buildTopbar(title, subtitle, icon) {
+  function buildTopbar(title, subtitle, icon, user) {
+    const isAdmin = !!(user && user.is_admin);
     return '<div class="d-flex align-items-center gap-2 min-w-0">' +
       '<button class="btn btn-icon topbar-btn d-lg-none" id="sidebarToggle" aria-label="Open menu"><i class="bi bi-list"></i></button>' +
       '<span class="topbar-icon d-none d-sm-inline-flex"><i class="bi ' + (icon || 'bi-grid-1x2') + '"></i></span>' +
@@ -79,6 +84,7 @@
       '<li><a class="dropdown-item" href="profile"><i class="bi bi-person me-2"></i>My Profile</a></li>' +
       '<li><a class="dropdown-item" href="settings"><i class="bi bi-gear me-2"></i>Settings</a></li>' +
       '<li><a class="dropdown-item" href="analytics"><i class="bi bi-bar-chart-line me-2"></i>Analytics</a></li>' +
+      (isAdmin ? '<li><a class="dropdown-item" href="admin"><i class="bi bi-shield-lock me-2"></i>Admin Panel</a></li>' : '') +
       '<li><hr class="dropdown-divider"></li>' +
       '<li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>' +
       '</ul></div></div>';
@@ -182,7 +188,7 @@
     const topbar = document.getElementById('sfTopbar');
     if (sidebar) sidebar.innerHTML = buildSidebar(activeId, user);
     const activeItem = NAV.find((item) => item.id === activeId);
-    if (topbar) topbar.innerHTML = buildTopbar(title, subtitle, activeItem && activeItem.icon);
+    if (topbar) topbar.innerHTML = buildTopbar(title, subtitle, activeItem && activeItem.icon, user);
 
     // Backdrop for mobile
     let backdrop = document.getElementById('sfSidebarBackdrop');

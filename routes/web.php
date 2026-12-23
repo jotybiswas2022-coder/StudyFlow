@@ -32,6 +32,7 @@ Route::get('/', [FocuslyController::class, 'page'])->defaults('page', 'index');
 Route::get('/index', [FocuslyController::class, 'page'])->defaults('page', 'index');
 
 foreach ([
+    'admin',
     'analytics',
     'assignments',
     'dashboard',

@@ -14,6 +14,7 @@ class UserResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'email' => $this->email,
+            'is_admin' => (bool) $this->is_admin,
             'avatar_url' => $this->avatar_url,
             'theme' => $this->theme,
             'daily_study_goal_minutes' => $this->daily_study_goal_minutes,

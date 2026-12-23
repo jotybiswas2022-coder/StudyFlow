@@ -532,6 +532,7 @@
         <a class="btn btn-ghost" href="login" data-auth="guest">Login</a>
         <a class="btn btn-primary" href="register" data-auth="guest">Get Started</a>
         <a class="btn btn-ghost d-none" href="dashboard" data-auth="user">Dashboard</a>
+        <a class="btn btn-ghost d-none" href="admin" data-auth="admin"><i class="bi bi-shield-lock me-1"></i>Admin</a>
         <a class="btn btn-primary d-none" href="#" id="navLogoutBtn" data-auth="user">Logout</a>
       </div>
     </div>
@@ -1009,6 +1010,11 @@
       if (!token) return;
       document.querySelectorAll('[data-auth="guest"]').forEach((el) => el.classList.add('d-none'));
       document.querySelectorAll('[data-auth="user"]').forEach((el) => el.classList.remove('d-none'));
+      let storedUser = null;
+      try { storedUser = JSON.parse(localStorage.getItem('sf_user') || 'null'); } catch (err) {}
+      if (storedUser && storedUser.is_admin) {
+        document.querySelectorAll('[data-auth="admin"]').forEach((el) => el.classList.remove('d-none'));
+      }
       const logoutBtn = document.getElementById('navLogoutBtn');
       if (logoutBtn) logoutBtn.addEventListener('click', async (e) => {
         e.preventDefault();
