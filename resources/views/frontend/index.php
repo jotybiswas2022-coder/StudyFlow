@@ -110,10 +110,10 @@
     .hero-06-line-strong { display: block; color: var(--hero-strong); }
     .hero-06-sub { color: var(--hero-muted); font-size: 16px; max-width: 520px; margin: 0 auto 26px; }
     .hero-06-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero-06-btn-primary { background: var(--hero-strong); color: var(--hero-bg); border-radius: 999px; padding: 12px 26px; font-weight: 600; border: 1px solid var(--hero-strong); }
-    .hero-06-btn-primary:hover { opacity: .9; color: var(--hero-bg); }
-    .hero-06-btn-ghost { background: transparent; color: var(--hero-strong); border: 1px solid var(--hero-border); border-radius: 999px; padding: 12px 26px; font-weight: 600; }
-    .hero-06-btn-ghost:hover { border-color: var(--hero-strong); color: var(--hero-strong); }
+    .hero-06 .hero-06-btn-primary { background-color: var(--hero-strong); color: var(--hero-bg); border-radius: 999px; padding: 12px 26px; font-weight: 600; border: 1px solid var(--hero-strong); transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease; }
+    .hero-06 .hero-06-btn-primary:hover, .hero-06 .hero-06-btn-primary:focus { background-color: var(--hero-strong); color: var(--hero-bg); border-color: var(--hero-strong); opacity: .88; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.20); }
+    .hero-06 .hero-06-btn-ghost { background-color: transparent; color: var(--hero-strong); border: 1px solid var(--hero-border); border-radius: 999px; padding: 12px 26px; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease; }
+    .hero-06 .hero-06-btn-ghost:hover, .hero-06 .hero-06-btn-ghost:focus { background-color: var(--surface); color: var(--hero-strong); border-color: var(--hero-strong); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.10); }
     .hero-06 .spiral-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
     .hero-06 .spiral-rings span { position: absolute; border: 1px dashed var(--hero-ring); border-radius: 50%; opacity: .7; animation: spin 60s linear infinite; }
     .hero-06 .spiral-rings span:nth-child(1) { width: 300px; height: 300px; animation-duration: 40s; }
