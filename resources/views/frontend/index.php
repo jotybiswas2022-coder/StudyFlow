@@ -25,6 +25,11 @@
       --radius-md: 10px;
       --radius-lg: 14px;
       --radius-xl: 18px;
+      --hero-bg: #F4F1EA;
+      --hero-muted: #8A8578;
+      --hero-strong: #14110C;
+      --hero-border: #CFC9BC;
+      --hero-ring: #D8D2C4;
     }
     [data-bs-theme="dark"] {
       --bg: #0B1220;
@@ -32,6 +37,11 @@
       --text: #E2E8F0;
       --muted: #94A3B8;
       --border: #1F2A44;
+      --hero-bg: #0B1220;
+      --hero-muted: #94A3B8;
+      --hero-strong: #E2E8F0;
+      --hero-border: #2A3550;
+      --hero-ring: #223049;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -89,21 +99,37 @@
       filter: blur(20px);
     }
     .hero-preview-card { padding: 16px; text-align: left; }
-    .hero-spiral-card { background: var(--surface); border: 1px solid var(--border); }
-    .spiral-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-    .spiral-rings span { position: absolute; border: 1px dashed var(--border); border-radius: 50%; opacity: .6; animation: spin 40s linear infinite; }
-    .spiral-rings span:nth-child(1) { width: 120px; height: 120px; animation-duration: 30s; }
-    .spiral-rings span:nth-child(2) { width: 200px; height: 200px; animation-duration: 50s; animation-direction: reverse; }
-    .spiral-rings span:nth-child(3) { width: 280px; height: 280px; animation-duration: 70s; }
-    .spiral-rings span:nth-child(4) { width: 360px; height: 360px; animation-duration: 90s; animation-direction: reverse; }
-    .spiral-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 2; }
-    .spiral-items { position: absolute; inset: 0; }
-    .spiral-item { position: absolute; width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,.08); transition: transform .3s ease; animation: floaty 6s ease-in-out infinite; }
-    .spiral-item:hover { transform: scale(1.12); }
-    .spiral-caption { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); text-align: center; z-index: 2; }
+    /* Hero-06 style */
+    .hero-06 { position: relative; overflow: hidden; background: var(--hero-bg); min-height: 680px; display: flex; align-items: center; justify-content: center; padding: 96px 0 110px; }
+    .hero-06 .container { position: relative; z-index: 2; }
+    .hero-06-content { max-width: 760px; margin: 0 auto; text-align: center; }
+    .hero-06-lens { width: 108px; height: 108px; margin: 0 auto 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; color: #e8e4dc; background: radial-gradient(circle at 35% 30%, #3a3a3a, #111 70%); box-shadow: 0 0 0 10px rgba(0,0,0,.06), 0 0 0 22px rgba(0,0,0,.03), 0 18px 40px rgba(0,0,0,.25); }
+    .hero-06-lens i { animation: lensSpin 14s linear infinite; }
+    .hero-06 h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.05; font-weight: 800; margin: 0 0 18px; letter-spacing: -.02em; }
+    .hero-06-line-muted { display: block; color: var(--hero-muted); font-weight: 600; }
+    .hero-06-line-strong { display: block; color: var(--hero-strong); }
+    .hero-06-sub { color: var(--hero-muted); font-size: 16px; max-width: 520px; margin: 0 auto 26px; }
+    .hero-06-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-06-btn-primary { background: var(--hero-strong); color: var(--hero-bg); border-radius: 999px; padding: 12px 26px; font-weight: 600; border: 1px solid var(--hero-strong); }
+    .hero-06-btn-primary:hover { opacity: .9; color: var(--hero-bg); }
+    .hero-06-btn-ghost { background: transparent; color: var(--hero-strong); border: 1px solid var(--hero-border); border-radius: 999px; padding: 12px 26px; font-weight: 600; }
+    .hero-06-btn-ghost:hover { border-color: var(--hero-strong); color: var(--hero-strong); }
+    .hero-06 .spiral-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .hero-06 .spiral-rings span { position: absolute; border: 1px dashed var(--hero-ring); border-radius: 50%; opacity: .7; animation: spin 60s linear infinite; }
+    .hero-06 .spiral-rings span:nth-child(1) { width: 300px; height: 300px; animation-duration: 40s; }
+    .hero-06 .spiral-rings span:nth-child(2) { width: 480px; height: 480px; animation-duration: 60s; animation-direction: reverse; }
+    .hero-06 .spiral-rings span:nth-child(3) { width: 680px; height: 680px; animation-duration: 80s; }
+    .hero-06 .spiral-rings span:nth-child(4) { width: 900px; height: 900px; animation-duration: 100s; animation-direction: reverse; }
+    .hero-06 .spiral-rings span:nth-child(5) { width: 1140px; height: 1140px; animation-duration: 120s; }
+    .hero-06 .spiral-items { position: absolute; inset: 0; pointer-events: none; }
+    .hero-06 .spiral-item { position: absolute; width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(15,23,42,.10); transition: transform .3s ease; animation: floaty 6s ease-in-out infinite; pointer-events: auto; }
+    .hero-06 .spiral-item:hover { transform: scale(1.14); }
+    .hero-06 .spiral-item.small { width: 34px; height: 34px; font-size: .95rem; border-radius: 9px; }
+    .hero-06 .spiral-item.tiny { width: 22px; height: 22px; font-size: .7rem; border-radius: 6px; opacity: .85; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-    @media (prefers-reduced-motion: reduce) { .spiral-rings span, .spiral-item { animation: none; } }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes lensSpin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .hero-06 .spiral-rings span, .hero-06 .spiral-item, .hero-06-lens i { animation: none; } }
     .hero-right { position: relative; }
 
     /* Timetable */
@@ -286,35 +312,25 @@
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container text-center">
-      <div class="reveal" style="max-width:760px;margin:0 auto">
-        <span class="sf-badge bg-soft-primary mb-3" style="display:inline-flex"><i class="bi bi-stars me-1"></i> Your study OS</span>
-        <h1>Take Control of Your <span class="gradient-text">Study Life.</span></h1>
-        <p class="lead mx-auto">Organize your schedule, manage assignments, track study hours, and achieve your academic goals — all in one calm workspace.</p>
-        <div class="actions justify-content-center">
-          <a href="register" class="btn btn-primary"><i class="bi bi-rocket-takeoff"></i> Get Started Free</a>
-          <a href="login" class="btn btn-ghost"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+  <!-- Hero (hero-06 style) -->
+  <section class="hero-06">
+    <div class="spiral-rings" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="spiral-items" id="spiralItems"></div>
+    <div class="container">
+      <div class="hero-06-content reveal">
+        <div class="hero-06-lens">
+          <i class="bi bi-aperture"></i>
         </div>
-        <p class="sample-note">Free for students. No credit card required.</p>
-      </div>
-
-      <!-- Product preview -->
-      <div class="hero-spiral-wrap reveal mt-4" style="max-width:960px;margin:0 auto">
-        <div class="glass-panel hero-spiral-card p-0 overflow-hidden" style="position:relative;min-height:360px">
-          <!-- concentric rings -->
-          <div class="spiral-rings" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-          </div>
-          <div class="spiral-center">
-            <span class="brand-mark" style="width:72px;height:72px;border-radius:20px;font-size:2rem"><i class="bi bi-lightning-charge-fill"></i></span>
-          </div>
-          <div class="spiral-items" id="spiralItems"></div>
-          <div class="spiral-caption">
-            <span class="fw-700">Focusly</span>
-            <span class="text-muted fs-13">Your study space, in motion.</span>
-          </div>
+        <h1>
+          <span class="hero-06-line-muted">Stay Focused Behind</span>
+          <span class="hero-06-line-strong">Every Great Idea.</span>
+        </h1>
+        <p class="hero-06-sub">Connect your classes, assignments and focus sessions in one calm space built for students.</p>
+        <div class="hero-06-actions">
+          <a href="register" class="btn hero-06-btn-primary">Get Started Free</a>
+          <a href="login" class="btn hero-06-btn-ghost">Login</a>
         </div>
       </div>
     </div>
@@ -592,31 +608,40 @@
     })();
 
 
-    // Spiral items
+    // Hero-06 spiral items
     (function () {
+      const hero = document.querySelector('.hero-06');
       const wrap = document.getElementById('spiralItems');
-      if (!wrap) return;
+      if (!hero || !wrap) return;
       const icons = ['bi-journal-text','bi-check2-circle','bi-hourglass-split','bi-fire','bi-lightning-charge-fill','bi-calendar-week','bi-bullseye','bi-graph-up','bi-book','bi-pencil-square','bi-clock-history','bi-trophy'];
       const colors = ['bg-soft-primary','bg-soft-success','bg-soft-warning','bg-soft-secondary','bg-soft-info'];
-      const n = 12;
-      const turns = 1.6;
-      const maxR = 150;
-      for (let i = 0; i < n; i++) {
-        const t = i / (n - 1);
-        const angle = t * turns * 2 * Math.PI;
-        const r = 40 + t * maxR;
-        const x = Math.cos(angle) * r;
-        const y = Math.sin(angle) * r;
-        const el = document.createElement('div');
-        el.className = 'spiral-item ' + colors[i % colors.length];
-        el.style.left = 'calc(50% + ' + x + 'px - 28px)';
-        el.style.top = 'calc(50% + ' + y + 'px - 28px)';
-        el.style.animationDelay = (i * 0.35) + 's';
-        const ic = document.createElement('i');
-        ic.className = 'bi ' + icons[i % icons.length];
-        el.appendChild(ic);
-        wrap.appendChild(el);
+      function build() {
+        wrap.innerHTML = '';
+        const w = hero.clientWidth, h = hero.clientHeight;
+        const n = 14, turns = 2.0;
+        const cx = w / 2, cy = h / 2;
+        const maxR = Math.min(w, h) * 0.64;
+        for (let i = 0; i < n; i++) {
+          const t = i / (n - 1);
+          const angle = t * turns * 2 * Math.PI - Math.PI / 2;
+          const r = maxR * (0.55 + 0.45 * t);
+          const x = cx + Math.cos(angle) * r * 1.15;
+          const y = cy + Math.sin(angle) * r * 0.9;
+          const el = document.createElement('div');
+          const sizeClass = t > 0.72 ? '' : (t > 0.42 ? 'small' : 'tiny');
+          el.className = 'spiral-item ' + colors[i % colors.length] + ' ' + sizeClass;
+          const half = t > 0.72 ? 26 : (t > 0.42 ? 17 : 11);
+          el.style.left = (x - half) + 'px';
+          el.style.top = (y - half) + 'px';
+          el.style.animationDelay = (i * 0.3) + 's';
+          const ic = document.createElement('i');
+          ic.className = 'bi ' + icons[i % icons.length];
+          el.appendChild(ic);
+          wrap.appendChild(el);
+        }
       }
+      build();
+      window.addEventListener('resize', build);
     })();
 
     // Pomodoro mini
