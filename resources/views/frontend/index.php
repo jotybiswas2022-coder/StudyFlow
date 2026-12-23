@@ -101,8 +101,8 @@
     .tt-corner { }
     .tt-day { font-size: 12px; font-weight: 600; text-align: center; color: var(--muted); padding: 4px 0; }
     .tt-day.today { color: var(--primary); font-weight: 700; }
-    .tt-hour { font-size: 11px; color: var(--muted); text-align: right; padding-right: 6px; height: 44px; display: flex; align-items: flex-start; }
-    .tt-cell { height: 44px; border: 1px solid var(--border); border-radius: 4px; position: relative; background: var(--surface); }
+    .tt-hour { font-size: 11px; color: var(--muted); text-align: right; padding-right: 6px; height: 32px; display: flex; align-items: flex-start; }
+    .tt-cell { height: 32px; border: 1px solid var(--border); border-radius: 4px; position: relative; background: var(--surface); }
     .tt-task { position: absolute; left: 2px; right: 2px; border-radius: 4px; padding: 2px 4px; font-size: 11px; font-weight: 500; color: #fff; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: opacity .2s, transform .2s; }
     .tt-task.done { text-decoration: line-through; opacity: .5; }
     .tt-task .subj { font-size: 10px; opacity: .85; }
@@ -598,7 +598,7 @@
 
     // Timetable data (sample)
     const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-    const hours = [8,9,10,11,12,13,14,15,16,17];
+    const hours = [8,9,10,11,12,13];
     const tasks = [
       {day:0,hour:8,dur:1,title:'Accounting review',subject:'Accounting',color:'#6366F1'},
       {day:0,hour:10,dur:2,title:'Business Law reading',subject:'Business Law',color:'#8B5CF6'},
@@ -633,7 +633,7 @@
       el.className = 'tt-task';
       el.style.background = t.color;
       el.style.top = '2px';
-      el.style.height = (t.dur*44 - 4) + 'px';
+      el.style.height = (t.dur*32 - 4) + 'px';
       el.textContent = t.title;
       el.title = t.subject;
       el.dataset.index = i;
