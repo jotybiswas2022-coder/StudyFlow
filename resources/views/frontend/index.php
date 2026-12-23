@@ -252,12 +252,25 @@
     .feat-card .pomo-btns #pomoStart { background: linear-gradient(135deg, #6366F1, #8B5CF6); border: none; color: #fff; box-shadow: 0 6px 14px rgba(99,102,241,.3); }
 
     /* How it works */
-    .steps { display: flex; gap: 24px; align-items: flex-start; }
-    .step { flex: 1; }
-    .step-num { width: 36px; height: 36px; border-radius: 8px; background: var(--primary); color: #fff; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px; }
-    .step h4 { font-size: 17px; margin-bottom: 6px; }
-    .step p { color: var(--muted); font-size: 14px; margin: 0; }
-    .step-arrow { align-self: center; color: var(--muted); font-size: 20px; margin-top: 12px; }
+    .hiw-head { max-width: 660px; margin: 0 auto 44px; text-align: center; }
+    .hiw-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(99,102,241,.10); color: var(--primary); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+    .hiw-head h2 { font-size: 36px; line-height: 1.15; margin: 14px 0 10px; }
+    .hiw-head p { color: var(--muted); font-size: 16px; margin: 0; }
+    .hiw-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; align-items: stretch; }
+    .hiw-step { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .hiw-step::before { content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 3px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); opacity: 0; transition: opacity .25s ease; }
+    .hiw-step:hover { transform: translateY(-4px); border-color: rgba(99,102,241,.38); box-shadow: 0 18px 40px rgba(79,70,229,.14); }
+    .hiw-step:hover::before { opacity: 1; }
+    .hiw-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hiw-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--primary); padding: 5px 11px; border-radius: 999px; background: rgba(99,102,241,.10); }
+    .hiw-icon { width: 46px; height: 46px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; flex-shrink: 0; box-shadow: 0 8px 18px rgba(15,23,42,.14); }
+    .hiw-step h3 { font-size: 20px; line-height: 1.25; margin-top: 4px; }
+    .hiw-step > p { color: var(--muted); font-size: 14.5px; margin: 0; line-height: 1.6; }
+    .hiw-list { list-style: none; padding: 0; margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 6px; }
+    .hiw-list li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-size: 12.5px; font-weight: 600; }
+    .hiw-list li i { font-size: 11px; color: var(--green); }
+    .hiw-link { position: absolute; top: 32px; right: -35px; z-index: 2; width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--surface); border: 1px solid var(--border); color: var(--primary); font-size: 14px; box-shadow: 0 6px 16px rgba(15,23,42,.10); }
+    .hiw-step:not(:last-child)::after { content: ''; position: absolute; top: 48px; right: -36px; width: 36px; height: 0; border-top: 2px dashed var(--border); z-index: 1; }
 
     /* Benefits */
     .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -310,14 +323,21 @@
       .feat-bento { grid-template-columns: repeat(2, 1fr); }
       .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: span 2; }
       .feat-card.pomodoro { grid-row: auto; }
-      .steps { flex-direction: column; gap: 16px; }
-      .step-arrow { display: none; }
+      .hiw-head { margin-bottom: 30px; }
+      .hiw-steps { grid-template-columns: 1fr; gap: 32px; }
+      .hiw-step { padding: 22px; }
+      .hiw-link { top: auto; right: auto; bottom: -33px; left: 50%; transform: translateX(-50%) rotate(90deg); }
+      .hiw-step:not(:last-child)::after { top: auto; right: auto; bottom: -32px; left: 50%; width: 0; height: 32px; border-top: none; border-left: 2px dashed var(--border); }
       .hero { padding: 32px 0 40px; }
       .hero-right { margin-top: 32px; }
     }
     @media (max-width: 640px) {
       .features-head { margin-bottom: 28px; }
       .features-head h2 { font-size: 27px; }
+      .hiw-head h2 { font-size: 27px; }
+      .hiw-head p { font-size: 15px; }
+      .hiw-step { padding: 20px; border-radius: 18px; }
+      .hiw-step h3 { font-size: 18px; }
       .feat-bento { grid-template-columns: 1fr; gap: 14px; }
       .feat-card, .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: auto; grid-row: auto; }
       .feat-card { padding: 20px; border-radius: 18px; }
@@ -584,27 +604,50 @@
   <!-- How it works -->
   <section class="section" id="how-it-works">
     <div class="container">
-      <p class="eyebrow">How it works</p>
-      <h2 style="font-size:32px;margin-bottom:8px">Three steps to a <span class="gradient-text">better routine</span></h2>
-      <p class="muted" style="max-width:560px;margin-bottom:32px">Start in minutes. No setup needed.</p>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h4>Create your account</h4>
+      <div class="hiw-head reveal">
+        <p class="eyebrow"><i class="bi bi-lightning-charge"></i>How it works</p>
+        <h2>Three steps to a <span class="gradient-text">better routine</span></h2>
+        <p>Start in minutes. No setup needed. Focusly keeps your classes, tasks and focus sessions in one calm place.</p>
+      </div>
+      <div class="hiw-steps">
+        <article class="hiw-step reveal">
+          <div class="hiw-top">
+            <span class="hiw-num">STEP 01</span>
+            <span class="hiw-icon" style="background:linear-gradient(135deg,#6366F1,#818CF8)"><i class="bi bi-person-plus"></i></span>
+          </div>
+          <h3>Create your account</h3>
           <p>Sign up and add your subjects with name, code and color.</p>
-        </div>
-        <div class="step-arrow">→</div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h4>Plan and track</h4>
+          <ul class="hiw-list">
+            <li><i class="bi bi-check-lg"></i>Free to start</li>
+            <li><i class="bi bi-check-lg"></i>Subjects in seconds</li>
+          </ul>
+          <span class="hiw-link" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+        </article>
+        <article class="hiw-step reveal">
+          <div class="hiw-top">
+            <span class="hiw-num">STEP 02</span>
+            <span class="hiw-icon" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA)"><i class="bi bi-calendar2-check"></i></span>
+          </div>
+          <h3>Plan and track</h3>
           <p>Add study plans, assignments and exams. Use the Pomodoro timer while you study.</p>
-        </div>
-        <div class="step-arrow">→</div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h4>Review and improve</h4>
+          <ul class="hiw-list">
+            <li><i class="bi bi-check-lg"></i>Weekly planner</li>
+            <li><i class="bi bi-check-lg"></i>Focus timer</li>
+          </ul>
+          <span class="hiw-link" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+        </article>
+        <article class="hiw-step reveal">
+          <div class="hiw-top">
+            <span class="hiw-num">STEP 03</span>
+            <span class="hiw-icon" style="background:linear-gradient(135deg,#10B981,#34D399)"><i class="bi bi-graph-up-arrow"></i></span>
+          </div>
+          <h3>Review and improve</h3>
           <p>Follow your streak, study hours and completion rate to build better habits.</p>
-        </div>
+          <ul class="hiw-list">
+            <li><i class="bi bi-check-lg"></i>Study streaks</li>
+            <li><i class="bi bi-check-lg"></i>Progress charts</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
