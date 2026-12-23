@@ -58,16 +58,23 @@
     .landing-nav .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
 
     /* Hero */
-    .hero { padding: 72px 0 80px; position: relative; }
-    .hero h1 { font-size: clamp(36px, 5.5vw, 56px); line-height: 1.05; margin-bottom: 16px; letter-spacing: -.03em; }
+    .hero { padding: 80px 0 90px; position: relative; }
+    .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; margin-bottom: 18px; letter-spacing: -.035em; }
     .hero .gradient-text { background: linear-gradient(135deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero .lead { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 28px; line-height: 1.6; }
-    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-    .hero .actions .btn { padding: 13px 22px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); }
-    .hero .actions .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); border: none; color: #fff; box-shadow: 0 8px 24px rgba(99,102,241,.35); }
-    .hero .actions .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(99,102,241,.45); }
-    .hero .actions .btn-ghost { background: rgba(255,255,255,.6); backdrop-filter: blur(8px); border: 1px solid var(--border); color: var(--text); }
+    .hero .lead { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 auto 30px; line-height: 1.6; }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; justify-content: center; }
+    .hero .actions .btn { padding: 14px 24px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); }
+    .hero .actions .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); border: none; color: #fff; box-shadow: 0 10px 28px rgba(99,102,241,.4); }
+    .hero .actions .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(99,102,241,.5); }
+    .hero .actions .btn-ghost { background: rgba(255,255,255,.7); backdrop-filter: blur(8px); border: 1px solid var(--border); color: var(--text); }
     .hero .sample-note { font-size: 13px; color: var(--muted); }
+    .hero-preview { position: relative; }
+    .hero-preview::before {
+      content: ""; position: absolute; inset: -40px; z-index: -1;
+      background: radial-gradient(600px 300px at 50% 50%, rgba(99,102,241,.18), transparent 70%);
+      filter: blur(20px);
+    }
+    .hero-preview-card { padding: 24px; text-align: left; }
     .hero-right { position: relative; }
 
     /* Timetable */
@@ -250,32 +257,53 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="container">
-      <div class="row g-5 align-items-start">
-        <div class="col-lg-5 reveal">
-          <span class="sf-badge bg-soft-primary mb-3" style="display:inline-flex"><i class="bi bi-stars me-1"></i> Your study OS</span>
-          <h1>Take Control of Your <span class="gradient-text">Study Life.</span></h1>
-          <p class="lead">Organize your schedule, manage assignments, track study hours, and achieve your academic goals with StudyFlow.</p>
-          <div class="actions">
-            <a href="register" class="btn btn-primary">Get Started</a>
-            <a href="login" class="btn btn-ghost">Login</a>
-          </div>
-          <p class="sample-note">Sample data shown. Your own schedule appears after you sign in.</p>
+    <div class="container text-center">
+      <div class="reveal" style="max-width:760px;margin:0 auto">
+        <span class="sf-badge bg-soft-primary mb-3" style="display:inline-flex"><i class="bi bi-stars me-1"></i> Your study OS</span>
+        <h1>Take Control of Your <span class="gradient-text">Study Life.</span></h1>
+        <p class="lead mx-auto">Organize your schedule, manage assignments, track study hours, and achieve your academic goals — all in one calm workspace.</p>
+        <div class="actions justify-content-center">
+          <a href="register" class="btn btn-primary"><i class="bi bi-rocket-takeoff"></i> Get Started Free</a>
+          <a href="login" class="btn btn-ghost"><i class="bi bi-box-arrow-in-right"></i> Login</a>
         </div>
-        <div class="col-lg-7 hero-right">
-          <div class="timetable" id="timetable">
-            <div class="timetable-head">
-              <h3>This week</h3>
-              <span class="sample">Sample routine</span>
+        <p class="sample-note">Free for students. No credit card required.</p>
+      </div>
+
+      <!-- Product preview -->
+      <div class="hero-preview reveal mt-5" style="max-width:960px;margin:0 auto">
+        <div class="glass-panel hero-preview-card">
+          <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="brand-mark" style="width:30px;height:30px;border-radius:9px;font-size:.9rem"><i class="bi bi-lightning-charge-fill"></i></span>
+              <span class="fw-700">StudyFlow Dashboard</span>
             </div>
-            <div class="tt-grid" id="ttGrid"></div>
-            <div class="tt-progress">
-              <div class="bar"><div class="fill" id="ttFill"></div></div>
-              <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
+            <span class="sf-badge bg-soft-success">Live preview</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-lg-7">
+              <div class="timetable" id="timetable" style="animation:none">
+                <div class="timetable-head">
+                  <h3>This week</h3>
+                  <span class="sample">Sample routine</span>
+                </div>
+                <div class="tt-grid" id="ttGrid"></div>
+                <div class="tt-progress">
+                  <div class="bar"><div class="fill" id="ttFill"></div></div>
+                  <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
+                </div>
+                <div class="tt-controls">
+                  <button type="button" id="ttPause">Pause demo</button>
+                  <button type="button" id="ttReset">Reset</button>
+                </div>
+              </div>
             </div>
-            <div class="tt-controls">
-              <button type="button" id="ttPause">Pause demo</button>
-              <button type="button" id="ttReset">Reset</button>
+            <div class="col-lg-5">
+              <div class="row g-2">
+                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-primary mb-2"><i class="bi bi-journal-text"></i></span><div class="fw-800" style="font-size:1.4rem">12</div><div class="text-muted fs-13">Assignments</div></div></div>
+                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-success mb-2"><i class="bi bi-check2-circle"></i></span><div class="fw-800" style="font-size:1.4rem">8</div><div class="text-muted fs-13">Completed</div></div></div>
+                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-warning mb-2"><i class="bi bi-hourglass-split"></i></span><div class="fw-800" style="font-size:1.4rem">4</div><div class="text-muted fs-13">Pending</div></div></div>
+                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-secondary mb-2"><i class="bi bi-fire"></i></span><div class="fw-800" style="font-size:1.4rem">7</div><div class="text-muted fs-13">Day streak</div></div></div>
+              </div>
             </div>
           </div>
         </div>
