@@ -26,6 +26,13 @@
       --radius-lg: 14px;
       --radius-xl: 18px;
     }
+    [data-bs-theme="dark"] {
+      --bg: #0B1220;
+      --surface: #111A2E;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --border: #1F2A44;
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body.landing-page {
