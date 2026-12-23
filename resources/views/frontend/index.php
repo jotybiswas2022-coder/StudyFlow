@@ -72,9 +72,9 @@
     [data-bs-theme="dark"] #themeToggleBtn { color: #E2E8F0; }
     .landing-nav .navbar-brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: var(--text); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
     .landing-nav .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
-    .landing-nav .nav-link { color: var(--text); font-weight: 500; font-size: 15px; padding: 8px 12px !important; }
+    .landing-nav .nav-link { color: var(--text); font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 600; font-size: 15px; padding: 8px 12px !important; }
     .landing-nav .nav-link:hover { color: var(--primary); }
-    .landing-nav .btn { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-md); }
+    .landing-nav .btn { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: var(--radius-md); }
     .landing-nav .btn-primary { background: var(--primary); border: none; color: #fff; }
     .landing-nav .btn-primary:hover { background: #4F46E5; }
     .landing-nav .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
@@ -307,12 +307,43 @@
     .benefit-foot .good { background: rgba(16,185,129,.12); color: var(--green); }
 
     /* Dashboard preview */
-    .dash-preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 20px; position: relative; }
-    .dash-preview .callout { position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px; font-size: 13px; max-width: 200px; box-shadow: 0 4px 12px rgba(15,23,42,.08); }
-    .callout::before { content: ''; position: absolute; width: 8px; height: 8px; background: var(--primary); border-radius: 50%; }
-    .callout.c1 { top: -12px; right: 24px; }
-    .callout.c2 { bottom: 24px; left: -12px; }
-    .callout.c3 { top: 50%; right: -12px; }
+    .preview-head { max-width: 660px; margin: 0 auto 42px; text-align: center; }
+    .preview-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(99,102,241,.10); color: var(--primary); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+    .preview-head h2 { font-size: 36px; line-height: 1.15; margin: 14px 0 10px; }
+    .preview-head p { color: var(--muted); font-size: 16px; margin: 0; }
+    .dp-frame { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(79,70,229,.35), 0 12px 26px rgba(15,23,42,.06); }
+    .dp-frame::before { content: ''; position: absolute; inset: 0; background: radial-gradient(600px 220px at 15% 0%, rgba(99,102,241,.12), transparent 70%); pointer-events: none; }
+    .dp-bar { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(99,102,241,.06), transparent); }
+    .dp-dots { display: flex; gap: 6px; flex-shrink: 0; }
+    .dp-dots span { width: 10px; height: 10px; border-radius: 50%; background: #F87171; }
+    .dp-dots span:nth-child(2) { background: #FBBF24; }
+    .dp-dots span:nth-child(3) { background: #34D399; }
+    .dp-bar-title { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 14px; color: var(--text); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .dp-bar-title i { color: var(--primary); }
+    .dp-live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,.12); color: var(--green); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .dp-live i { font-size: 10px; }
+    .dp-body { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+    .dp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .dp-stat { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border); min-width: 0; }
+    .dp-stat-icon { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; color: #fff; flex-shrink: 0; box-shadow: 0 6px 14px rgba(15,23,42,.12); }
+    .dp-stat div { display: flex; flex-direction: column; min-width: 0; }
+    .dp-stat-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .dp-stat b { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 22px; line-height: 1.15; color: var(--text); }
+    .dp-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; }
+    .dp-panel { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 16px; background: var(--bg); border: 1px solid var(--border); min-width: 0; }
+    .dp-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .dp-panel-head h3 { font-size: 15px; }
+    .dp-pill { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .dp-chart-wrap { display: flex; align-items: stretch; gap: 10px; height: 140px; }
+    .dp-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+    .dp-col span { width: 100%; max-width: 34px; height: var(--h, 40%); border-radius: 7px 7px 4px 4px; background: linear-gradient(180deg, rgba(99,102,241,.42), rgba(99,102,241,.16)); }
+    .dp-col.hot span { background: linear-gradient(180deg, #6366F1, #8B5CF6); box-shadow: 0 6px 14px rgba(99,102,241,.28); }
+    .dp-col em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+    .dp-sched-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .dp-sched-list li { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text); min-width: 0; }
+    .dp-sched-list li span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+    .dp-time { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 12px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .dp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--primary)); flex-shrink: 0; }
 
     /* CTA */
     .cta { background: var(--primary); color: #fff; border-radius: var(--radius-xl); padding: 48px 32px; text-align: center; }
@@ -346,6 +377,9 @@
     @media (max-width: 900px) {
       .benefits { grid-template-columns: 1fr; }
       .benefits-head { margin-bottom: 22px; }
+      .preview-head { margin-bottom: 30px; }
+      .dp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dp-grid { grid-template-columns: 1fr; }
       .feat-bento { grid-template-columns: repeat(2, 1fr); }
       .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: span 2; }
       .feat-card.pomodoro { grid-row: auto; }
@@ -370,6 +404,16 @@
       .benefit-toggle button { flex: 1; padding: 9px 12px; }
       .benefit-col { padding: 20px; border-radius: 18px; }
       .benefit-col h3 { font-size: 18px; }
+      .preview-head h2 { font-size: 27px; }
+      .preview-head p { font-size: 15px; }
+      .dp-frame { border-radius: 18px; }
+      .dp-bar { padding: 12px 14px; gap: 8px; }
+      .dp-body { padding: 14px; gap: 12px; }
+      .dp-stat { padding: 12px; gap: 10px; }
+      .dp-stat-icon { width: 34px; height: 34px; font-size: 14px; }
+      .dp-stat b { font-size: 19px; }
+      .dp-chart-wrap { height: 120px; gap: 6px; }
+      .dp-panel { padding: 14px; }
       .feat-bento { grid-template-columns: 1fr; gap: 14px; }
       .feat-card, .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: auto; grid-row: auto; }
       .feat-card { padding: 20px; border-radius: 18px; }
@@ -398,8 +442,8 @@
     .btn, .tt-controls button, .benefit-toggle button, .landing-nav .nav-link { transition: transform .15s ease, box-shadow .15s ease, color .15s ease, background .15s ease; }
     .btn:hover, .tt-controls button:hover, .benefit-toggle button:hover { transform: translateY(-1px); }
     .btn-primary:hover, .landing-nav .btn-primary:hover { box-shadow: 0 6px 14px rgba(99,102,241,.35); }
-    .dash-preview, .timetable { transition: transform .2s ease, box-shadow .2s ease; }
-    .dash-preview:hover, .timetable:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+    .timetable { transition: transform .2s ease, box-shadow .2s ease; }
+    .timetable:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
     .tt-task { transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease; }
     .tt-task:hover { transform: scale(1.03); box-shadow: 0 2px 6px rgba(15,23,42,.15); }
     .landing-nav .nav-link:hover { color: var(--primary); }
@@ -738,37 +782,63 @@
   <!-- Dashboard preview -->
   <section class="section" id="preview">
     <div class="container">
-      <p class="eyebrow">Dashboard preview</p>
-      <h2 style="font-size:32px;margin-bottom:8px">Your whole study life in <span class="gradient-text">one view</span></h2>
-      <p class="muted" style="max-width:560px;margin-bottom:24px">Statistics, schedules, deadlines, exams and charts update from your real records.</p>
-      <div class="dash-preview">
-        <div class="callout c1">Today's schedule and upcoming deadlines</div>
-        <div class="callout c2">Weekly study hours from real sessions</div>
-        <div class="callout c3">Streak and goal progress</div>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
-          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Assignments</div><div style="font-size:20px;font-weight:700">12</div></div>
-          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Completed</div><div style="font-size:20px;font-weight:700">4</div></div>
-          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Pending</div><div style="font-size:20px;font-weight:700">8</div></div>
-          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Exams</div><div style="font-size:20px;font-weight:700">4</div></div>
+      <div class="preview-head reveal">
+        <p class="eyebrow"><i class="bi bi-window-stack"></i>Dashboard preview</p>
+        <h2>Your whole study life in <span class="gradient-text">one view</span></h2>
+        <p>Statistics, schedules, deadlines, exams and charts update from your real records.</p>
+      </div>
+      <div class="dp-frame reveal">
+        <div class="dp-bar">
+          <span class="dp-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="dp-bar-title"><i class="bi bi-lightning-charge-fill"></i>Focusly Dashboard</span>
+          <span class="dp-live"><i class="bi bi-broadcast"></i>Live preview</span>
         </div>
-        <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:140px">
-            <div style="font-size:12px;font-weight:600;margin-bottom:8px">Weekly Study Activity</div>
-            <div style="display:flex;align-items:flex-end;gap:6px;height:90px">
-              <div style="flex:1;background:var(--primary);border-radius:4px;height:40%"></div>
-              <div style="flex:1;background:var(--primary);border-radius:4px;height:65%"></div>
-              <div style="flex:1;background:var(--primary);border-radius:4px;height:50%"></div>
-              <div style="flex:1;background:var(--primary);border-radius:4px;height:80%"></div>
-              <div style="flex:1;background:var(--primary);border-radius:4px;height:60%"></div>
-              <div style="flex:1;background:var(--primary);border-radius:4px;height:90%"></div>
-              <div style="flex:1;background:var(--primary);border-radius:4px;height:70%"></div>
+        <div class="dp-body">
+          <div class="dp-stats">
+            <div class="dp-stat">
+              <span class="dp-stat-icon" style="background:linear-gradient(135deg,#6366F1,#818CF8)"><i class="bi bi-journal-check"></i></span>
+              <div><span class="dp-stat-label">Assignments</span><b>12</b></div>
+            </div>
+            <div class="dp-stat">
+              <span class="dp-stat-icon" style="background:linear-gradient(135deg,#10B981,#34D399)"><i class="bi bi-check2-circle"></i></span>
+              <div><span class="dp-stat-label">Completed</span><b>4</b></div>
+            </div>
+            <div class="dp-stat">
+              <span class="dp-stat-icon" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)"><i class="bi bi-hourglass-split"></i></span>
+              <div><span class="dp-stat-label">Pending</span><b>8</b></div>
+            </div>
+            <div class="dp-stat">
+              <span class="dp-stat-icon" style="background:linear-gradient(135deg,#EF4444,#FB7185)"><i class="bi bi-mortarboard"></i></span>
+              <div><span class="dp-stat-label">Exams</span><b>4</b></div>
             </div>
           </div>
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px">
-            <div style="font-size:12px;font-weight:600;margin-bottom:8px">Today's Schedule</div>
-            <div style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">08:00 Morning calculus review</div>
-            <div style="font-size:12px;padding:4px 0;border-bottom:1px solid var(--border)">14:00 Data structures study</div>
-            <div style="font-size:12px;padding:4px 0">19:00 Physics lab report</div>
+          <div class="dp-grid">
+            <div class="dp-panel">
+              <div class="dp-panel-head">
+                <h3>Weekly Study Activity</h3>
+                <span class="dp-pill">This week</span>
+              </div>
+              <div class="dp-chart-wrap" aria-hidden="true">
+                <div class="dp-col"><span style="--h:40%"></span><em>M</em></div>
+                <div class="dp-col"><span style="--h:65%"></span><em>T</em></div>
+                <div class="dp-col"><span style="--h:50%"></span><em>W</em></div>
+                <div class="dp-col hot"><span style="--h:80%"></span><em>T</em></div>
+                <div class="dp-col"><span style="--h:60%"></span><em>F</em></div>
+                <div class="dp-col hot"><span style="--h:90%"></span><em>S</em></div>
+                <div class="dp-col"><span style="--h:70%"></span><em>S</em></div>
+              </div>
+            </div>
+            <div class="dp-panel">
+              <div class="dp-panel-head">
+                <h3>Today's Schedule</h3>
+                <span class="dp-pill">3 blocks</span>
+              </div>
+              <ul class="dp-sched-list">
+                <li><span class="dp-time">08:00</span><span class="dp-dot" style="--c:var(--primary)"></span><span>Morning calculus review</span></li>
+                <li><span class="dp-time">14:00</span><span class="dp-dot" style="--c:var(--violet)"></span><span>Data structures study</span></li>
+                <li><span class="dp-time">19:00</span><span class="dp-dot" style="--c:var(--green)"></span><span>Physics lab report</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
