@@ -7,13 +7,25 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366F1'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='white'/%3E%3C/svg%3E">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="assets/css/app.css" rel="stylesheet">
+  <style>
+    body.auth-page { font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif; }
+    body.auth-page h1, body.auth-page h2, body.auth-page .auth-logo { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -.02em; }
+  </style>
   <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
 </head>
-<body>
-  <div class="auth-page">
-    <div class="auth-brand-panel">
+<body class="auth-page dash-page">
+  <!-- Animated water background (dashboard-style) -->
+  <div class="dash-water-bg" aria-hidden="true">
+    <span class="dw-blob dw-blob-1"></span>
+    <span class="dw-blob dw-blob-2"></span>
+    <span class="dw-blob dw-blob-3"></span>
+    <span class="dw-blob dw-blob-4"></span>
+    <span class="dw-shine"></span>
+  </div>
+
+  <div class="auth-brand-panel sf-fade-up">
       <a href="index" class="auth-logo" style="color:#fff"><span class="brand-mark" style="background:rgba(255,255,255,.18);box-shadow:none"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
       <div>
         <h1>Choose a strong new password.</h1>
@@ -27,7 +39,7 @@
     </div>
 
     <div class="auth-form-panel">
-      <div class="auth-form-box">
+      <div class="auth-form-box glass-panel sf-fade-up d2" style="padding:2rem 2rem 1.75rem;">
         <div class="d-flex justify-content-between align-items-center mb-4">
           <a href="index" class="auth-logo d-lg-none"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
           <button class="btn btn-icon btn-soft-secondary ms-auto" type="button" data-theme-toggle title="Toggle light/dark mode" aria-label="Toggle theme"><i class="bi bi-moon-stars" data-theme-icon></i></button>
@@ -62,7 +74,6 @@
         <p class="text-center text-muted mt-4 mb-0"><a href="login" class="fw-700"><i class="bi bi-arrow-left me-1"></i>Back to login</a></p>
       </div>
     </div>
-  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/config.js"></script>
