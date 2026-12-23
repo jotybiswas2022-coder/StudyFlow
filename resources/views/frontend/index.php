@@ -364,27 +364,30 @@
     .cta-points i { color: #A7F3D0; font-size: 13px; }
 
     /* Footer */
-    .landing-footer { position: relative; overflow: hidden; background: var(--surface); border-top: 1px solid var(--border); padding: 56px 0 26px; }
-    .landing-footer::before { content: ''; position: absolute; top: -120px; left: -80px; width: 420px; height: 260px; background: radial-gradient(closest-side, rgba(99,102,241,.12), transparent); pointer-events: none; }
-    .footer-grid { position: relative; display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.25fr; gap: 32px; padding-bottom: 36px; }
-    .footer-brand .f-brand { display: inline-flex; align-items: center; gap: 8px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
-    .footer-brand .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
-    .footer-brand p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 14px 0 16px; max-width: 360px; }
-    .footer-brand p b { display: block; color: var(--text); font-weight: 700; margin-bottom: 4px; }
+    .landing-page .landing-footer { position: relative; overflow: hidden; background: #0B1220 !important; border-top: none !important; backdrop-filter: none; color: #CBD5E1; padding: 60px 0 26px; }
+    .landing-footer::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(620px 280px at 8% 0%, rgba(99,102,241,.30), transparent 70%), radial-gradient(520px 260px at 92% 100%, rgba(139,92,246,.20), transparent 70%); }
+    .landing-footer::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .35; background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size: 24px 24px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
+    .footer-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.15fr; gap: 36px; padding-bottom: 40px; }
+    .footer-brand .f-brand { display: inline-flex; align-items: center; gap: 9px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 22px; color: #fff; text-decoration: none; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; box-shadow: 0 8px 20px rgba(99,102,241,.40); }
+    .footer-brand p { color: #94A3B8; font-size: 14px; line-height: 1.7; margin: 16px 0 18px; max-width: 340px; }
     .footer-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .footer-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); }
-    .footer-chips i { color: var(--primary); font-size: 12px; }
-    .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin: 0 0 14px; }
-    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-    .footer-links a { display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .15s ease, transform .15s ease; }
-    .footer-links a:hover { color: var(--primary); transform: translateX(3px); }
-    .footer-card { padding: 18px; border-radius: 18px; background: linear-gradient(160deg, rgba(99,102,241,.10), transparent 70%), var(--bg); border: 1px solid var(--border); }
-    .footer-card-ico { width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; font-size: 17px; box-shadow: 0 8px 18px rgba(99,102,241,.28); margin-bottom: 10px; }
-    .footer-card h4 { font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--text); margin: 0 0 4px; }
-    .footer-card p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
-    .footer-bottom { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 20px; border-top: 1px dashed var(--border); color: var(--muted); font-size: 13px; }
-    .footer-bottom .footer-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-    .footer-bottom .footer-tag i { color: var(--primary); }
+    .footer-chips span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: 12px; font-weight: 600; color: #CBD5E1; }
+    .footer-chips i { color: #A5B4FC; font-size: 12px; }
+    .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; margin: 0 0 16px; }
+    .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .landing-page .footer-links a { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: #94A3B8; text-decoration: none; transition: color .15s ease, transform .15s ease; }
+    .footer-links a i { font-size: 11px; color: #818CF8; opacity: 0; transition: opacity .15s ease; }
+    .landing-page .footer-links a:hover { color: #fff; transform: translateX(2px); }
+    .footer-links a:hover i { opacity: 1; }
+    .footer-device-list li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #94A3B8; }
+    .footer-device-list li i { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: #C7D2FE; background: rgba(99,102,241,.18); border: 1px solid rgba(129,140,248,.26); flex-shrink: 0; }
+    .footer-devices-note { color: #64748B; font-size: 12.5px; line-height: 1.6; margin: 14px 0 0; }
+    .footer-bottom { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.10); color: #64748B; font-size: 13px; }
+    .footer-bottom .footer-tag { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #94A3B8; }
+    .footer-bottom .footer-tag i { color: #818CF8; }
+    .landing-page .footer-top-link { display: inline-flex; align-items: center; gap: 6px; color: #94A3B8; font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); transition: color .15s ease, border-color .15s ease, background .15s ease; }
+    .landing-page .footer-top-link:hover { color: #fff; border-color: rgba(129,140,248,.6); background: rgba(99,102,241,.16); }
 
     /* Pomodoro mini */
     .pomo-mini { display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -408,8 +411,8 @@
       .preview-head { margin-bottom: 30px; }
       .dp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .dp-grid { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
-      .footer-brand, .footer-card { grid-column: 1 / -1; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .footer-brand, .footer-devices { grid-column: 1 / -1; }
       .feat-bento { grid-template-columns: repeat(2, 1fr); }
       .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: span 2; }
       .feat-card.pomodoro { grid-row: auto; }
@@ -504,7 +507,7 @@
   </style>
   <link href="assets/css/app.css" rel="stylesheet">
 </head>
-<body class="landing-page">
+<body class="landing-page" id="top">
   <!-- Animated water background (dashboard-style) -->
   <div class="dash-water-bg" aria-hidden="true">
     <span class="dw-blob dw-blob-1"></span>
@@ -911,7 +914,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="f-brand" href="index"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>Focusly</a>
-          <p><b>Plan Better. Study Smarter. Achieve More.</b>Focusly is a student productivity platform for planning study time, tracking assignments and exams, taking notes and measuring real progress.</p>
+          <p>Plan Better. Study Smarter. Achieve More. Focusly is a student productivity platform for planning study time, tracking assignments and exams, taking notes and measuring real progress.</p>
           <div class="footer-chips">
             <span><i class="bi bi-calendar3"></i>Planner</span>
             <span><i class="bi bi-stopwatch"></i>Pomodoro</span>
@@ -922,29 +925,34 @@
         <div class="footer-col">
           <h4>Product</h4>
           <ul class="footer-links">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="#preview">Dashboard preview</a></li>
-            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#features"><i class="bi bi-arrow-right"></i>Features</a></li>
+            <li><a href="#how-it-works"><i class="bi bi-arrow-right"></i>How it works</a></li>
+            <li><a href="#preview"><i class="bi bi-arrow-right"></i>Dashboard preview</a></li>
+            <li><a href="#benefits"><i class="bi bi-arrow-right"></i>Benefits</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Account</h4>
           <ul class="footer-links">
-            <li><a href="login">Login</a></li>
-            <li><a href="register">Create account</a></li>
-            <li><a href="forgot-password">Forgot password</a></li>
+            <li><a href="login"><i class="bi bi-arrow-right"></i>Login</a></li>
+            <li><a href="register"><i class="bi bi-arrow-right"></i>Create account</a></li>
+            <li><a href="forgot-password"><i class="bi bi-arrow-right"></i>Forgot password</a></li>
           </ul>
         </div>
-        <div class="footer-card">
-          <span class="footer-card-ico"><i class="bi bi-laptop"></i></span>
+        <div class="footer-col footer-devices">
           <h4>Built for students</h4>
-          <p>Use Focusly on your laptop, tablet or phone. The interface adapts to every screen size.</p>
+          <ul class="footer-links footer-device-list">
+            <li><i class="bi bi-laptop"></i>Laptop</li>
+            <li><i class="bi bi-tablet"></i>Tablet</li>
+            <li><i class="bi bi-phone"></i>Phone</li>
+          </ul>
+          <p class="footer-devices-note">The interface adapts to every screen size.</p>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="footerYear">2026</span> Focusly. All rights reserved.</span>
         <span class="footer-tag"><i class="bi bi-lightning-charge-fill"></i>Plan Better. Study Smarter. Achieve More.</span>
+        <a class="footer-top-link" href="#top"><i class="bi bi-arrow-up"></i>Back to top</a>
       </div>
     </div>
   </footer>
