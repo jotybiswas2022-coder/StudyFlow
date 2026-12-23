@@ -315,7 +315,7 @@
   <section class="section" id="features">
     <div class="container">
       <p class="eyebrow">Features</p>
-      <h2 style="font-size:28px;margin-bottom:8px">Everything you need to study smarter</h2>
+      <h2 style="font-size:32px;margin-bottom:8px">Everything you need to <span class="gradient-text">study smarter</span></h2>
       <p class="muted" style="max-width:560px;margin-bottom:32px">StudyFlow brings your classes, deadlines, notes and focus sessions into one place.</p>
 
       <!-- Row 1: Planner -->
@@ -414,7 +414,7 @@
   <section class="section" id="how-it-works">
     <div class="container">
       <p class="eyebrow">How it works</p>
-      <h2 style="font-size:28px;margin-bottom:8px">Three steps to a better routine</h2>
+      <h2 style="font-size:32px;margin-bottom:8px">Three steps to a <span class="gradient-text">better routine</span></h2>
       <p class="muted" style="max-width:560px;margin-bottom:32px">Start in minutes. No setup needed.</p>
       <div class="steps">
         <div class="step">
@@ -442,7 +442,7 @@
   <section class="section" id="benefits">
     <div class="container">
       <p class="eyebrow">Benefits</p>
-      <h2 style="font-size:28px;margin-bottom:8px">Less stress. More focus. Better results.</h2>
+      <h2 style="font-size:32px;margin-bottom:8px">Less stress. More focus. <span class="gradient-text">Better results.</span></h2>
       <p class="muted" style="max-width:560px;margin-bottom:24px">Students lose hours deciding what to study next. StudyFlow removes the guesswork.</p>
       <div class="benefit-toggle">
         <button type="button" class="active" data-view="messy">Messy week</button>
@@ -471,17 +471,17 @@
   <section class="section" id="preview">
     <div class="container">
       <p class="eyebrow">Dashboard preview</p>
-      <h2 style="font-size:28px;margin-bottom:8px">Your whole study life in one view</h2>
+      <h2 style="font-size:32px;margin-bottom:8px">Your whole study life in <span class="gradient-text">one view</span></h2>
       <p class="muted" style="max-width:560px;margin-bottom:24px">Statistics, schedules, deadlines, exams and charts update from your real records.</p>
       <div class="dash-preview">
         <div class="callout c1">Today's schedule and upcoming deadlines</div>
         <div class="callout c2">Weekly study hours from real sessions</div>
         <div class="callout c3">Streak and goal progress</div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Assignments</div><div style="font-size:20px;font-weight:700">12</div></div>
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Completed</div><div style="font-size:20px;font-weight:700">4</div></div>
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Pending</div><div style="font-size:20px;font-weight:700">8</div></div>
-          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px"><div style="font-size:11px;color:var(--muted)">Exams</div><div style="font-size:20px;font-weight:700">4</div></div>
+          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Assignments</div><div style="font-size:20px;font-weight:700">12</div></div>
+          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Completed</div><div style="font-size:20px;font-weight:700">4</div></div>
+          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Pending</div><div style="font-size:20px;font-weight:700">8</div></div>
+          <div class="glass-panel" style="padding:12px;border-radius:12px"><div style="font-size:11px;color:var(--muted)">Exams</div><div style="font-size:20px;font-weight:700">4</div></div>
         </div>
         <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px">
           <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:140px">
@@ -510,10 +510,16 @@
   <!-- Final CTA -->
   <section class="section">
     <div class="container">
-      <div class="cta">
-        <h2>Ready to take control of your study life?</h2>
-        <p>Join StudyFlow today and turn your goals into a plan you can follow.</p>
-        <a href="register" class="btn">Get Started</a>
+      <div class="glass-panel cta" style="padding:48px 32px;text-align:center;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(139,92,246,.08));pointer-events:none"></div>
+        <div style="position:relative">
+          <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px">Ready to take control of your <span class="gradient-text">study life?</span></h2>
+          <p class="muted" style="max-width:520px;margin:0 auto 24px">Join StudyFlow today and turn your goals into a plan you can follow.</p>
+          <div class="actions justify-content-center" style="margin-bottom:0">
+            <a href="register" class="btn btn-primary"><i class="bi bi-rocket-takeoff"></i> Get Started Free</a>
+            <a href="login" class="btn btn-ghost">Login</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
