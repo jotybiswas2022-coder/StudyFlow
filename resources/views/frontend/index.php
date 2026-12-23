@@ -25,11 +25,11 @@
       --radius-md: 10px;
       --radius-lg: 14px;
       --radius-xl: 18px;
-      --hero-bg: #F4F1EA;
-      --hero-muted: #8A8578;
-      --hero-strong: #14110C;
-      --hero-border: #CFC9BC;
-      --hero-ring: #D8D2C4;
+      --hero-bg: #F8FAFC;
+      --hero-muted: #64748B;
+      --hero-strong: #0F172A;
+      --hero-border: #CBD5E1;
+      --hero-ring: rgba(99,102,241,.22);
     }
     [data-bs-theme="dark"] {
       --bg: #0B1220;
@@ -41,7 +41,7 @@
       --hero-muted: #94A3B8;
       --hero-strong: #E2E8F0;
       --hero-border: #2A3550;
-      --hero-ring: #223049;
+      --hero-ring: rgba(129,140,248,.20);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -79,6 +79,20 @@
     .landing-nav .btn-primary:hover { background: #4F46E5; }
     .landing-nav .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .landing-nav .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .landing-nav .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; }
+    .landing-nav .nav-menu { display: flex; align-items: center; gap: 8px; }
+    .landing-nav .nav-toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+    .landing-nav .nav-toggle:hover { border-color: var(--primary); color: var(--primary); }
+    @media (max-width: 767.98px) {
+      .landing-nav .nav-toggle { display: inline-flex; }
+      .landing-nav .nav-menu { display: none; position: absolute; top: calc(100% + 12px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; box-shadow: 0 18px 40px rgba(15,23,42,.14); z-index: 120; }
+      .landing-nav .nav-menu.open { display: flex; }
+      .landing-nav .nav-menu .nav-link { padding: 10px 12px !important; border-radius: 10px; }
+      .landing-nav .nav-menu .btn { width: 100%; }
+      .landing-nav .nav-menu .btn-icon { width: 100% !important; }
+      [data-bs-theme="dark"] .landing-nav .nav-menu { background: var(--surface); border-color: var(--border); }
+      [data-bs-theme="dark"] .landing-nav .nav-toggle { background: var(--surface); }
+    }
 
     /* Hero */
     .hero { padding: 56px 0 64px; position: relative; }
@@ -101,19 +115,21 @@
     .hero-preview-card { padding: 16px; text-align: left; }
     /* Hero-06 style */
     .hero-06 { position: relative; overflow: hidden; background: var(--hero-bg); min-height: 680px; display: flex; align-items: center; justify-content: center; padding: 96px 0 110px; }
+    .hero-06::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(700px 380px at 50% 12%, rgba(99,102,241,.14), transparent 70%), radial-gradient(520px 320px at 82% 82%, rgba(139,92,246,.10), transparent 70%), radial-gradient(420px 260px at 14% 78%, rgba(16,185,129,.08), transparent 70%); }
+    [data-bs-theme="dark"] .hero-06::before { background: radial-gradient(700px 380px at 50% 12%, rgba(99,102,241,.24), transparent 70%), radial-gradient(520px 320px at 82% 82%, rgba(139,92,246,.16), transparent 70%); }
     .hero-06 .container { position: relative; z-index: 2; }
     .hero-06-content { max-width: 760px; margin: 0 auto; text-align: center; }
-    .hero-06-lens { width: 108px; height: 108px; margin: 0 auto 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; color: #e8e4dc; background: radial-gradient(circle at 35% 30%, #3a3a3a, #111 70%); box-shadow: 0 0 0 10px rgba(0,0,0,.06), 0 0 0 22px rgba(0,0,0,.03), 0 18px 40px rgba(0,0,0,.25); }
-    .hero-06-lens i { animation: lensSpin 14s linear infinite; }
+    .hero-06-lens { width: 108px; height: 108px; margin: 0 auto 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; background: radial-gradient(circle at 35% 30%, #A5B4FC, #6366F1 55%, #4F46E5 100%); box-shadow: 0 0 0 10px rgba(99,102,241,.10), 0 0 0 22px rgba(99,102,241,.05), 0 18px 40px rgba(79,70,229,.35); }
+    .hero-06-lens svg { width: 52px; height: 52px; animation: lensSpin 22s linear infinite; }
     .hero-06 h1 { font-size: clamp(34px, 5.4vw, 60px); line-height: 1.05; font-weight: 800; margin: 0 0 18px; letter-spacing: -.02em; }
     .hero-06-line-muted { display: block; color: var(--hero-muted); font-weight: 600; }
     .hero-06-line-strong { display: block; color: var(--hero-strong); }
     .hero-06-sub { color: var(--hero-muted); font-size: 16px; max-width: 520px; margin: 0 auto 26px; }
     .hero-06-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .hero-06 .hero-06-btn-primary { background-color: var(--hero-strong); color: var(--hero-bg); border-radius: 999px; padding: 12px 26px; font-weight: 600; border: 1px solid var(--hero-strong); transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease; }
-    .hero-06 .hero-06-btn-primary:hover, .hero-06 .hero-06-btn-primary:focus { background-color: var(--hero-strong); color: var(--hero-bg); border-color: var(--hero-strong); opacity: .88; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0,0,0,.20); }
+    .hero-06 .hero-06-btn-primary { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; border-radius: 999px; padding: 12px 26px; font-weight: 600; border: none; box-shadow: 0 10px 26px rgba(99,102,241,.38); transition: transform .2s ease, box-shadow .2s ease; }
+    .hero-06 .hero-06-btn-primary:hover, .hero-06 .hero-06-btn-primary:focus { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; border: none; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(99,102,241,.50); }
     .hero-06 .hero-06-btn-ghost { background-color: transparent; color: var(--hero-strong); border: 1px solid var(--hero-border); border-radius: 999px; padding: 12px 26px; font-weight: 600; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease; }
-    .hero-06 .hero-06-btn-ghost:hover, .hero-06 .hero-06-btn-ghost:focus { background-color: var(--surface); color: var(--hero-strong); border-color: var(--hero-strong); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.10); }
+    .hero-06 .hero-06-btn-ghost:hover, .hero-06 .hero-06-btn-ghost:focus { background-color: var(--surface); color: var(--hero-strong); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(99,102,241,.12); }
     .hero-06 .spiral-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
     .hero-06 .spiral-rings span { position: absolute; border: 1px dashed var(--hero-ring); border-radius: 50%; opacity: .7; animation: spin 60s linear infinite; }
     .hero-06 .spiral-rings span:nth-child(1) { width: 300px; height: 300px; animation-duration: 40s; }
@@ -122,9 +138,20 @@
     .hero-06 .spiral-rings span:nth-child(4) { width: 900px; height: 900px; animation-duration: 100s; animation-direction: reverse; }
     .hero-06 .spiral-rings span:nth-child(5) { width: 1140px; height: 1140px; animation-duration: 120s; }
     .hero-06 .spiral-items { position: absolute; inset: 0; pointer-events: none; }
-    .hero-06 .spiral-item { position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(15,23,42,.10); pointer-events: auto; will-change: transform, opacity; }
-    .hero-06 .spiral-item.small { width: 36px; height: 36px; font-size: .95rem; border-radius: 9px; }
-    .hero-06 .spiral-item.tiny { width: 24px; height: 24px; font-size: .72rem; border-radius: 6px; }
+    .hero-06 .spiral-item { position: absolute; left: 0; top: 0; width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(15,23,42,.12); pointer-events: auto; will-change: transform, opacity; }
+    .hero-06 .spiral-item.small { width: 46px; height: 46px; font-size: 1.2rem; border-radius: 12px; }
+    .hero-06 .spiral-item.tiny { width: 34px; height: 34px; font-size: .9rem; border-radius: 9px; }
+    @media (max-width: 767.98px) {
+      .hero-06 { min-height: 560px; padding: 62px 0 70px; }
+      .hero-06-lens { width: 82px; height: 82px; margin-bottom: 18px; }
+      .hero-06-lens svg { width: 40px; height: 40px; }
+      .hero-06 h1 { font-size: clamp(30px, 9vw, 40px); margin-bottom: 14px; }
+      .hero-06-sub { font-size: 15px; margin-bottom: 22px; padding: 0 6px; }
+      .hero-06 .hero-06-btn-primary, .hero-06 .hero-06-btn-ghost { padding: 11px 22px; }
+      .hero-06 .spiral-item { width: 46px; height: 46px; font-size: 1.25rem; border-radius: 12px; }
+      .hero-06 .spiral-item.small { width: 34px; height: 34px; font-size: .95rem; border-radius: 9px; }
+      .hero-06 .spiral-item.tiny { display: none; }
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
     @keyframes lensSpin { to { transform: rotate(360deg); } }
@@ -297,11 +324,14 @@
   </div>
   <!-- Navbar -->
   <nav class="landing-nav">
-    <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div class="container nav-inner">
       <a class="navbar-brand" href="index">
         <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>Focusly
       </a>
-      <div class="d-flex align-items-center gap-2 flex-wrap">
+      <button class="nav-toggle" type="button" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <i class="bi bi-list" id="navToggleIcon"></i>
+      </button>
+      <div class="nav-menu" id="navMenu">
         <a class="nav-link" href="#features">Features</a>
         <a class="nav-link" href="#how-it-works">How it works</a>
         <button class="btn btn-icon btn-ghost" type="button" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle theme" style="width:38px;height:38px;padding:0"><i class="bi bi-moon-stars" id="themeIcon"></i></button>
@@ -320,7 +350,15 @@
     <div class="container">
       <div class="hero-06-content reveal">
         <div class="hero-06-lens">
-          <i class="bi bi-aperture"></i>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m14.31 8 5.74 9.94"/>
+            <path d="M9.69 8h11.48"/>
+            <path d="m7.38 12 5.74-9.94"/>
+            <path d="M9.69 16 3.95 6.06"/>
+            <path d="M14.31 16H2.83"/>
+            <path d="m16.62 12-5.74 9.94"/>
+          </svg>
         </div>
         <h1>
           <span class="hero-06-line-muted">Stay Focused Behind</span>
@@ -606,6 +644,31 @@
       });
     })();
 
+    // Mobile nav toggle
+    (function () {
+      const toggle = document.getElementById('navToggle');
+      const menu = document.getElementById('navMenu');
+      const icon = document.getElementById('navToggleIcon');
+      if (!toggle || !menu) return;
+      function close() {
+        menu.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        if (icon) icon.className = 'bi bi-list';
+      }
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if (icon) icon.className = 'bi ' + (isOpen ? 'bi-x-lg' : 'bi-list');
+      });
+      menu.querySelectorAll('.nav-link').forEach((a) => a.addEventListener('click', close));
+      document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('open')) return;
+        if (!menu.contains(e.target) && !toggle.contains(e.target)) close();
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    })();
+
 
     // Hero-06 spiral items (flowing along the spiral)
     (function () {
@@ -615,15 +678,20 @@
       const icons = ['bi-journal-text','bi-check2-circle','bi-hourglass-split','bi-fire','bi-lightning-charge-fill','bi-calendar-week','bi-bullseye','bi-graph-up','bi-book','bi-pencil-square','bi-clock-history','bi-trophy'];
       const colors = ['bg-soft-primary','bg-soft-success','bg-soft-warning','bg-soft-secondary','bg-soft-info'];
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const N = 16, turns = 2.4;
+      let N = 16;
+      const turns = 2.4;
       const sizeClasses = ['', 'small', 'tiny'];
       const sizeScale = { '': 1, 'small': 0.68, 'tiny': 0.46 };
       const items = [];
-      let w = 0, h = 0, cx = 0, cy = 0, maxR = 0;
+      let w = 0, h = 0, cx = 0, cy = 0, maxR = 0, xf = 1.12;
 
       function measure() {
         w = hero.clientWidth; h = hero.clientHeight;
-        cx = w / 2; cy = h / 2; maxR = Math.min(w, h) * 0.66;
+        cx = w / 2; cy = h / 2;
+        const mobile = w < 768;
+        maxR = Math.min(w, h) * (mobile ? 0.72 : 0.66);
+        xf = mobile ? 0.86 : 1.12;
+        N = mobile ? 9 : 16;
       }
       function make() {
         wrap.innerHTML = ''; items.length = 0;
@@ -639,11 +707,11 @@
         }
       }
       function place(it, t, time) {
-        const edge = Math.min(1, t / 0.12, (1 - t) / 0.12);
+        const edge = Math.min(1, t / 0.12, (1 - t) / 0.28);
         const opacity = Math.max(0, edge);
-        const r = maxR * (1 - t * 0.9);
+        const r = maxR * (1 - t * 0.85);
         const angle = t * turns * 2 * Math.PI;
-        const x = cx + Math.cos(angle) * r * 1.12;
+        const x = cx + Math.cos(angle) * r * xf;
         const y = cy + Math.sin(angle) * r * 0.9;
         const scale = it.scale * (0.55 + 0.45 * (1 - t));
         const rot = (angle * 180 / Math.PI) + 90;
@@ -662,7 +730,7 @@
       }
       measure(); make();
       requestAnimationFrame(frame);
-      window.addEventListener('resize', measure);
+      window.addEventListener('resize', () => { measure(); if (items.length !== N) make(); });
     })();
 
     // Pomodoro mini
