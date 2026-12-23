@@ -221,8 +221,17 @@
       .hero h1 { font-size: 26px; }
     }
   </style>
+  <link href="assets/css/app.css" rel="stylesheet">
 </head>
 <body class="landing-page">
+  <!-- Animated water background (dashboard-style) -->
+  <div class="dash-water-bg" aria-hidden="true">
+    <span class="dw-blob dw-blob-1"></span>
+    <span class="dw-blob dw-blob-2"></span>
+    <span class="dw-blob dw-blob-3"></span>
+    <span class="dw-blob dw-blob-4"></span>
+    <span class="dw-shine"></span>
+  </div>
   <!-- Navbar -->
   <nav class="landing-nav">
     <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
