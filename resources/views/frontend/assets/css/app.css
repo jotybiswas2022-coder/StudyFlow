@@ -626,6 +626,17 @@ tr.overdue-row td:first-child { box-shadow: inset 3px 0 0 var(--sf-danger); }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
+/* Entrance animations (auto-run) for auth / hero panels */
+@keyframes sfFadeUp { from { opacity: 0; transform: translateY(28px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes sfFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sfFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.sf-fade-up { opacity: 0; animation: sfFadeUp .75s cubic-bezier(.22, 1, .36, 1) forwards; }
+.sf-fade-up.d1 { animation-delay: .08s; }
+.sf-fade-up.d2 { animation-delay: .18s; }
+.sf-fade-up.d3 { animation-delay: .3s; }
+.sf-fade-in { animation: sfFadeIn .6s ease both; }
+.sf-float { animation: sfFloat 4.5s ease-in-out infinite; }
+
 /* Utility */
 .fw-600 { font-weight: 600; } .fw-700 { font-weight: 700; } .fw-800 { font-weight: 800; }
 .fs-12 { font-size: .75rem; } .fs-13 { font-size: .8125rem; } .fs-14 { font-size: .875rem; }
@@ -942,6 +953,7 @@ body.landing-page {
 
 @media (prefers-reduced-motion: reduce) {
   .dash-water-bg .dw-blob, .dash-water-bg .dw-shine, .dash-wave, .dash-goal-fill::after { animation: none !important; }
+  .sf-fade-up, .sf-fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
   .dash-stat, .btn-glass { transition: none; }
 }
 
