@@ -195,21 +195,61 @@
     .tt-controls button { font-size: 12px; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
     .tt-controls button:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* Features */
-    .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: 40px 0; }
-    .feature-row.reverse { direction: rtl; }
-    .feature-row.reverse > * { direction: ltr; }
-    .feature-row h2 { font-size: 26px; margin-bottom: 12px; }
-    .feature-row p { color: var(--muted); margin-bottom: 12px; max-width: 440px; }
-    .feature-row ul { list-style: none; padding: 0; margin: 0; }
-    .feature-row li { padding: 4px 0; font-size: 15px; display: flex; gap: 8px; }
-    .feature-row li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); margin-top: 9px; flex-shrink: 0; }
-    .feature-visual { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; min-height: 200px; }
-    .compact-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 24px 0 40px; }
-    .compact-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
-    .compact-card h4 { font-size: 15px; margin-bottom: 4px; }
-    .compact-card p { font-size: 13px; color: var(--muted); margin: 0; }
-    .compact-card .icon { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; color: #fff; font-size: 15px; }
+    /* Features (premium bento) */
+    .features-head { max-width: 660px; margin: 0 auto 42px; text-align: center; }
+    .features-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(99,102,241,.10); color: var(--primary); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+    .features-head h2 { font-size: 36px; line-height: 1.15; margin: 14px 0 10px; }
+    .features-head p { color: var(--muted); font-size: 16px; margin: 0; }
+    .feat-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feat-card { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .feat-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 80% at 0% 0%, rgba(99,102,241,.12), transparent 55%); opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+    .feat-card:hover { transform: translateY(-4px); border-color: rgba(99,102,241,.38); box-shadow: 0 18px 40px rgba(79,70,229,.14); }
+    .feat-card:hover::before { opacity: 1; }
+    .feat-card.planner { grid-column: span 2; }
+    .feat-card.pomodoro { grid-column: span 1; grid-row: span 2; }
+    .feat-card.notes { grid-column: span 2; }
+    .feat-card-head { display: flex; align-items: flex-start; gap: 12px; position: relative; z-index: 1; }
+    .feat-icon { width: 42px; height: 42px; border-radius: 13px; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; color: #fff; flex-shrink: 0; box-shadow: 0 6px 14px rgba(15,23,42,.12); }
+    .feat-card h3 { font-size: 19px; margin-bottom: 3px; }
+    .feat-card .feat-desc { color: var(--muted); font-size: 14px; margin: 0; }
+    .feat-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; position: relative; z-index: 1; }
+    .feat-list li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(99,102,241,.08); color: var(--primary); font-size: 12.5px; font-weight: 600; }
+    .feat-list li i { font-size: 11px; }
+    .pv { margin-top: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 14px; position: relative; z-index: 1; }
+    .pv-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+    .pv-day { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--muted); }
+    .pv-day i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+    .pv-day.on { border-color: rgba(99,102,241,.4); color: var(--primary); background: rgba(99,102,241,.08); }
+    .pv-blocks { display: flex; flex-direction: column; gap: 6px; }
+    .pv-block { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; }
+    .pv-time { font-weight: 700; color: var(--muted); font-size: 11.5px; flex-shrink: 0; }
+    .pv-subj { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--text); }
+    .pv-subj::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--primary)); flex-shrink: 0; }
+    .task-list { display: flex; flex-direction: column; gap: 8px; margin-top: auto; position: relative; z-index: 1; }
+    .task-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); font-size: 13px; }
+    .task-name { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); min-width: 0; }
+    .task-name i { font-size: 7px; }
+    .task-status { font-size: 11.5px; font-weight: 700; color: var(--c, var(--primary)); background: rgba(99,102,241,.10); background: color-mix(in srgb, var(--c, var(--primary)) 12%, transparent); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .exam-box { margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, rgba(239,68,68,.09), rgba(251,113,133,.04)); border: 1px solid rgba(239,68,68,.18); position: relative; z-index: 1; }
+    .exam-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: var(--muted); }
+    .exam-box b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; color: var(--red); line-height: 1.25; }
+    .exam-sub { font-size: 12px; color: var(--muted); }
+    .notes-visual { margin-top: auto; display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+    .note-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .note-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); font-size: 12.5px; font-weight: 600; color: var(--text); }
+    .note-chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--primary)); }
+    .note-lines { display: flex; flex-direction: column; gap: 6px; }
+    .note-line { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 13px; font-weight: 500; color: var(--text); }
+    .note-line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chart { margin-top: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; position: relative; z-index: 1; }
+    .chart-bars { display: flex; align-items: flex-end; gap: 7px; height: 84px; }
+    .chart-bars span { flex: 1; height: var(--h, 40%); border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, rgba(99,102,241,.45), rgba(99,102,241,.18)); }
+    .chart-bars span.hot { background: linear-gradient(180deg, #6366F1, #8B5CF6); }
+    .chart-labels { display: flex; gap: 7px; margin-top: 6px; }
+    .chart-labels span { flex: 1; text-align: center; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .feat-card .pomo-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .feat-card .pomo-btns button { padding: 8px 10px; border-radius: 10px; }
+    .feat-card .pomo-btns #pomoStart { background: linear-gradient(135deg, #6366F1, #8B5CF6); border: none; color: #fff; box-shadow: 0 6px 14px rgba(99,102,241,.3); }
 
     /* How it works */
     .steps { display: flex; gap: 24px; align-items: flex-start; }
@@ -266,14 +306,21 @@
 
     /* Responsive */
     @media (max-width: 900px) {
-      .feature-row { grid-template-columns: 1fr; gap: 24px; }
-      .feature-row.reverse { direction: ltr; }
       .benefits { grid-template-columns: 1fr; }
-      .compact-features { grid-template-columns: 1fr; }
+      .feat-bento { grid-template-columns: repeat(2, 1fr); }
+      .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: span 2; }
+      .feat-card.pomodoro { grid-row: auto; }
       .steps { flex-direction: column; gap: 16px; }
       .step-arrow { display: none; }
       .hero { padding: 32px 0 40px; }
       .hero-right { margin-top: 32px; }
+    }
+    @media (max-width: 640px) {
+      .features-head { margin-bottom: 28px; }
+      .features-head h2 { font-size: 27px; }
+      .feat-bento { grid-template-columns: 1fr; gap: 14px; }
+      .feat-card, .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: auto; grid-row: auto; }
+      .feat-card { padding: 20px; border-radius: 18px; }
     }
     @media (max-width: 600px) {
       .tt-grid { grid-template-columns: 40px repeat(7, 1fr); }
@@ -299,14 +346,12 @@
     .btn, .tt-controls button, .benefit-toggle button, .landing-nav .nav-link { transition: transform .15s ease, box-shadow .15s ease, color .15s ease, background .15s ease; }
     .btn:hover, .tt-controls button:hover, .benefit-toggle button:hover { transform: translateY(-1px); }
     .btn-primary:hover, .landing-nav .btn-primary:hover { box-shadow: 0 6px 14px rgba(99,102,241,.35); }
-    .feature-visual, .compact-card, .benefit-col, .dash-preview, .timetable { transition: transform .2s ease, box-shadow .2s ease; }
-    .feature-visual:hover, .compact-card:hover, .benefit-col:hover, .dash-preview:hover, .timetable:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+    .benefit-col, .dash-preview, .timetable { transition: transform .2s ease, box-shadow .2s ease; }
+    .benefit-col:hover, .dash-preview:hover, .timetable:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
     .tt-task { transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease; }
     .tt-task:hover { transform: scale(1.03); box-shadow: 0 2px 6px rgba(15,23,42,.15); }
     .benefit-block { transition: transform .3s ease, opacity .3s ease, filter .2s ease; cursor: pointer; }
     .benefit-block:hover { transform: scale(1.06); filter: brightness(1.1); }
-    .compact-card .icon { transition: transform .2s ease; }
-    .compact-card:hover .icon { transform: scale(1.1) rotate(-4deg); }
     .landing-nav .nav-link:hover { color: var(--primary); }
     .landing-footer a { transition: color .15s ease; }
 
@@ -390,98 +435,148 @@
   <!-- Features -->
   <section class="section" id="features">
     <div class="container">
-      <p class="eyebrow">Features</p>
-      <h2 style="font-size:32px;margin-bottom:8px">Everything you need to <span class="gradient-text">study smarter</span></h2>
-      <p class="muted" style="max-width:560px;margin-bottom:32px">Focusly brings your classes, deadlines, notes and focus sessions into one place.</p>
-
-      <!-- Row 1: Planner -->
-      <div class="feature-row">
-        <div>
-          <h2>Smart Study Planner</h2>
-          <p>Plan your day and week with a calendar view. Get a warning when two study blocks overlap.</p>
-          <ul>
-            <li>Weekly and daily views</li>
-            <li>Overlap warnings</li>
-            <li>Color coded by subject</li>
-          </ul>
-        </div>
-        <div class="feature-visual">
-          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
-            <div style="height:8px;background:var(--primary);border-radius:4px"></div>
-            <div style="height:8px;background:var(--violet);border-radius:4px"></div>
-            <div style="height:8px;background:var(--green);border-radius:4px"></div>
-            <div style="height:8px;background:var(--amber);border-radius:4px"></div>
-            <div style="height:8px;background:var(--red);border-radius:4px"></div>
-            <div style="height:8px;background:var(--primary);border-radius:4px"></div>
-            <div style="height:8px;background:var(--violet);border-radius:4px"></div>
-          </div>
-          <div style="margin-top:12px;font-size:13px;color:var(--muted)">Mon 8:00 Accounting review, 10:00 Business Law reading, 14:00 study block.</div>
-        </div>
+      <div class="features-head">
+        <p class="eyebrow"><i class="bi bi-stars"></i>Features</p>
+        <h2>Everything you need to <span class="gradient-text">study smarter</span></h2>
+        <p>Focusly brings your classes, deadlines, notes and focus sessions into one place.</p>
       </div>
 
-      <!-- Row 2: Assignments -->
-      <div class="feature-row reverse">
-        <div>
-          <h2>Assignment Tracker</h2>
-          <p>Track every assignment with priority, status and deadlines. Overdue work is highlighted at a glance.</p>
-          <ul>
-            <li>Priority and status labels</li>
-            <li>Due date reminders</li>
-            <li>Subject linked</li>
+      <div class="feat-bento">
+        <!-- Planner -->
+        <article class="feat-card planner">
+          <div class="feat-card-head">
+            <span class="feat-icon" style="background:linear-gradient(135deg,#6366F1,#818CF8)"><i class="bi bi-calendar3"></i></span>
+            <div>
+              <h3>Smart Study Planner</h3>
+              <p class="feat-desc">Plan your day and week with a calendar view. Get a warning when two study blocks overlap.</p>
+            </div>
+          </div>
+          <ul class="feat-list">
+            <li><i class="bi bi-check-lg"></i>Weekly and daily views</li>
+            <li><i class="bi bi-check-lg"></i>Overlap warnings</li>
+            <li><i class="bi bi-check-lg"></i>Color coded by subject</li>
           </ul>
-        </div>
-        <div class="feature-visual">
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:6px"><span style="font-size:13px">Accounting problem set</span><span style="font-size:12px;color:var(--red);font-weight:600">Due Sunday</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:6px"><span style="font-size:13px">Business Law essay draft</span><span style="font-size:12px;color:var(--amber);font-weight:600">In progress</span></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border:1px solid var(--border);border-radius:6px"><span style="font-size:13px">Statistics quiz prep</span><span style="font-size:12px;color:var(--green);font-weight:600">Done</span></div>
+          <div class="pv">
+            <div class="pv-days">
+              <div class="pv-day on"><span>M</span><i style="background:var(--primary)"></i></div>
+              <div class="pv-day"><span>T</span><i style="background:var(--violet)"></i></div>
+              <div class="pv-day"><span>W</span><i style="background:var(--green)"></i></div>
+              <div class="pv-day"><span>T</span><i style="background:var(--amber)"></i></div>
+              <div class="pv-day"><span>F</span><i style="background:var(--red)"></i></div>
+              <div class="pv-day"><span>S</span><i style="background:var(--primary)"></i></div>
+              <div class="pv-day"><span>S</span><i style="background:var(--violet)"></i></div>
+            </div>
+            <div class="pv-blocks">
+              <div class="pv-block"><span class="pv-time">08:00</span><span class="pv-subj" style="--c:var(--primary)">Accounting review</span></div>
+              <div class="pv-block"><span class="pv-time">10:00</span><span class="pv-subj" style="--c:var(--violet)">Business Law reading</span></div>
+              <div class="pv-block"><span class="pv-time">14:00</span><span class="pv-subj" style="--c:var(--green)">Statistics study block</span></div>
+            </div>
           </div>
-        </div>
-      </div>
+        </article>
 
-      <!-- Row 3: Pomodoro -->
-      <div class="feature-row">
-        <div>
-          <h2>Pomodoro Timer</h2>
-          <p>Focus for 25 minutes, then take a break. Completed sessions are saved and counted as real study time.</p>
-          <ul>
-            <li>25 minute focus blocks</li>
-            <li>Short and long breaks</li>
-            <li>Sessions saved to history</li>
+        <!-- Pomodoro -->
+        <article class="feat-card pomodoro">
+          <div class="feat-card-head">
+            <span class="feat-icon" style="background:linear-gradient(135deg,#8B5CF6,#A78BFA)"><i class="bi bi-stopwatch"></i></span>
+            <div>
+              <h3>Pomodoro Timer</h3>
+              <p class="feat-desc">Focus for 25 minutes, then take a break. Sessions are saved as real study time.</p>
+            </div>
+          </div>
+          <div class="pomo-mini" style="margin-top:auto">
+            <div class="pomo-ring">
+              <svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"></circle><circle class="fg" id="pomoFg" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="0"></circle></svg>
+              <div class="pomo-time" id="pomoTime">25:00</div>
+            </div>
+            <div class="pomo-btns">
+              <button type="button" id="pomoStart">Start</button>
+              <button type="button" id="pomoPause">Pause</button>
+              <button type="button" id="pomoResume">Resume</button>
+              <button type="button" id="pomoReset">Reset</button>
+            </div>
+          </div>
+          <ul class="feat-list">
+            <li><i class="bi bi-check-lg"></i>25 min focus blocks</li>
+            <li><i class="bi bi-check-lg"></i>Short and long breaks</li>
           </ul>
-        </div>
-        <div class="feature-visual pomo-mini">
-          <div class="pomo-ring">
-            <svg viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"></circle><circle class="fg" id="pomoFg" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="0"></circle></svg>
-            <div class="pomo-time" id="pomoTime">25:00</div>
-          </div>
-          <div class="pomo-btns">
-            <button type="button" id="pomoStart">Start</button>
-            <button type="button" id="pomoPause">Pause</button>
-            <button type="button" id="pomoResume">Resume</button>
-            <button type="button" id="pomoReset">Reset</button>
-          </div>
-        </div>
-      </div>
+        </article>
 
-      <!-- Compact features -->
-      <div class="compact-features">
-        <div class="compact-card">
-          <span class="icon" style="background:var(--amber)"><i class="bi bi-mortarboard"></i></span>
-          <h4>Exam Countdown</h4>
-          <p>See days remaining, time, room and a full exam history. Midterm in 6 days.</p>
-          <p class="exam-countdown" style="margin-top:6px">Next exam: <b id="examCountdown">-- days</b></p>
-        </div>
-        <div class="compact-card">
-          <span class="icon" style="background:var(--violet)"><i class="bi bi-sticky"></i></span>
-          <h4>Subjects and Notes</h4>
-          <p>Organise subjects with colors, write rich notes, pin the important ones.</p>
-        </div>
-        <div class="compact-card">
-          <span class="icon" style="background:var(--green)"><i class="bi bi-bar-chart-line"></i></span>
-          <h4>Progress Analytics</h4>
-          <p>Interactive charts show study hours by day, week and month, plus consistency.</p>
-        </div>
+        <!-- Assignments -->
+        <article class="feat-card assignments">
+          <div class="feat-card-head">
+            <span class="feat-icon" style="background:linear-gradient(135deg,#F59E0B,#FBBF24)"><i class="bi bi-check2-square"></i></span>
+            <div>
+              <h3>Assignment Tracker</h3>
+              <p class="feat-desc">Track priority, status and deadlines. Overdue work stands out at a glance.</p>
+            </div>
+          </div>
+          <div class="task-list">
+            <div class="task-row"><span class="task-name"><i class="bi bi-circle-fill" style="color:var(--red)"></i>Accounting problem set</span><span class="task-status" style="--c:var(--red)">Due Sun</span></div>
+            <div class="task-row"><span class="task-name"><i class="bi bi-circle-fill" style="color:var(--amber)"></i>Business Law essay</span><span class="task-status" style="--c:var(--amber)">In progress</span></div>
+            <div class="task-row"><span class="task-name"><i class="bi bi-circle-fill" style="color:var(--green)"></i>Statistics quiz prep</span><span class="task-status" style="--c:var(--green)">Done</span></div>
+          </div>
+        </article>
+
+        <!-- Exam countdown -->
+        <article class="feat-card exam">
+          <div class="feat-card-head">
+            <span class="feat-icon" style="background:linear-gradient(135deg,#EF4444,#FB7185)"><i class="bi bi-mortarboard"></i></span>
+            <div>
+              <h3>Exam Countdown</h3>
+              <p class="feat-desc">Days remaining, time, room and a full exam history.</p>
+            </div>
+          </div>
+          <div class="exam-box">
+            <span class="exam-label">Next exam</span>
+            <b id="examCountdown">-- days</b>
+            <span class="exam-sub">Midterm · Hall B · 10:00 AM</span>
+          </div>
+        </article>
+
+        <!-- Notes -->
+        <article class="feat-card notes">
+          <div class="feat-card-head">
+            <span class="feat-icon" style="background:linear-gradient(135deg,#10B981,#34D399)"><i class="bi bi-sticky"></i></span>
+            <div>
+              <h3>Subjects and Notes</h3>
+              <p class="feat-desc">Organise subjects with colors, write rich notes and pin the important ones.</p>
+            </div>
+          </div>
+          <div class="notes-visual">
+            <div class="note-chips">
+              <span class="note-chip" style="--c:var(--primary)">Accounting</span>
+              <span class="note-chip" style="--c:var(--violet)">Business Law</span>
+              <span class="note-chip" style="--c:var(--green)">Statistics</span>
+            </div>
+            <div class="note-lines">
+              <div class="note-line"><i class="bi bi-pin-angle-fill" style="color:var(--amber)"></i><span>Chapter 4: depreciation methods</span></div>
+              <div class="note-line"><i class="bi bi-pin-angle-fill" style="color:var(--amber)"></i><span>Contract law — key case notes</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Analytics -->
+        <article class="feat-card analytics">
+          <div class="feat-card-head">
+            <span class="feat-icon" style="background:linear-gradient(135deg,#0EA5E9,#38BDF8)"><i class="bi bi-bar-chart-line"></i></span>
+            <div>
+              <h3>Progress Analytics</h3>
+              <p class="feat-desc">Study hours by day, week and month, plus consistency.</p>
+            </div>
+          </div>
+          <div class="chart">
+            <div class="chart-bars">
+              <span style="--h:42%"></span>
+              <span style="--h:64%"></span>
+              <span style="--h:50%"></span>
+              <span style="--h:82%" class="hot"></span>
+              <span style="--h:58%"></span>
+              <span style="--h:92%" class="hot"></span>
+              <span style="--h:70%"></span>
+            </div>
+            <div class="chart-labels"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
