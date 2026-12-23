@@ -295,32 +295,26 @@
             </div>
             <span class="sf-badge bg-soft-success">Live preview</span>
           </div>
-          <div class="row g-3">
-            <div class="col-lg-7">
-              <div class="timetable" id="timetable" style="animation:none">
-                <div class="timetable-head">
-                  <h3>This week</h3>
-                  <span class="sample">Sample routine</span>
-                </div>
-                <div class="tt-grid" id="ttGrid"></div>
-                <div class="tt-progress">
-                  <div class="bar"><div class="fill" id="ttFill"></div></div>
-                  <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
-                </div>
-                <div class="tt-controls">
-                  <button type="button" id="ttPause">Pause demo</button>
-                  <button type="button" id="ttReset">Reset</button>
-                </div>
-              </div>
+          <div class="timetable" id="timetable" style="animation:none;margin-bottom:16px">
+            <div class="timetable-head">
+              <h3>This week</h3>
+              <span class="sample">Sample routine</span>
             </div>
-            <div class="col-lg-5">
-              <div class="row g-2">
-                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-primary mb-2"><i class="bi bi-journal-text"></i></span><div class="fw-800" style="font-size:1.4rem">12</div><div class="text-muted fs-13">Assignments</div></div></div>
-                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-success mb-2"><i class="bi bi-check2-circle"></i></span><div class="fw-800" style="font-size:1.4rem">8</div><div class="text-muted fs-13">Completed</div></div></div>
-                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-warning mb-2"><i class="bi bi-hourglass-split"></i></span><div class="fw-800" style="font-size:1.4rem">4</div><div class="text-muted fs-13">Pending</div></div></div>
-                <div class="col-6"><div class="glass-panel p-3 text-start"><span class="stat-icon bg-soft-secondary mb-2"><i class="bi bi-fire"></i></span><div class="fw-800" style="font-size:1.4rem">7</div><div class="text-muted fs-13">Day streak</div></div></div>
-              </div>
+            <div class="tt-grid" id="ttGrid"></div>
+            <div class="tt-progress">
+              <div class="bar"><div class="fill" id="ttFill"></div></div>
+              <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
             </div>
+            <div class="tt-controls">
+              <button type="button" id="ttPause">Pause demo</button>
+              <button type="button" id="ttReset">Reset</button>
+            </div>
+          </div>
+          <div class="row g-2">
+            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-primary mb-2"><i class="bi bi-journal-text"></i></span><div class="fw-800" style="font-size:1.4rem">12</div><div class="text-muted fs-13">Assignments</div></div></div>
+            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-success mb-2"><i class="bi bi-check2-circle"></i></span><div class="fw-800" style="font-size:1.4rem">8</div><div class="text-muted fs-13">Completed</div></div></div>
+            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-warning mb-2"><i class="bi bi-hourglass-split"></i></span><div class="fw-800" style="font-size:1.4rem">4</div><div class="text-muted fs-13">Pending</div></div></div>
+            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-secondary mb-2"><i class="bi bi-fire"></i></span><div class="fw-800" style="font-size:1.4rem">7</div><div class="text-muted fs-13">Day streak</div></div></div>
           </div>
         </div>
       </div>
