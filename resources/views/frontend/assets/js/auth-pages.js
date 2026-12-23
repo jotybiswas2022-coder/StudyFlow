@@ -11,6 +11,13 @@
     btn.addEventListener('click', () => ui.toggleTheme());
   });
 
+  /* Redirect logged-in users back to dashboard if login page is restored from cache */
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && document.getElementById('loginForm') && SF.auth.isLoggedIn()) {
+      location.replace('dashboard');
+    }
+  });
+
   /* Show/hide password buttons */
   document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
     btn.addEventListener('click', () => {

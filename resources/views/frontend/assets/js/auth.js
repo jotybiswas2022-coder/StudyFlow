@@ -50,13 +50,8 @@
   /* Redirect to dashboard if already logged in (for public auth pages) */
   async function redirectIfLoggedIn() {
     if (!isLoggedIn()) return false;
-    try {
-      await fetchUser();
-      location.href = 'dashboard';
-      return true;
-    } catch (e) {
-      return false;
-    }
+    location.replace('dashboard');
+    return true;
   }
 
   /* Guard an authenticated page. Returns the current user. */

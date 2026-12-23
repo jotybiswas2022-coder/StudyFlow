@@ -13,7 +13,10 @@
     body.auth-page { font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif; }
     body.auth-page h1, body.auth-page h2, body.auth-page .auth-logo { font-family: 'Bricolage Grotesque', system-ui, sans-serif; letter-spacing: -.02em; }
   </style>
-  <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');</script>
+  <script>document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('sf_theme') || 'light');
+  // Logged-in users must not see the login page
+  if (localStorage.getItem('sf_token')) location.replace('dashboard');
+  </script>
 </head>
 <body class="auth-page dash-page">
   <!-- Animated water background (dashboard-style) -->
