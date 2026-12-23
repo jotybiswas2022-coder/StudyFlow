@@ -346,11 +346,22 @@
     .dp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--primary)); flex-shrink: 0; }
 
     /* CTA */
-    .cta { background: var(--primary); color: #fff; border-radius: var(--radius-xl); padding: 48px 32px; text-align: center; }
-    .cta h2 { color: #fff; font-size: 30px; margin-bottom: 8px; }
-    .cta p { color: rgba(255,255,255,.85); margin-bottom: 24px; }
-    .cta .btn { background: #fff; color: var(--primary); border: none; padding: 12px 24px; font-weight: 600; border-radius: var(--radius-md); }
-    .cta .btn:hover { background: #F1F5F9; }
+    .cta-wrap { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(135deg, #4338CA 0%, #6366F1 48%, #8B5CF6 100%); border-radius: 28px; padding: 58px 28px; text-align: center; color: #fff; box-shadow: 0 30px 60px -25px rgba(79,70,229,.55), 0 12px 26px rgba(15,23,42,.10); }
+    .cta-wrap::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px 240px at 12% 0%, rgba(255,255,255,.22), transparent 70%), radial-gradient(380px 240px at 88% 100%, rgba(255,255,255,.14), transparent 70%); }
+    .cta-wrap::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .45; background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); mask-image: linear-gradient(180deg, #000, transparent 75%); }
+    .cta-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.24); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .cta-wrap h2 { color: #fff; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -.025em; margin: 16px auto 14px; max-width: 720px; }
+    .cta-wrap h2 .cta-highlight { background: linear-gradient(135deg, #FDE68A, #F9A8D4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .cta-wrap p { color: rgba(255,255,255,.84); font-size: 17px; max-width: 520px; margin: 0 auto 28px; }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: 999px; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+    .cta-btn-primary { background: #fff; color: #4338CA; box-shadow: 0 12px 26px rgba(15,23,42,.22); }
+    .cta-btn-primary:hover { color: #3730A3; transform: translateY(-2px); box-shadow: 0 16px 34px rgba(15,23,42,.28); }
+    .cta-btn-ghost { background: rgba(255,255,255,.10); color: #fff; border: 1px solid rgba(255,255,255,.38); }
+    .cta-btn-ghost:hover { background: rgba(255,255,255,.20); color: #fff; border-color: rgba(255,255,255,.65); transform: translateY(-2px); }
+    .cta-points { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; padding: 0; margin: 0; font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.86); }
+    .cta-points li { display: inline-flex; align-items: center; gap: 7px; }
+    .cta-points i { color: #A7F3D0; font-size: 13px; }
 
     /* Footer */
     .landing-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 40px 0 24px; }
@@ -414,6 +425,11 @@
       .dp-stat b { font-size: 19px; }
       .dp-chart-wrap { height: 120px; gap: 6px; }
       .dp-panel { padding: 14px; }
+      .cta-wrap { padding: 40px 20px; border-radius: 22px; }
+      .cta-wrap p { font-size: 15px; margin-bottom: 22px; }
+      .cta-actions { flex-direction: column; align-items: stretch; gap: 10px; max-width: 320px; margin: 0 auto 22px; }
+      .cta-btn { width: 100%; padding: 13px 20px; }
+      .cta-points { gap: 8px 14px; font-size: 12.5px; }
       .feat-bento { grid-template-columns: 1fr; gap: 14px; }
       .feat-card, .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: auto; grid-row: auto; }
       .feat-card { padding: 20px; border-radius: 18px; }
@@ -851,18 +867,21 @@
   </section>
 
   <!-- Final CTA -->
-  <section class="section">
+  <section class="section" id="get-started">
     <div class="container">
-      <div class="glass-panel cta" style="padding:48px 32px;text-align:center;position:relative;overflow:hidden">
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(139,92,246,.08));pointer-events:none"></div>
-        <div style="position:relative">
-          <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px">Ready to take control of your <span class="gradient-text">study life?</span></h2>
-          <p class="muted" style="max-width:520px;margin:0 auto 24px">Join Focusly today and turn your goals into a plan you can follow.</p>
-          <div class="actions justify-content-center" style="margin-bottom:0">
-            <a href="register" class="btn btn-primary"><i class="bi bi-rocket-takeoff"></i> Get Started Free</a>
-            <a href="login" class="btn btn-ghost">Login</a>
-          </div>
+      <div class="cta-wrap reveal">
+        <span class="cta-badge"><i class="bi bi-rocket-takeoff"></i>Get started</span>
+        <h2>Ready to take control of your <span class="cta-highlight">study life?</span></h2>
+        <p>Join Focusly today and turn your goals into a plan you can follow.</p>
+        <div class="cta-actions">
+          <a href="register" class="cta-btn cta-btn-primary"><i class="bi bi-rocket-takeoff"></i>Get Started Free</a>
+          <a href="login" class="cta-btn cta-btn-ghost">Login</a>
         </div>
+        <ul class="cta-points">
+          <li><i class="bi bi-check-circle-fill"></i>Free to start</li>
+          <li><i class="bi bi-check-circle-fill"></i>No credit card needed</li>
+          <li><i class="bi bi-check-circle-fill"></i>Works on every device</li>
+        </ul>
       </div>
     </div>
   </section>
