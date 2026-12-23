@@ -71,7 +71,7 @@
     .landing-nav .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
 
     /* Hero */
-    .hero { padding: 80px 0 90px; position: relative; }
+    .hero { padding: 56px 0 64px; position: relative; }
     .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.02; margin-bottom: 18px; letter-spacing: -.035em; }
     .hero .gradient-text { background: linear-gradient(135deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .hero .lead { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 auto 30px; line-height: 1.6; }
@@ -82,13 +82,13 @@
     .hero .actions .btn-ghost { background: rgba(255,255,255,.7); backdrop-filter: blur(8px); border: 1px solid var(--border); color: var(--text); }
     [data-bs-theme="dark"] .hero .actions .btn-ghost { background: rgba(148,163,184,.1); border-color: rgba(148,163,184,.2); color: #E2E8F0; }
     .hero .sample-note { font-size: 13px; color: var(--muted); }
-    .hero-preview { position: relative; }
+    .hero-preview { position: relative; margin-top: 24px !important; }
     .hero-preview::before {
       content: ""; position: absolute; inset: -40px; z-index: -1;
       background: radial-gradient(600px 300px at 50% 50%, rgba(99,102,241,.18), transparent 70%);
       filter: blur(20px);
     }
-    .hero-preview-card { padding: 24px; text-align: left; }
+    .hero-preview-card { padding: 16px; text-align: left; }
     .hero-right { position: relative; }
 
     /* Timetable */
@@ -295,26 +295,30 @@
             </div>
             <span class="sf-badge bg-soft-success">Live preview</span>
           </div>
-          <div class="timetable" id="timetable" style="animation:none;margin-bottom:16px">
-            <div class="timetable-head">
-              <h3>This week</h3>
-              <span class="sample">Sample routine</span>
+          <div class="row g-3 align-items-stretch">
+            <div class="col-lg-7 d-flex">
+              <div class="timetable w-100" id="timetable" style="animation:none">
+                <div class="timetable-head">
+                  <h3>This week</h3>
+                  <span class="sample">Sample routine</span>
+                </div>
+                <div class="tt-grid" id="ttGrid"></div>
+                <div class="tt-progress">
+                  <div class="bar"><div class="fill" id="ttFill"></div></div>
+                  <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
+                </div>
+                <div class="tt-controls">
+                  <button type="button" id="ttPause">Pause demo</button>
+                  <button type="button" id="ttReset">Reset</button>
+                </div>
+              </div>
             </div>
-            <div class="tt-grid" id="ttGrid"></div>
-            <div class="tt-progress">
-              <div class="bar"><div class="fill" id="ttFill"></div></div>
-              <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
+            <div class="col-lg-5 d-flex flex-column gap-2 justify-content-between">
+              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-primary mb-1"><i class="bi bi-journal-text"></i></span><div class="fw-800" style="font-size:1.25rem">12</div><div class="text-muted fs-13">Assignments</div></div>
+              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-success mb-1"><i class="bi bi-check2-circle"></i></span><div class="fw-800" style="font-size:1.25rem">8</div><div class="text-muted fs-13">Completed</div></div>
+              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-warning mb-1"><i class="bi bi-hourglass-split"></i></span><div class="fw-800" style="font-size:1.25rem">4</div><div class="text-muted fs-13">Pending</div></div>
+              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-secondary mb-1"><i class="bi bi-fire"></i></span><div class="fw-800" style="font-size:1.25rem">7</div><div class="text-muted fs-13">Day streak</div></div>
             </div>
-            <div class="tt-controls">
-              <button type="button" id="ttPause">Pause demo</button>
-              <button type="button" id="ttReset">Reset</button>
-            </div>
-          </div>
-          <div class="row g-2">
-            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-primary mb-2"><i class="bi bi-journal-text"></i></span><div class="fw-800" style="font-size:1.4rem">12</div><div class="text-muted fs-13">Assignments</div></div></div>
-            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-success mb-2"><i class="bi bi-check2-circle"></i></span><div class="fw-800" style="font-size:1.4rem">8</div><div class="text-muted fs-13">Completed</div></div></div>
-            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-warning mb-2"><i class="bi bi-hourglass-split"></i></span><div class="fw-800" style="font-size:1.4rem">4</div><div class="text-muted fs-13">Pending</div></div></div>
-            <div class="col-6 col-md-3"><div class="glass-panel p-3 text-start h-100"><span class="stat-icon bg-soft-secondary mb-2"><i class="bi bi-fire"></i></span><div class="fw-800" style="font-size:1.4rem">7</div><div class="text-muted fs-13">Day streak</div></div></div>
           </div>
         </div>
       </div>
