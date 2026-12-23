@@ -1,4 +1,4 @@
-/* StudyFlow exams page */
+/* Focusly exams page */
 (function () {
   'use strict';
 

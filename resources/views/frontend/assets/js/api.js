@@ -1,4 +1,4 @@
-/* StudyFlow API client: wraps fetch, auth headers and consistent errors */
+/* Focusly API client: wraps fetch, auth headers and consistent errors */
 (function () {
   'use strict';
 

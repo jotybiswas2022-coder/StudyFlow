@@ -1,4 +1,4 @@
-/* StudyFlow analytics page */
+/* Focusly analytics page */
 (function () {
   'use strict';
 

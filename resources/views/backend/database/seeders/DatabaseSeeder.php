@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $demoEmail = 'demo@studyflow.test';
+        $demoEmail = 'demo@focusly.test';
 
         if (User::where('email', $demoEmail)->exists()) {
             $this->command?->info('Demo account already exists — skipping seed.');
@@ -195,6 +195,6 @@ class DatabaseSeeder extends Seeder
             ]);
         });
 
-        $this->command?->info('Seeded demo account: demo@studyflow.test / password123');
+        $this->command?->info('Seeded demo account: demo@focusly.test / password123');
     }
 }

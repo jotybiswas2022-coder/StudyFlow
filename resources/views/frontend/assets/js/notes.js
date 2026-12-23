@@ -1,4 +1,4 @@
-/* StudyFlow notes page */
+/* Focusly notes page */
 (function () {
   'use strict';
 

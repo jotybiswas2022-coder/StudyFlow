@@ -1,4 +1,4 @@
-/* StudyFlow UI utilities: toasts, formatters, icons, loading and empty states */
+/* Focusly UI utilities: toasts, formatters, icons, loading and empty states */
 (function () {
   'use strict';
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StudyFlow — Plan Better. Study Smarter. Achieve More.</title>
-  <meta name="description" content="StudyFlow helps students organize their schedule, manage assignments, track study hours, and achieve their academic goals.">
+  <title>Focusly — Plan Better. Study Smarter. Achieve More.</title>
+  <meta name="description" content="Focusly helps students organize their schedule, manage assignments, track study hours, and achieve their academic goals.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366F1'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='white'/%3E%3C/svg%3E">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -257,7 +257,7 @@
   <nav class="landing-nav">
     <div class="container d-flex align-items-center justify-content-between flex-wrap gap-2">
       <a class="navbar-brand" href="index">
-        <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow
+        <span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>Focusly
       </a>
       <div class="d-flex align-items-center gap-2 flex-wrap">
         <a class="nav-link" href="#features">Features</a>
@@ -289,7 +289,7 @@
           <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
               <span class="brand-mark" style="width:30px;height:30px;border-radius:9px;font-size:.9rem"><i class="bi bi-lightning-charge-fill"></i></span>
-              <span class="fw-700">StudyFlow Dashboard</span>
+              <span class="fw-700">Focusly Dashboard</span>
             </div>
             <span class="sf-badge bg-soft-success">Live preview</span>
           </div>
@@ -330,7 +330,7 @@
     <div class="container">
       <p class="eyebrow">Features</p>
       <h2 style="font-size:32px;margin-bottom:8px">Everything you need to <span class="gradient-text">study smarter</span></h2>
-      <p class="muted" style="max-width:560px;margin-bottom:32px">StudyFlow brings your classes, deadlines, notes and focus sessions into one place.</p>
+      <p class="muted" style="max-width:560px;margin-bottom:32px">Focusly brings your classes, deadlines, notes and focus sessions into one place.</p>
 
       <!-- Row 1: Planner -->
       <div class="feature-row">
@@ -457,7 +457,7 @@
     <div class="container">
       <p class="eyebrow">Benefits</p>
       <h2 style="font-size:32px;margin-bottom:8px">Less stress. More focus. <span class="gradient-text">Better results.</span></h2>
-      <p class="muted" style="max-width:560px;margin-bottom:24px">Students lose hours deciding what to study next. StudyFlow removes the guesswork.</p>
+      <p class="muted" style="max-width:560px;margin-bottom:24px">Students lose hours deciding what to study next. Focusly removes the guesswork.</p>
       <div class="benefit-toggle">
         <button type="button" class="active" data-view="messy">Messy week</button>
         <button type="button" data-view="planned">Planned week</button>
@@ -528,7 +528,7 @@
         <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(139,92,246,.08));pointer-events:none"></div>
         <div style="position:relative">
           <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:12px">Ready to take control of your <span class="gradient-text">study life?</span></h2>
-          <p class="muted" style="max-width:520px;margin:0 auto 24px">Join StudyFlow today and turn your goals into a plan you can follow.</p>
+          <p class="muted" style="max-width:520px;margin:0 auto 24px">Join Focusly today and turn your goals into a plan you can follow.</p>
           <div class="actions justify-content-center" style="margin-bottom:0">
             <a href="register" class="btn btn-primary"><i class="bi bi-rocket-takeoff"></i> Get Started Free</a>
             <a href="login" class="btn btn-ghost">Login</a>
@@ -543,8 +543,8 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <a class="navbar-brand mb-2" href="index" style="display:inline-flex"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>StudyFlow</a>
-          <p class="muted small mt-2 mb-0">Plan Better. Study Smarter. Achieve More.<br>StudyFlow is a student productivity platform for planning study time, tracking assignments and exams, taking notes and measuring real progress.</p>
+          <a class="navbar-brand mb-2" href="index" style="display:inline-flex"><span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>Focusly</a>
+          <p class="muted small mt-2 mb-0">Plan Better. Study Smarter. Achieve More.<br>Focusly is a student productivity platform for planning study time, tracking assignments and exams, taking notes and measuring real progress.</p>
         </div>
         <div class="col-6 col-lg-2">
           <div class="fw-bold mb-2 small">Product</div>
@@ -565,12 +565,12 @@
         </div>
         <div class="col-lg-4">
           <div class="fw-bold mb-2 small">Built for students</div>
-          <p class="muted small mb-0">Use StudyFlow on your laptop, tablet or phone. The interface adapts to every screen size.</p>
+          <p class="muted small mb-0">Use Focusly on your laptop, tablet or phone. The interface adapts to every screen size.</p>
         </div>
       </div>
       <hr style="border-color:var(--border);margin:24px 0 12px">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 muted small">
-        <span>&copy; <span id="footerYear">2026</span> StudyFlow. All rights reserved.</span>
+        <span>&copy; <span id="footerYear">2026</span> Focusly. All rights reserved.</span>
         <span>Plan Better. Study Smarter. Achieve More.</span>
       </div>
     </div>

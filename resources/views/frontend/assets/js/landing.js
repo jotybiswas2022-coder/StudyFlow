@@ -1,4 +1,4 @@
-/* StudyFlow landing page interactions */
+/* Focusly landing page interactions */
 (function () {
   'use strict';
 

@@ -1,4 +1,4 @@
-/* StudyFlow Chart.js helpers (theme aware) */
+/* Focusly Chart.js helpers (theme aware) */
 (function () {
   'use strict';
 

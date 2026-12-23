@@ -1,4 +1,4 @@
-/* StudyFlow authentication pages: login, register, forgot password, reset password */
+/* Focusly authentication pages: login, register, forgot password, reset password */
 (function () {
   'use strict';
 
@@ -49,7 +49,7 @@
     const demoBtn = document.getElementById('useDemoBtn');
     if (demoBtn) {
       demoBtn.addEventListener('click', () => {
-        loginForm.querySelector('[name="email"]').value = 'demo@studyflow.test';
+        loginForm.querySelector('[name="email"]').value = 'demo@focusly.test';
         loginForm.querySelector('[name="password"]').value = 'password123';
         ui.toast('Demo account filled in. Click Sign In to continue.', 'info');
       });
@@ -119,7 +119,7 @@
           password: pw.value,
           password_confirmation: registerForm.querySelector('[name="password_confirmation"]').value
         });
-        ui.toast('Welcome to StudyFlow, ' + user.name + '!', 'success', 1500);
+        ui.toast('Welcome to Focusly, ' + user.name + '!', 'success', 1500);
         setTimeout(() => { location.href = 'dashboard'; }, 350);
       } catch (err) {
         ui.showFormErrors(registerForm, err);

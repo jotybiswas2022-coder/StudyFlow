@@ -1,4 +1,4 @@
-/* StudyFlow study planner page */
+/* Focusly study planner page */
 (function () {
   'use strict';
 

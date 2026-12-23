@@ -4,7 +4,7 @@ namespace App\Notifications;
 
 use Illuminate\Notifications\Notification;
 
-class StudyFlowNotification extends Notification
+class FocuslyNotification extends Notification
 {
     public function __construct(
         public readonly string $key,

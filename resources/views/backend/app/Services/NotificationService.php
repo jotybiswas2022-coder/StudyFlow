@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
-use App\Notifications\StudyFlowNotification;
+use App\Notifications\FocuslyNotification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -131,7 +131,7 @@ class NotificationService
             }
 
             foreach ($pending as $key => [$type, $title, $message]) {
-                $user->notify(new StudyFlowNotification($key, $type, $title, $message));
+                $user->notify(new FocuslyNotification($key, $type, $title, $message));
             }
 
             return count($pending);

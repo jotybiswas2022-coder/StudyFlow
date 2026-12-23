@@ -1,4 +1,4 @@
-/* StudyFlow authentication helpers */
+/* Focusly authentication helpers */
 (function () {
   'use strict';
 

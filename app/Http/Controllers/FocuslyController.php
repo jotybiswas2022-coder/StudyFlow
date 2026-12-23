@@ -5,12 +5,12 @@ namespace App\Http\Controllers;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
- * Serves the StudyFlow frontend pages kept in resources/views/frontend.
+ * Serves the Focusly frontend pages kept in resources/views/frontend.
  *
  * The pages are plain PHP files (with assets in resources/views/frontend/assets).
- * They talk to the StudyFlow API (resources/views/backend) over HTTP.
+ * They talk to the Focusly API (resources/views/backend) over HTTP.
  */
-class StudyFlowController extends Controller
+class FocuslyController extends Controller
 {
     /**
      * Pages allowed to be served. Anything else is a 404.
@@ -55,7 +55,7 @@ class StudyFlowController extends Controller
     ];
 
     /**
-     * Serve one StudyFlow page.
+     * Serve one Focusly page.
      */
     public function page(string $page = 'index'): BinaryFileResponse
     {
@@ -71,7 +71,7 @@ class StudyFlowController extends Controller
     }
 
     /**
-     * Serve a StudyFlow asset file (CSS, JS, images, fonts).
+     * Serve a Focusly asset file (CSS, JS, images, fonts).
      */
     public function asset(string $path): BinaryFileResponse
     {

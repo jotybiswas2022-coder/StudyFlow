@@ -1,4 +1,4 @@
-/* StudyFlow dashboard page */
+/* Focusly dashboard page */
 (function () {
   'use strict';
 

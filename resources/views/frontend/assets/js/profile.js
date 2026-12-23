@@ -1,4 +1,4 @@
-/* StudyFlow profile page */
+/* Focusly profile page */
 (function () {
   'use strict';
 

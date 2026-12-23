@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
 /* ==========================================================================
-   StudyFlow Design System
+   Focusly Design System
    Plan Better. Study Smarter. Achieve More.
    ========================================================================== */
 
@@ -44,7 +44,7 @@
   --sf-shadow-lg: 0 20px 50px rgba(0, 0, 0, .5);
 }
 
-/* Map Bootstrap variables to the StudyFlow palette */
+/* Map Bootstrap variables to the Focusly palette */
 :root,
 [data-bs-theme="light"],
 [data-bs-theme="dark"] {

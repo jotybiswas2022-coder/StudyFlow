@@ -1,4 +1,4 @@
-/* StudyFlow app layout: sidebar, topbar, theme, notification dropdown, logout */
+/* Focusly app layout: sidebar, topbar, theme, notification dropdown, logout */
 (function () {
   'use strict';
 
@@ -35,9 +35,9 @@
 
     const goal = (user && user.daily_study_goal_minutes) || 60;
     return '<div class="sf-sidebar-brand">' +
-      '<a class="sf-brand-link" href="/" title="Go to home page" aria-label="StudyFlow home">' +
+      '<a class="sf-brand-link" href="/" title="Go to home page" aria-label="Focusly home">' +
       '<span class="brand-mark"><i class="bi bi-lightning-charge-fill"></i></span>' +
-      '<span class="sf-brand-copy"><span class="brand-text">StudyFlow</span><span class="brand-tag">Plan. Study. Achieve.</span></span>' +
+      '<span class="sf-brand-copy"><span class="brand-text">Focusly</span><span class="brand-tag">Plan. Study. Achieve.</span></span>' +
       '</a>' +
       '<button class="btn btn-icon btn-sm btn-soft-secondary ms-auto d-lg-none" id="sidebarClose" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>' +
       '</div>' +

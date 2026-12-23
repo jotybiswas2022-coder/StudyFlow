@@ -1,8 +1,8 @@
-# StudyFlow — Student Productivity Platform
+# Focusly — Student Productivity Platform
 
 **Plan Better. Study Smarter. Achieve More.**
 
-StudyFlow is a complete student productivity web application. Students plan study sessions, track assignments and exams, manage subjects and notes, focus with a Pomodoro timer, review real analytics, and receive in-app reminders.
+Focusly is a complete student productivity web application. Students plan study sessions, track assignments and exams, manage subjects and notes, focus with a Pomodoro timer, review real analytics, and receive in-app reminders.
 
 The project has two separate parts:
 
@@ -11,7 +11,7 @@ The project has two separate parts:
 | REST API backend | `resources/views/backend` | Laravel 12, PHP 8.2, MySQL (MariaDB 10.4), Laravel Sanctum |
 | Static frontend | `resources/views/frontend` | HTML5, CSS3, Bootstrap 5, Bootstrap Icons, Vanilla JavaScript, Fetch API, Chart.js |
 
-The frontend pages are served by the main Laravel app (workspace root) through the routes in `routes/web.php` and `app/Http/Controllers/StudyFlowController.php`.
+The frontend pages are served by the main Laravel app (workspace root) through the routes in `routes/web.php` and `app/Http/Controllers/FocuslyController.php`.
 
 The frontend never uses Blade templates. It talks to the backend only through the REST API.
 
@@ -38,8 +38,8 @@ The frontend never uses Blade templates. It talks to the backend only through th
 
 ```
 .
-├── app/Http/Controllers/StudyFlowController.php  # Serves StudyFlow pages and assets
-├── routes/web.php               # StudyFlow page routes (/ , /login, /dashboard, /assets/...)
+├── app/Http/Controllers/FocuslyController.php  # Serves Focusly pages and assets
+├── routes/web.php               # Focusly page routes (/ , /login, /dashboard, /assets/...)
 ├── resources/views/
 │   ├── backend/                 # Laravel 12 REST API
 │   │   ├── app/
@@ -64,14 +64,14 @@ The frontend never uses Blade templates. It talks to the backend only through th
 │       │   subjects.php, notes.php, pomodoro.php, analytics.php,
 │       │   notifications.php, profile.php, settings.php
 │       └── assets/
-│           ├── css/app.css      # StudyFlow design system
+│           ├── css/app.css      # Focusly design system
 │           └── js/              # config, api, ui, validation, charts, auth,
 │                                # layout, landing, auth-pages, dashboard,
 │                                # planner, assignments, exams, subjects,
 │                                # notes, pomodoro, analytics, notifications,
 │                                # profile, settings
 ├── backend-mysql/               # Dedicated MySQL instance used for local dev here
-│   ├── data/                    # MariaDB data folder for StudyFlow
+│   ├── data/                    # MariaDB data folder for Focusly
 │   └── start-mysql.cmd          # Starts the MySQL server on port 3307
 └── README.md
 ```
@@ -97,13 +97,13 @@ The frontend never uses Blade templates. It talks to the backend only through th
 
 ### 4.1 Database setup
 
-Create a database (default name: `studyflow`):
+Create a database (default name: `focusly`):
 
 ```sql
-CREATE DATABASE studyflow CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE focusly CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-**About this workspace:** the pre-installed XAMPP MySQL on port 3306 had corrupt InnoDB files, so StudyFlow uses its own clean MariaDB instance in `backend-mysql/data` on **port 3307**. It uses the same `C:/xampp/mysql/bin/mysqld.exe` binary but its own data folder, and does not touch the existing XAMPP data.
+**About this workspace:** the pre-installed XAMPP MySQL on port 3306 had corrupt InnoDB files, so Focusly uses its own clean MariaDB instance in `backend-mysql/data` on **port 3307**. It uses the same `C:/xampp/mysql/bin/mysqld.exe` binary but its own data folder, and does not touch the existing XAMPP data.
 
 Start it (already running during this session):
 
@@ -128,17 +128,17 @@ php artisan migrate:fresh --seed
 
 ### 4.3 Environment configuration (`resources/views/backend/.env`)
 
-Key values used by StudyFlow:
+Key values used by Focusly:
 
 ```env
-APP_NAME=StudyFlow
+APP_NAME=Focusly
 APP_URL=http://127.0.0.1:8000
 APP_DEBUG=true                # false in production; debug also returns the reset link locally
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3307                  # 3306 if you use the standard MySQL server
-DB_DATABASE=studyflow
+DB_DATABASE=focusly
 DB_USERNAME=root
 DB_PASSWORD=
 
@@ -163,7 +163,7 @@ API base URL: `http://127.0.0.1:8000/api`
 
 ### 4.5 Open the frontend
 
-The StudyFlow pages are served by the main Laravel app (the workspace root, started by `C:/xampp/htdocs/index.php`). The routes in `routes/web.php` map each page to its `.php` file in `resources/views/frontend`, and `/assets/...` to `resources/views/frontend/assets`.
+The Focusly pages are served by the main Laravel app (the workspace root, started by `C:/xampp/htdocs/index.php`). The routes in `routes/web.php` map each page to its `.php` file in `resources/views/frontend`, and `/assets/...` to `resources/views/frontend/assets`.
 
 Open **http://localhost/** (Apache must run, and the backend API must run on port 8000).
 
@@ -183,7 +183,7 @@ The seeder creates a demo student with 5 subjects, 12 assignments, 9 study plans
 
 | Email | Password |
 |-------|----------|
-| `demo@studyflow.test` | `password123` |
+| `demo@focusly.test` | `password123` |
 
 The login page has a **Fill demo login** button that fills these details.
 
@@ -371,7 +371,7 @@ Result in this workspace: **12 tests passed (222 assertions)**, using in-memory 
 
 ## 11. Notes on the Workspace
 
-- StudyFlow lives in `resources/views/backend` (Laravel API), `resources/views/frontend` (pages and assets) and `backend-mysql` (local database). The old project's Blade views (`resources/views/frontend/*.blade.php`, `resources/views/backend/*.blade.php`) are kept next to them.
-- `routes/web.php` and `app/Http/Controllers/StudyFlowController.php` serve the StudyFlow pages through the main app.
+- Focusly lives in `resources/views/backend` (Laravel API), `resources/views/frontend` (pages and assets) and `backend-mysql` (local database). The old project's Blade views (`resources/views/frontend/*.blade.php`, `resources/views/backend/*.blade.php`) are kept next to them.
+- `routes/web.php` and `app/Http/Controllers/FocuslyController.php` serve the Focusly pages through the main app.
 - `resources/views/backend/public/storage` is linked to `resources/views/backend/storage/app/public`.
 - Nothing in the frontend contains secrets; the API base URL and public endpoints are the only configuration.

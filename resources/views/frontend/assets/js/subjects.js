@@ -1,4 +1,4 @@
-/* StudyFlow subjects page */
+/* Focusly subjects page */
 (function () {
   'use strict';
 

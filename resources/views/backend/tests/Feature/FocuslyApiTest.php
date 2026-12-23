@@ -8,7 +8,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
-class StudyFlowApiTest extends TestCase
+class FocuslyApiTest extends TestCase
 {
     use RefreshDatabase;
 

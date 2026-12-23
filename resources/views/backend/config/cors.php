@@ -12,7 +12,7 @@ return [
     | Cross-Origin Resource Sharing (CORS) Configuration
     |--------------------------------------------------------------------------
     |
-    | The StudyFlow frontend is served separately from the API, so only the
+    | The Focusly frontend is served separately from the API, so only the
     | configured frontend origins may call the API from a browser.
     |
     */

@@ -39,12 +39,12 @@ class AuthController extends Controller
             ]);
         });
 
-        $token = $user->createToken('studyflow-web')->plainTextToken;
+        $token = $user->createToken('focusly-web')->plainTextToken;
 
         return $this->created([
             'user' => new UserResource($user),
             'token' => $token,
-        ], 'Account created successfully. Welcome to StudyFlow!');
+        ], 'Account created successfully. Welcome to Focusly!');
     }
 
     public function login(LoginRequest $request)
@@ -58,7 +58,7 @@ class AuthController extends Controller
             ]);
         }
 
-        $token = $user->createToken('studyflow-web')->plainTextToken;
+        $token = $user->createToken('focusly-web')->plainTextToken;
 
         return $this->ok([
             'user' => new UserResource($user),

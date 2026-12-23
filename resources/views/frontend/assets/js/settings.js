@@ -1,4 +1,4 @@
-/* StudyFlow settings page */
+/* Focusly settings page */
 (function () {
   'use strict';
 
@@ -130,7 +130,7 @@
     let current;
     try { current = await SF.auth.requireAuth(); } catch (e) { return; }
 
-    SF.layout.init(current, 'settings', 'Settings', 'Personalise StudyFlow to fit your study habits');
+    SF.layout.init(current, 'settings', 'Settings', 'Personalise Focusly to fit your study habits');
     user = current;
 
     el('accName').textContent = user.name;
@@ -144,7 +144,7 @@
     bindPrefs();
 
     el('settingsLogoutBtn').addEventListener('click', async () => {
-      const ok = await ui.confirmDialog({ title: 'Log out of StudyFlow?', text: 'You will need to sign in again to access your study data.', confirmText: 'Log out', danger: true, icon: 'bi-box-arrow-right' });
+      const ok = await ui.confirmDialog({ title: 'Log out of Focusly?', text: 'You will need to sign in again to access your study data.', confirmText: 'Log out', danger: true, icon: 'bi-box-arrow-right' });
       if (ok) SF.auth.logout();
     });
 

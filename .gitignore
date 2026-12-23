@@ -23,5 +23,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
-# StudyFlow local database instance (data files, not source)
+# Focusly local database instance (data files, not source)
 /backend-mysql/data/

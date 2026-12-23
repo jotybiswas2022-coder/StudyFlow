@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Settings · StudyFlow</title>
+  <title>Settings · Focusly</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366F1'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='white'/%3E%3C/svg%3E">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -25,7 +25,7 @@
               <span class="pl-hero-icon"><i class="bi bi-gear-wide-connected"></i></span>
               <div class="min-w-0">
                 <h2 class="pl-hero-title mb-1">Your <span class="gradient-text">settings</span></h2>
-                <p class="pl-hero-sub mb-0">Personalise StudyFlow to fit your study habits.</p>
+                <p class="pl-hero-sub mb-0">Personalise Focusly to fit your study habits.</p>
               </div>
             </div>
           </div>
@@ -59,7 +59,7 @@
                 <span class="fs-12 text-muted">Saved to your account</span>
               </div>
               <div class="dash-panel-body">
-                <p class="text-muted fs-14 mb-3">Choose how StudyFlow looks on this device. Your choice is saved to your student account.</p>
+                <p class="text-muted fs-14 mb-3">Choose how Focusly looks on this device. Your choice is saved to your student account.</p>
                 <div class="row g-3">
                   <div class="col-sm-6">
                     <button type="button" class="theme-option glass-panel w-100 p-3 text-start" data-theme-choice="light">

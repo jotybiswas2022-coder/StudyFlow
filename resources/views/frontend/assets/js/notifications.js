@@ -1,4 +1,4 @@
-/* StudyFlow notifications page */
+/* Focusly notifications page */
 (function () {
   'use strict';
 

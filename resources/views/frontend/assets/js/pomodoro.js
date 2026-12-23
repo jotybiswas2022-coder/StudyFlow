@@ -1,4 +1,4 @@
-/* StudyFlow Pomodoro timer & study session tracking */
+/* Focusly Pomodoro timer & study session tracking */
 (function () {
   'use strict';
 
@@ -52,8 +52,8 @@
     }
 
     document.title = timer.running
-      ? pad(m) + ':' + pad(s) + ' · ' + MODES[timer.mode].short + ' · StudyFlow'
-      : 'Pomodoro Timer · StudyFlow';
+      ? pad(m) + ':' + pad(s) + ' · ' + MODES[timer.mode].short + ' · Focusly'
+      : 'Pomodoro Timer · Focusly';
   }
 
   function setMode(mode, keepRunning) {

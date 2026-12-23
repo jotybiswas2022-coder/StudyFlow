@@ -1,4 +1,4 @@
-/* StudyFlow client-side form validation helpers */
+/* Focusly client-side form validation helpers */
 (function () {
   'use strict';
 
