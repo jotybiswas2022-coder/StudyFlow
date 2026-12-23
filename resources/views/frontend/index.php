@@ -46,7 +46,9 @@
     .small { font-size: 14px; }
 
     /* Navbar */
-    .landing-nav { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .landing-nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.75); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid var(--border); padding: 14px 0; transition: background .2s ease, border-color .2s ease; }
+    [data-bs-theme="dark"] .landing-nav { background: rgba(17,26,46,.72); border-bottom-color: rgba(148,163,184,.14); }
+    [data-bs-theme="dark"] .landing-nav .btn-ghost { background: rgba(148,163,184,.08); }
     .landing-nav .navbar-brand { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: var(--text); display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
     .landing-nav .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
     .landing-nav .nav-link { color: var(--text); font-weight: 500; font-size: 15px; padding: 8px 12px !important; }
