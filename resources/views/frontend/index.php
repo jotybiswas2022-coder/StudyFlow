@@ -122,10 +122,9 @@
     .hero-06 .spiral-rings span:nth-child(4) { width: 900px; height: 900px; animation-duration: 100s; animation-direction: reverse; }
     .hero-06 .spiral-rings span:nth-child(5) { width: 1140px; height: 1140px; animation-duration: 120s; }
     .hero-06 .spiral-items { position: absolute; inset: 0; pointer-events: none; }
-    .hero-06 .spiral-item { position: absolute; width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(15,23,42,.10); transition: transform .3s ease; animation: floaty 6s ease-in-out infinite; pointer-events: auto; }
-    .hero-06 .spiral-item:hover { transform: scale(1.14); }
-    .hero-06 .spiral-item.small { width: 34px; height: 34px; font-size: .95rem; border-radius: 9px; }
-    .hero-06 .spiral-item.tiny { width: 22px; height: 22px; font-size: .7rem; border-radius: 6px; opacity: .85; }
+    .hero-06 .spiral-item { position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(15,23,42,.10); pointer-events: auto; will-change: transform, opacity; }
+    .hero-06 .spiral-item.small { width: 36px; height: 36px; font-size: .95rem; border-radius: 9px; }
+    .hero-06 .spiral-item.tiny { width: 24px; height: 24px; font-size: .72rem; border-radius: 6px; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
     @keyframes lensSpin { to { transform: rotate(360deg); } }
@@ -608,40 +607,62 @@
     })();
 
 
-    // Hero-06 spiral items
+    // Hero-06 spiral items (flowing along the spiral)
     (function () {
       const hero = document.querySelector('.hero-06');
       const wrap = document.getElementById('spiralItems');
       if (!hero || !wrap) return;
       const icons = ['bi-journal-text','bi-check2-circle','bi-hourglass-split','bi-fire','bi-lightning-charge-fill','bi-calendar-week','bi-bullseye','bi-graph-up','bi-book','bi-pencil-square','bi-clock-history','bi-trophy'];
       const colors = ['bg-soft-primary','bg-soft-success','bg-soft-warning','bg-soft-secondary','bg-soft-info'];
-      function build() {
-        wrap.innerHTML = '';
-        const w = hero.clientWidth, h = hero.clientHeight;
-        const n = 14, turns = 2.0;
-        const cx = w / 2, cy = h / 2;
-        const maxR = Math.min(w, h) * 0.64;
-        for (let i = 0; i < n; i++) {
-          const t = i / (n - 1);
-          const angle = t * turns * 2 * Math.PI - Math.PI / 2;
-          const r = maxR * (0.55 + 0.45 * t);
-          const x = cx + Math.cos(angle) * r * 1.15;
-          const y = cy + Math.sin(angle) * r * 0.9;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const N = 16, turns = 2.4;
+      const sizeClasses = ['', 'small', 'tiny'];
+      const sizeScale = { '': 1, 'small': 0.68, 'tiny': 0.46 };
+      const items = [];
+      let w = 0, h = 0, cx = 0, cy = 0, maxR = 0;
+
+      function measure() {
+        w = hero.clientWidth; h = hero.clientHeight;
+        cx = w / 2; cy = h / 2; maxR = Math.min(w, h) * 0.66;
+      }
+      function make() {
+        wrap.innerHTML = ''; items.length = 0;
+        for (let i = 0; i < N; i++) {
+          const cls = sizeClasses[i % sizeClasses.length];
           const el = document.createElement('div');
-          const sizeClass = t > 0.72 ? '' : (t > 0.42 ? 'small' : 'tiny');
-          el.className = 'spiral-item ' + colors[i % colors.length] + ' ' + sizeClass;
-          const half = t > 0.72 ? 26 : (t > 0.42 ? 17 : 11);
-          el.style.left = (x - half) + 'px';
-          el.style.top = (y - half) + 'px';
-          el.style.animationDelay = (i * 0.3) + 's';
+          el.className = 'spiral-item ' + colors[i % colors.length] + (cls ? ' ' + cls : '');
           const ic = document.createElement('i');
           ic.className = 'bi ' + icons[i % icons.length];
           el.appendChild(ic);
           wrap.appendChild(el);
+          items.push({ el, phase: i / N, scale: sizeScale[cls] });
         }
       }
-      build();
-      window.addEventListener('resize', build);
+      function place(it, t, time) {
+        const edge = Math.min(1, t / 0.12, (1 - t) / 0.12);
+        const opacity = Math.max(0, edge);
+        const r = maxR * (1 - t * 0.9);
+        const angle = t * turns * 2 * Math.PI;
+        const x = cx + Math.cos(angle) * r * 1.12;
+        const y = cy + Math.sin(angle) * r * 0.9;
+        const scale = it.scale * (0.55 + 0.45 * (1 - t));
+        const rot = (angle * 180 / Math.PI) + 90;
+        const drift = reduced ? 0 : Math.sin(time * 1.5 + it.phase * 6.28) * 6;
+        it.el.style.transform = 'translate(' + x + 'px,' + (y + drift) + 'px) translate(-50%,-50%) rotate(' + rot + 'deg) scale(' + scale + ')';
+        it.el.style.opacity = opacity;
+      }
+      function frame(now) {
+        const time = (now || 0) / 1000;
+        for (const it of items) {
+          let t = (it.phase + (reduced ? 0 : time * 0.045)) % 1;
+          if (t < 0) t += 1;
+          place(it, t, time);
+        }
+        requestAnimationFrame(frame);
+      }
+      measure(); make();
+      requestAnimationFrame(frame);
+      window.addEventListener('resize', measure);
     })();
 
     // Pomodoro mini
