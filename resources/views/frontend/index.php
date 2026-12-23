@@ -80,6 +80,7 @@
     .hero .actions .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); border: none; color: #fff; box-shadow: 0 10px 28px rgba(99,102,241,.4); }
     .hero .actions .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(99,102,241,.5); }
     .hero .actions .btn-ghost { background: rgba(255,255,255,.7); backdrop-filter: blur(8px); border: 1px solid var(--border); color: var(--text); }
+    [data-bs-theme="dark"] .hero .actions .btn-ghost { background: rgba(148,163,184,.1); border-color: rgba(148,163,184,.2); color: #E2E8F0; }
     .hero .sample-note { font-size: 13px; color: var(--muted); }
     .hero-preview { position: relative; }
     .hero-preview::before {
@@ -92,6 +93,7 @@
 
     /* Timetable */
     .timetable { background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.55)); border: 1px solid rgba(255,255,255,.8); border-radius: 20px; padding: 20px; backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 24px 50px -20px rgba(79,70,229,.35), 0 10px 26px rgba(15,23,42,.07), inset 0 1px 0 rgba(255,255,255,.9); animation: sfFloat 5s ease-in-out infinite; }
+    [data-bs-theme="dark"] .timetable { background: linear-gradient(135deg, rgba(30,41,74,.7), rgba(17,26,46,.5)); border-color: rgba(148,163,184,.18); box-shadow: 0 24px 50px -20px rgba(0,0,0,.6), 0 10px 26px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.06); }
     .timetable-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .timetable-head h3 { font-size: 16px; }
     .timetable-head .sample { font-size: 12px; color: var(--muted); }
