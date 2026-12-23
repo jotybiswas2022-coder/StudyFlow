@@ -249,6 +249,7 @@
       <div class="d-flex align-items-center gap-2 flex-wrap">
         <a class="nav-link" href="#features">Features</a>
         <a class="nav-link" href="#how-it-works">How it works</a>
+        <button class="btn btn-icon btn-ghost" type="button" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle theme" style="width:38px;height:38px;padding:0"><i class="bi bi-moon-stars" id="themeIcon"></i></button>
         <a class="btn btn-ghost" href="login">Login</a>
         <a class="btn btn-primary" href="register">Get Started</a>
       </div>
@@ -565,6 +566,22 @@
   <script>
     // Footer year
     document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    (function () {
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeIcon');
+      function apply(theme) {
+        document.documentElement.setAttribute('data-bs-theme', theme);
+        localStorage.setItem('sf_theme', theme);
+        if (icon) icon.className = 'bi ' + (theme === 'dark' ? 'bi-sun' : 'bi-moon-stars');
+      }
+      const current = localStorage.getItem('sf_theme') || 'light';
+      apply(current);
+      if (btn) btn.addEventListener('click', () => {
+        apply((localStorage.getItem('sf_theme') || 'light') === 'dark' ? 'light' : 'dark');
+      });
+    })();
 
     // Timetable data (sample)
     const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
