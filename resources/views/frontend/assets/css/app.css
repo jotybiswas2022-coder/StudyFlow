@@ -953,6 +953,23 @@ body.landing-page {
   .dash-water-bg .dw-blob-4 { width: 260px; height: 260px; }
 }
 
+/* Extra small phones */
+@media (max-width: 479.98px) {
+  .dash-quick-actions { flex-direction: column; }
+  .btn-glass { width: 100%; justify-content: center; }
+  .dash-page .chart-box { height: 200px; }
+  .dash-stat { gap: .6rem; padding: .85rem .9rem; }
+  .ds-icon { width: 40px; height: 40px; font-size: 1.05rem; border-radius: 12px; }
+  .ds-value { font-size: 1.35rem; }
+  .dash-greeting { font-size: 1.28rem; }
+  .dash-hero { padding: 1rem .9rem 2.2rem; border-radius: 18px; }
+  .dash-goal { padding: .85rem; }
+  .dash-panel-head { padding: .85rem .9rem .5rem; }
+  .dash-panel-body { padding: .25rem .9rem .9rem; }
+  .dash-panel-body.dash-list { padding: .3rem .5rem .7rem; }
+  .sf-content { padding: .85rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dash-water-bg .dw-blob, .dash-water-bg .dw-shine, .dash-wave, .dash-goal-fill::after { animation: none !important; }
   .sf-fade-up, .sf-fade-in { animation: none !important; opacity: 1 !important; transform: none !important; }
