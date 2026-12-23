@@ -273,13 +273,38 @@
     .hiw-step:not(:last-child)::after { content: ''; position: absolute; top: 48px; right: -36px; width: 36px; height: 0; border-top: 2px dashed var(--border); z-index: 1; }
 
     /* Benefits */
-    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .benefit-col { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; min-height: 280px; position: relative; overflow: hidden; }
-    .benefit-col h3 { font-size: 18px; margin-bottom: 12px; }
-    .benefit-block { position: absolute; border-radius: 6px; padding: 6px 8px; font-size: 12px; font-weight: 500; color: #fff; transition: all .5s ease; }
-    .benefit-toggle { display: flex; gap: 8px; margin-bottom: 16px; }
-    .benefit-toggle button { padding: 8px 16px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; }
-    .benefit-toggle button.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .benefits-head { max-width: 660px; margin: 0 auto 26px; text-align: center; }
+    .benefits-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: rgba(99,102,241,.10); color: var(--primary); font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; }
+    .benefits-head h2 { font-size: 36px; line-height: 1.15; margin: 14px 0 10px; }
+    .benefits-head p { color: var(--muted); font-size: 16px; margin: 0; }
+    .benefit-toggle-wrap { text-align: center; margin-bottom: 28px; }
+    .benefit-toggle { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(15,23,42,.06); }
+    .benefit-toggle button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 18px; border-radius: 999px; border: none; background: transparent; color: var(--muted); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; }
+    .benefit-toggle button:hover { color: var(--primary); }
+    .benefit-toggle button.active { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; box-shadow: 0 8px 18px rgba(99,102,241,.32); }
+    .benefit-toggle button.active:hover { color: #fff; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .benefit-col { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; opacity: .55; filter: saturate(.65); transition: opacity .3s ease, filter .3s ease, transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .benefit-col.messy { background: linear-gradient(160deg, rgba(239,68,68,.08), transparent 55%), var(--surface); }
+    .benefit-col.planned { background: linear-gradient(160deg, rgba(99,102,241,.10), transparent 55%), var(--surface); }
+    .benefit-col.is-active { opacity: 1; filter: none; }
+    .benefit-col.messy.is-active { border-color: rgba(239,68,68,.35); box-shadow: 0 18px 40px rgba(239,68,68,.10); }
+    .benefit-col.planned.is-active { border-color: rgba(99,102,241,.38); box-shadow: 0 18px 40px rgba(79,70,229,.14); }
+    .benefit-col-head { display: flex; flex-direction: column; gap: 6px; }
+    .benefit-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .messy .benefit-badge { background: rgba(239,68,68,.12); color: var(--red); }
+    .planned .benefit-badge { background: rgba(16,185,129,.12); color: var(--green); }
+    .benefit-col h3 { font-size: 20px; line-height: 1.25; margin: 2px 0 0; }
+    .benefit-sub { color: var(--muted); font-size: 14px; margin: 0; line-height: 1.6; }
+    .benefit-blocks { display: flex; flex-direction: column; gap: 9px; margin-top: auto; }
+    .benefit-block { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); border-left: 3px solid var(--c, var(--primary)); font-size: 13.5px; font-weight: 600; color: var(--text); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .benefit-block i { font-size: 8px; color: var(--c, var(--primary)); flex-shrink: 0; }
+    .benefit-block:hover { transform: translateX(3px); box-shadow: 0 6px 16px rgba(15,23,42,.08); }
+    .benefit-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .benefit-foot span { display: inline-flex; align-items: center; gap: 6px; }
+    .benefit-foot b { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .benefit-foot .bad { background: rgba(239,68,68,.12); color: var(--red); }
+    .benefit-foot .good { background: rgba(16,185,129,.12); color: var(--green); }
 
     /* Dashboard preview */
     .dash-preview { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 20px; position: relative; }
@@ -320,6 +345,7 @@
     /* Responsive */
     @media (max-width: 900px) {
       .benefits { grid-template-columns: 1fr; }
+      .benefits-head { margin-bottom: 22px; }
       .feat-bento { grid-template-columns: repeat(2, 1fr); }
       .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: span 2; }
       .feat-card.pomodoro { grid-row: auto; }
@@ -338,6 +364,12 @@
       .hiw-head p { font-size: 15px; }
       .hiw-step { padding: 20px; border-radius: 18px; }
       .hiw-step h3 { font-size: 18px; }
+      .benefits-head h2 { font-size: 27px; }
+      .benefits-head p { font-size: 15px; }
+      .benefit-toggle { display: flex; width: 100%; max-width: 340px; margin: 0 auto; }
+      .benefit-toggle button { flex: 1; padding: 9px 12px; }
+      .benefit-col { padding: 20px; border-radius: 18px; }
+      .benefit-col h3 { font-size: 18px; }
       .feat-bento { grid-template-columns: 1fr; gap: 14px; }
       .feat-card, .feat-card.planner, .feat-card.notes, .feat-card.pomodoro, .feat-card.analytics { grid-column: auto; grid-row: auto; }
       .feat-card { padding: 20px; border-radius: 18px; }
@@ -366,12 +398,10 @@
     .btn, .tt-controls button, .benefit-toggle button, .landing-nav .nav-link { transition: transform .15s ease, box-shadow .15s ease, color .15s ease, background .15s ease; }
     .btn:hover, .tt-controls button:hover, .benefit-toggle button:hover { transform: translateY(-1px); }
     .btn-primary:hover, .landing-nav .btn-primary:hover { box-shadow: 0 6px 14px rgba(99,102,241,.35); }
-    .benefit-col, .dash-preview, .timetable { transition: transform .2s ease, box-shadow .2s ease; }
-    .benefit-col:hover, .dash-preview:hover, .timetable:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
+    .dash-preview, .timetable { transition: transform .2s ease, box-shadow .2s ease; }
+    .dash-preview:hover, .timetable:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(15,23,42,.08); }
     .tt-task { transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease; }
     .tt-task:hover { transform: scale(1.03); box-shadow: 0 2px 6px rgba(15,23,42,.15); }
-    .benefit-block { transition: transform .3s ease, opacity .3s ease, filter .2s ease; cursor: pointer; }
-    .benefit-block:hover { transform: scale(1.06); filter: brightness(1.1); }
     .landing-nav .nav-link:hover { color: var(--primary); }
     .landing-footer a { transition: color .15s ease; }
 
@@ -655,28 +685,52 @@
   <!-- Benefits -->
   <section class="section" id="benefits">
     <div class="container">
-      <p class="eyebrow">Benefits</p>
-      <h2 style="font-size:32px;margin-bottom:8px">Less stress. More focus. <span class="gradient-text">Better results.</span></h2>
-      <p class="muted" style="max-width:560px;margin-bottom:24px">Students lose hours deciding what to study next. Focusly removes the guesswork.</p>
-      <div class="benefit-toggle">
-        <button type="button" class="active" data-view="messy">Messy week</button>
-        <button type="button" data-view="planned">Planned week</button>
+      <div class="benefits-head reveal">
+        <p class="eyebrow"><i class="bi bi-stars"></i>Benefits</p>
+        <h2>Less stress. More focus. <span class="gradient-text">Better results.</span></h2>
+        <p>Students lose hours deciding what to study next. Focusly removes the guesswork.</p>
       </div>
-      <div class="benefits">
-        <div class="benefit-col" id="messyCol">
-          <h3>Messy exam week</h3>
-          <div class="benefit-block" style="top:40px;left:10px;width:120px;background:var(--red)">Assignment due Sunday</div>
-          <div class="benefit-block" style="top:90px;left:60px;width:110px;background:var(--amber)">Midterm Tuesday</div>
-          <div class="benefit-block" style="top:150px;left:20px;width:130px;background:var(--violet)">Reading not done</div>
-          <div class="benefit-block" style="top:210px;left:80px;width:100px;background:var(--red)">Overdue task</div>
+      <div class="benefit-toggle-wrap reveal">
+        <div class="benefit-toggle" role="group" aria-label="Compare exam week views">
+          <button type="button" class="active" data-view="messy" aria-pressed="true"><i class="bi bi-lightning-charge-fill"></i>Messy week</button>
+          <button type="button" data-view="planned" aria-pressed="false"><i class="bi bi-check2-circle"></i>Planned week</button>
         </div>
-        <div class="benefit-col" id="plannedCol">
-          <h3>Planned exam week</h3>
-          <div class="benefit-block" data-planned="1" style="top:40px;left:10px;width:120px;background:var(--green)">Mon 8:00 review</div>
-          <div class="benefit-block" data-planned="2" style="top:40px;left:140px;width:110px;background:var(--primary)">Tue exam prep</div>
-          <div class="benefit-block" data-planned="3" style="top:90px;left:10px;width:130px;background:var(--violet)">Wed reading block</div>
-          <div class="benefit-block" data-planned="4" style="top:90px;left:150px;width:100px;background:var(--amber)">Thu practice quiz</div>
-        </div>
+      </div>
+      <div class="benefits reveal">
+        <article class="benefit-col messy is-active" id="messyCol">
+          <div class="benefit-col-head">
+            <span class="benefit-badge"><i class="bi bi-exclamation-triangle-fill"></i>Before</span>
+            <h3>Messy exam week</h3>
+            <p class="benefit-sub">Deadlines pile up and nothing is planned.</p>
+          </div>
+          <div class="benefit-blocks">
+            <div class="benefit-block" style="--c:var(--red)"><i class="bi bi-circle-fill"></i><span>Assignment due Sunday</span></div>
+            <div class="benefit-block" style="--c:var(--amber)"><i class="bi bi-circle-fill"></i><span>Midterm on Tuesday</span></div>
+            <div class="benefit-block" style="--c:var(--violet)"><i class="bi bi-circle-fill"></i><span>Reading not done</span></div>
+            <div class="benefit-block" style="--c:var(--red)"><i class="bi bi-circle-fill"></i><span>Overdue task</span></div>
+          </div>
+          <div class="benefit-foot">
+            <span><i class="bi bi-clock"></i>0 planned sessions</span>
+            <b class="bad">High stress</b>
+          </div>
+        </article>
+        <article class="benefit-col planned" id="plannedCol">
+          <div class="benefit-col-head">
+            <span class="benefit-badge"><i class="bi bi-check-circle-fill"></i>After</span>
+            <h3>Planned exam week</h3>
+            <p class="benefit-sub">Clear blocks in the calendar and calm focus time.</p>
+          </div>
+          <div class="benefit-blocks">
+            <div class="benefit-block" data-planned="1" style="--c:var(--green)"><i class="bi bi-circle-fill"></i><span>Mon 8:00 review</span></div>
+            <div class="benefit-block" data-planned="2" style="--c:var(--primary)"><i class="bi bi-circle-fill"></i><span>Tue exam prep</span></div>
+            <div class="benefit-block" data-planned="3" style="--c:var(--violet)"><i class="bi bi-circle-fill"></i><span>Wed reading block</span></div>
+            <div class="benefit-block" data-planned="4" style="--c:var(--amber)"><i class="bi bi-circle-fill"></i><span>Thu practice quiz</span></div>
+          </div>
+          <div class="benefit-foot">
+            <span><i class="bi bi-clock"></i>4 planned sessions</span>
+            <b class="good">Calm and ready</b>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -961,23 +1015,24 @@
     setInterval(updateExam, 60000);
 
     // Benefits toggle
-    const messyBlocks = document.querySelectorAll('#messyCol .benefit-block');
-    const plannedBlocks = document.querySelectorAll('#plannedCol .benefit-block');
-    plannedBlocks.forEach(b => { b.style.opacity = '0'; b.style.transform = 'translateX(24px)'; });
-    document.querySelectorAll('.benefit-toggle button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.benefit-toggle button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const view = btn.dataset.view;
-        if (view === 'messy') {
-          messyBlocks.forEach(b => { b.style.opacity='1'; b.style.transform='translateX(0)'; });
-          plannedBlocks.forEach(b => { b.style.opacity='0'; b.style.transform='translateX(24px)'; });
-        } else {
-          messyBlocks.forEach(b => { b.style.opacity='0'; b.style.transform='translateX(-24px)'; });
-          plannedBlocks.forEach(b => { b.style.opacity='1'; b.style.transform='translateX(0)'; });
-        }
-      });
-    });
+    (function () {
+      const messyCol = document.getElementById('messyCol');
+      const plannedCol = document.getElementById('plannedCol');
+      const buttons = document.querySelectorAll('.benefit-toggle button');
+      if (!messyCol || !plannedCol || !buttons.length) return;
+      function setView(view) {
+        const planned = view === 'planned';
+        messyCol.classList.toggle('is-active', !planned);
+        plannedCol.classList.toggle('is-active', planned);
+        buttons.forEach((b) => {
+          const active = b.dataset.view === view;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      }
+      buttons.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
+      setView('messy');
+    })();
 
     /* Reveal on scroll */
     const revealEls = document.querySelectorAll('.reveal');
