@@ -58,19 +58,20 @@
     .landing-nav .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
 
     /* Hero */
-    .hero { padding: 56px 0 64px; }
-    .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin-bottom: 16px; }
-    .hero .lead { font-size: 17px; color: var(--muted); max-width: 480px; margin-bottom: 24px; }
+    .hero { padding: 72px 0 80px; position: relative; }
+    .hero h1 { font-size: clamp(36px, 5.5vw, 56px); line-height: 1.05; margin-bottom: 16px; letter-spacing: -.03em; }
+    .hero .gradient-text { background: linear-gradient(135deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero .lead { font-size: 18px; color: var(--muted); max-width: 520px; margin-bottom: 28px; line-height: 1.6; }
     .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
-    .hero .actions .btn { padding: 12px 20px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); }
-    .hero .actions .btn-primary { background: var(--primary); border: none; color: #fff; }
-    .hero .actions .btn-primary:hover { background: #4F46E5; }
-    .hero .actions .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .hero .actions .btn { padding: 13px 22px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); }
+    .hero .actions .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); border: none; color: #fff; box-shadow: 0 8px 24px rgba(99,102,241,.35); }
+    .hero .actions .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(99,102,241,.45); }
+    .hero .actions .btn-ghost { background: rgba(255,255,255,.6); backdrop-filter: blur(8px); border: 1px solid var(--border); color: var(--text); }
     .hero .sample-note { font-size: 13px; color: var(--muted); }
     .hero-right { position: relative; }
 
     /* Timetable */
-    .timetable { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; }
+    .timetable { background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.55)); border: 1px solid rgba(255,255,255,.8); border-radius: 20px; padding: 20px; backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 24px 50px -20px rgba(79,70,229,.35), 0 10px 26px rgba(15,23,42,.07), inset 0 1px 0 rgba(255,255,255,.9); animation: sfFloat 5s ease-in-out infinite; }
     .timetable-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .timetable-head h3 { font-size: 16px; }
     .timetable-head .sample { font-size: 12px; color: var(--muted); }
@@ -251,8 +252,9 @@
   <section class="hero">
     <div class="container">
       <div class="row g-5 align-items-start">
-        <div class="col-lg-5">
-          <h1>Take Control of Your Study Life.</h1>
+        <div class="col-lg-5 reveal">
+          <span class="sf-badge bg-soft-primary mb-3" style="display:inline-flex"><i class="bi bi-stars me-1"></i> Your study OS</span>
+          <h1>Take Control of Your <span class="gradient-text">Study Life.</span></h1>
           <p class="lead">Organize your schedule, manage assignments, track study hours, and achieve your academic goals with StudyFlow.</p>
           <div class="actions">
             <a href="register" class="btn btn-primary">Get Started</a>
