@@ -430,6 +430,11 @@
     /* Focus */
     a:focus, button:focus, input:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
 
+    /* Click effect (sniper) */
+    .click-fx-layer { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+    .click-fx-sniper { position: absolute; pointer-events: none; overflow: visible; }
+    .click-fx-dot { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #8228EA; pointer-events: none; }
+
     /* Prevent horizontal overflow on mobile */
     body.landing-page { overflow-x: hidden; }
     .landing-page .container { padding-left: 16px; padding-right: 16px; }
@@ -1102,6 +1107,71 @@
       }
       buttons.forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
       setView('messy');
+    })();
+
+    // Click effect (sniper): crosshair lines + 8 dots on every click
+    (function () {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) return;
+      const COLOR = '#8228EA';
+      const SIZE = 90;
+      const DURATION = 300;
+      const EASE = 'cubic-bezier(0, 0, 0.2, 1)';
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const layer = document.createElement('div');
+      layer.className = 'click-fx-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+      const c = SIZE / 2;
+      const lineLen = SIZE * 0.2;
+      const dotLen = SIZE * 0.4;
+      const dotAngles = [Math.PI / 3, 2 * Math.PI / 3, 4 * Math.PI / 3, 5 * Math.PI / 3, Math.PI / 6, 5 * Math.PI / 6, 7 * Math.PI / 6, 11 * Math.PI / 6];
+      function spawn(x, y) {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('class', 'click-fx-sniper');
+        svg.setAttribute('viewBox', '0 0 ' + SIZE + ' ' + SIZE);
+        svg.setAttribute('aria-hidden', 'true');
+        svg.style.left = (x - SIZE / 2) + 'px';
+        svg.style.top = (y - SIZE / 2) + 'px';
+        svg.style.width = SIZE + 'px';
+        svg.style.height = SIZE + 'px';
+        [0, 90, 180, 270].forEach((deg) => {
+          const a = deg * Math.PI / 180;
+          const line = document.createElementNS(SVG_NS, 'line');
+          line.setAttribute('x1', c + 5 * Math.cos(a));
+          line.setAttribute('y1', c - 5 * Math.sin(a));
+          line.setAttribute('x2', c + (5 + lineLen) * Math.cos(a));
+          line.setAttribute('y2', c - (5 + lineLen) * Math.sin(a));
+          line.setAttribute('stroke', COLOR);
+          line.setAttribute('stroke-width', '2');
+          line.setAttribute('stroke-linecap', 'square');
+          svg.appendChild(line);
+          const tx = (5 + lineLen) * Math.cos(a) + 'px';
+          const ty = -(5 + lineLen) * Math.sin(a) + 'px';
+          line.animate([
+            { transform: 'translate(0px, 0px)', strokeWidth: 2 },
+            { transform: 'translate(' + tx + ', ' + ty + ')', strokeWidth: 0 }
+          ], { duration: DURATION, easing: EASE, fill: 'forwards' });
+        });
+        layer.appendChild(svg);
+        const dots = [];
+        dotAngles.forEach((a) => {
+          const dot = document.createElement('span');
+          dot.className = 'click-fx-dot';
+          dot.style.left = x + 'px';
+          dot.style.top = y + 'px';
+          layer.appendChild(dot);
+          dots.push(dot);
+          const tx = Math.cos(a) * dotLen + 'px';
+          const ty = Math.sin(a) * dotLen + 'px';
+          dot.animate([
+            { transform: 'translate(-50%, -50%) translate(0px, 0px) scale(1)', opacity: 1 },
+            { transform: 'translate(-50%, -50%) translate(' + tx + ', ' + ty + ') scale(.4)', width: '0px', height: '0px', opacity: 0 }
+          ], { duration: DURATION, easing: EASE, fill: 'forwards' });
+        });
+        setTimeout(() => { svg.remove(); dots.forEach((d) => d.remove()); }, DURATION + 80);
+      }
+      document.addEventListener('click', (e) => { spawn(e.clientX, e.clientY); });
     })();
 
     /* Reveal on scroll */
