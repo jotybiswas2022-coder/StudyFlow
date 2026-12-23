@@ -131,7 +131,7 @@
         <div id="dashboardError"></div>
 
         <!-- Charts -->
-        <div class="row g-4 mb-4">
+        <div class="row g-3 mb-4">
           <div class="col-xl-7">
             <div class="glass-panel dash-panel h-100">
               <div class="dash-panel-head">
@@ -169,7 +169,7 @@
         </div>
 
         <!-- Schedule & exams -->
-        <div class="row g-4 mb-4">
+        <div class="row g-3 mb-4">
           <div class="col-xl-7">
             <div class="glass-panel dash-panel h-100">
               <div class="dash-panel-head">
@@ -203,7 +203,7 @@
         </div>
 
         <!-- Deadlines & activity -->
-        <div class="row g-4">
+        <div class="row g-3">
           <div class="col-xl-7">
             <div class="glass-panel dash-panel h-100">
               <div class="dash-panel-head">
