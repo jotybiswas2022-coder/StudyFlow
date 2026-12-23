@@ -89,6 +89,21 @@
       filter: blur(20px);
     }
     .hero-preview-card { padding: 16px; text-align: left; }
+    .hero-spiral-card { background: var(--surface); border: 1px solid var(--border); }
+    .spiral-rings { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .spiral-rings span { position: absolute; border: 1px dashed var(--border); border-radius: 50%; opacity: .6; animation: spin 40s linear infinite; }
+    .spiral-rings span:nth-child(1) { width: 120px; height: 120px; animation-duration: 30s; }
+    .spiral-rings span:nth-child(2) { width: 200px; height: 200px; animation-duration: 50s; animation-direction: reverse; }
+    .spiral-rings span:nth-child(3) { width: 280px; height: 280px; animation-duration: 70s; }
+    .spiral-rings span:nth-child(4) { width: 360px; height: 360px; animation-duration: 90s; animation-direction: reverse; }
+    .spiral-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 2; }
+    .spiral-items { position: absolute; inset: 0; }
+    .spiral-item { position: absolute; width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,23,42,.08); transition: transform .3s ease; animation: floaty 6s ease-in-out infinite; }
+    .spiral-item:hover { transform: scale(1.12); }
+    .spiral-caption { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); text-align: center; z-index: 2; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .spiral-rings span, .spiral-item { animation: none; } }
     .hero-right { position: relative; }
 
     /* Timetable */
@@ -286,39 +301,19 @@
       </div>
 
       <!-- Product preview -->
-      <div class="hero-preview reveal mt-5" style="max-width:960px;margin:0 auto">
-        <div class="glass-panel hero-preview-card">
-          <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
-            <div class="d-flex align-items-center gap-2">
-              <span class="brand-mark" style="width:30px;height:30px;border-radius:9px;font-size:.9rem"><i class="bi bi-lightning-charge-fill"></i></span>
-              <span class="fw-700">Focusly Dashboard</span>
-            </div>
-            <span class="sf-badge bg-soft-success">Live preview</span>
+      <div class="hero-spiral-wrap reveal mt-4" style="max-width:960px;margin:0 auto">
+        <div class="glass-panel hero-spiral-card p-0 overflow-hidden" style="position:relative;min-height:360px">
+          <!-- concentric rings -->
+          <div class="spiral-rings" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
           </div>
-          <div class="row g-3 align-items-stretch">
-            <div class="col-lg-7 d-flex">
-              <div class="timetable w-100" id="timetable" style="animation:none">
-                <div class="timetable-head">
-                  <h3>This week</h3>
-                  <span class="sample">Sample routine</span>
-                </div>
-                <div class="tt-grid" id="ttGrid"></div>
-                <div class="tt-progress">
-                  <div class="bar"><div class="fill" id="ttFill"></div></div>
-                  <div class="label"><span id="ttDone">0 of 0 tasks done</span><span id="ttPct">0%</span></div>
-                </div>
-                <div class="tt-controls">
-                  <button type="button" id="ttPause">Pause demo</button>
-                  <button type="button" id="ttReset">Reset</button>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-5 d-flex flex-column gap-2 justify-content-between">
-              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-primary mb-1"><i class="bi bi-journal-text"></i></span><div class="fw-800" style="font-size:1.25rem">12</div><div class="text-muted fs-13">Assignments</div></div>
-              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-success mb-1"><i class="bi bi-check2-circle"></i></span><div class="fw-800" style="font-size:1.25rem">8</div><div class="text-muted fs-13">Completed</div></div>
-              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-warning mb-1"><i class="bi bi-hourglass-split"></i></span><div class="fw-800" style="font-size:1.25rem">4</div><div class="text-muted fs-13">Pending</div></div>
-              <div class="glass-panel p-3 text-start flex-grow-1 d-flex flex-column justify-content-center"><span class="stat-icon bg-soft-secondary mb-1"><i class="bi bi-fire"></i></span><div class="fw-800" style="font-size:1.25rem">7</div><div class="text-muted fs-13">Day streak</div></div>
-            </div>
+          <div class="spiral-center">
+            <span class="brand-mark" style="width:72px;height:72px;border-radius:20px;font-size:2rem"><i class="bi bi-lightning-charge-fill"></i></span>
+          </div>
+          <div class="spiral-items" id="spiralItems"></div>
+          <div class="spiral-caption">
+            <span class="fw-700">Focusly</span>
+            <span class="text-muted fs-13">Your study space, in motion.</span>
           </div>
         </div>
       </div>
@@ -596,126 +591,33 @@
       });
     })();
 
-    // Timetable data (sample)
-    const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-    const hours = [8,9,10,11,12,13];
-    const tasks = [
-      {day:0,hour:8,dur:1,title:'Accounting review',subject:'Accounting',color:'#6366F1'},
-      {day:0,hour:10,dur:2,title:'Business Law reading',subject:'Business Law',color:'#8B5CF6'},
-      {day:1,hour:9,dur:1,title:'Statistics practice',subject:'Statistics',color:'#10B981'},
-      {day:1,hour:14,dur:2,title:'Essay draft',subject:'Business Law',color:'#8B5CF6'},
-      {day:2,hour:8,dur:1,title:'Accounting problem set',subject:'Accounting',color:'#6366F1'},
-      {day:2,hour:13,dur:1,title:'Quiz prep',subject:'Statistics',color:'#10B981'},
-      {day:3,hour:10,dur:2,title:'Law case study',subject:'Business Law',color:'#8B5CF6'},
-      {day:4,hour:9,dur:1,title:'Accounting review',subject:'Accounting',color:'#6366F1'},
-      {day:4,hour:15,dur:1,title:'Statistics quiz',subject:'Statistics',color:'#10B981'},
-    ];
-    const todayIdx = (new Date().getDay() + 6) % 7; // Mon=0
-    const grid = document.getElementById('ttGrid');
-    // header
-    const corner = document.createElement('div'); corner.className='tt-corner'; grid.appendChild(corner);
-    days.forEach((d,i) => {
-      const el = document.createElement('div'); el.className = 'tt-day' + (i===todayIdx?' today':''); el.textContent = d; grid.appendChild(el);
-    });
-    hours.forEach(h => {
-      const hl = document.createElement('div'); hl.className='tt-hour'; hl.textContent = h + ':00'; grid.appendChild(hl);
-      for (let d=0; d<7; d++) {
-        const cell = document.createElement('div'); cell.className='tt-cell'; cell.dataset.day=d; cell.dataset.hour=h; if (d === todayIdx) cell.classList.add('today-col'); grid.appendChild(cell);
+
+    // Spiral items
+    (function () {
+      const wrap = document.getElementById('spiralItems');
+      if (!wrap) return;
+      const icons = ['bi-journal-text','bi-check2-circle','bi-hourglass-split','bi-fire','bi-lightning-charge-fill','bi-calendar-week','bi-bullseye','bi-graph-up','bi-book','bi-pencil-square','bi-clock-history','bi-trophy'];
+      const colors = ['bg-soft-primary','bg-soft-success','bg-soft-warning','bg-soft-secondary','bg-soft-info'];
+      const n = 12;
+      const turns = 1.6;
+      const maxR = 150;
+      for (let i = 0; i < n; i++) {
+        const t = i / (n - 1);
+        const angle = t * turns * 2 * Math.PI;
+        const r = 40 + t * maxR;
+        const x = Math.cos(angle) * r;
+        const y = Math.sin(angle) * r;
+        const el = document.createElement('div');
+        el.className = 'spiral-item ' + colors[i % colors.length];
+        el.style.left = 'calc(50% + ' + x + 'px - 28px)';
+        el.style.top = 'calc(50% + ' + y + 'px - 28px)';
+        el.style.animationDelay = (i * 0.35) + 's';
+        const ic = document.createElement('i');
+        ic.className = 'bi ' + icons[i % icons.length];
+        el.appendChild(ic);
+        wrap.appendChild(el);
       }
-    });
-    // place tasks
-    const taskEls = [];
-    tasks.forEach((t,i) => {
-      const cell = grid.querySelector(`.tt-cell[data-day="${t.day}"][data-hour="${t.hour}"]`);
-      if (cell) cell.classList.add('today-col');
-      if (!cell) return;
-      const el = document.createElement('div');
-      el.className = 'tt-task';
-      el.style.background = t.color;
-      el.style.top = '2px';
-      el.style.height = (t.dur*32 - 4) + 'px';
-      el.textContent = t.title;
-      el.title = t.subject;
-      el.dataset.index = i;
-      cell.appendChild(el);
-      taskEls.push(el);
-    });
-    // progress
-    const totalTasks = taskEls.length;
-    let doneCount = 0;
-    function updateProgress() {
-      const pct = totalTasks ? Math.round(doneCount/totalTasks*100) : 0;
-      document.getElementById('ttFill').style.width = pct + '%';
-      document.getElementById('ttDone').textContent = doneCount + ' of ' + totalTasks + ' tasks done';
-      document.getElementById('ttPct').textContent = pct + '%';
-    }
-    taskEls.forEach(el => {
-      el.addEventListener('click', () => {
-        el.classList.toggle('done');
-        doneCount = document.querySelectorAll('.tt-task.done').length;
-        updateProgress();
-        stopDemo();
-      });
-    });
-
-    // Now line
-    const nowLine = document.createElement('div'); nowLine.className='tt-now'; grid.appendChild(nowLine);
-    function positionNow() {
-      const now = new Date();
-      const day = (now.getDay() + 6) % 7;
-      const hour = now.getHours() + now.getMinutes()/60;
-      if (hour < 8 || hour > 18) { nowLine.style.display='none'; return; }
-      nowLine.style.display='block';
-      const colWidth = grid.clientWidth / 8; // 1 hour label + 7 days
-      const left = colWidth + day * colWidth;
-      const top = (hour - 8) * 44 + 48; // 48 = header row height approx
-      nowLine.style.left = left + 'px';
-      nowLine.style.width = colWidth + 'px';
-      nowLine.style.top = top + 'px';
-    }
-    positionNow();
-    setInterval(positionNow, 60000);
-
-    // Auto demo tick
-    let demoIndex = 0;
-    let demoTimer = null;
-    let demoPaused = false;
-    let demoStopped = false;
-    function tickDemo() {
-      if (demoStopped || demoPaused) return;
-      if (demoIndex >= taskEls.length) { demoIndex = 0; taskEls.forEach(e => e.classList.remove('done')); doneCount = 0; updateProgress(); }
-      const el = taskEls[demoIndex];
-      if (el && !el.classList.contains('done')) { el.classList.add('done'); doneCount++; updateProgress(); }
-      demoIndex++;
-    }
-    function startDemo() { if (demoStopped) return; demoTimer = setInterval(tickDemo, 2200); }
-    function stopDemo() { demoStopped = true; if (demoTimer) clearInterval(demoTimer); }
-    document.getElementById('ttPause').addEventListener('click', () => {
-      demoPaused = !demoPaused;
-      document.getElementById('ttPause').textContent = demoPaused ? 'Resume demo' : 'Pause demo';
-      if (!demoPaused && !demoStopped) { if (demoTimer) clearInterval(demoTimer); demoTimer = setInterval(tickDemo, 2200); }
-      else if (demoPaused && demoTimer) { clearInterval(demoTimer); }
-    });
-    document.getElementById('ttReset').addEventListener('click', () => {
-      taskEls.forEach(e => e.classList.remove('done')); doneCount = 0; demoIndex = 0; demoStopped = false; demoPaused = false;
-      document.getElementById('ttPause').textContent = 'Pause demo';
-      updateProgress();
-      if (demoTimer) clearInterval(demoTimer);
-      demoTimer = setInterval(tickDemo, 2200);
-    });
-    // pause when tab hidden or off screen
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { if (demoTimer) { clearInterval(demoTimer); demoTimer = null; } }
-      else if (!demoPaused && !demoStopped) { demoTimer = setInterval(tickDemo, 2200); }
-    });
-    const ttObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) { if (demoTimer) { clearInterval(demoTimer); demoTimer = null; } }
-        else if (!demoPaused && !demoStopped && !demoTimer) { demoTimer = setInterval(tickDemo, 2200); }
-      });
-    });
-    ttObserver.observe(document.getElementById('timetable'));
-    startDemo();
+    })();
 
     // Pomodoro mini
     const POMO_TOTAL = 25*60;
