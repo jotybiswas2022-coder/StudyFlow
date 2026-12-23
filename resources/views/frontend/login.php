@@ -74,7 +74,7 @@
 
       <div class="sf-card mt-4 p-3">
         <div class="d-flex align-items-start gap-3">
-          <span class="stat-icon bg-soft-primary" style="width:40px;height:40px;font-size:1.05rem"><i class="bi bi-person-badge"></i></span>
+          <span class="stat-icon bg-soft-primary" style="width:40px;height:40px;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;line-height:1;flex-shrink:0"><i class="bi bi-person-badge" style="transform:translate(1px,1px)"></i></span>
           <div class="flex-grow-1 min-w-0">
             <div class="fw-700 fs-14">Try the demo account</div>
             <div class="text-muted fs-12">demo@studyflow.test · password123</div>
