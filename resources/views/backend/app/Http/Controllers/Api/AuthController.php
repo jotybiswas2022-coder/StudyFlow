@@ -96,9 +96,9 @@ class AuthController extends Controller
     public function uploadAvatar(Request $request)
     {
         $request->validate([
-            'avatar' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'avatar' => ['required', 'file', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
         ], [
-            'avatar.mimes' => 'The profile image must be a JPG, PNG or WEBP file.',
+            'avatar.extensions' => 'The profile image must be a JPG, PNG or WEBP file.',
             'avatar.max' => 'The profile image must not be larger than 2 MB.',
         ]);
 

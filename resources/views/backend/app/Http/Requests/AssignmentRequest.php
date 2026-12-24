@@ -26,7 +26,7 @@ class AssignmentRequest extends FormRequest
             'due_date' => ['required', 'date'],
             'priority' => ['required', Rule::in(['low', 'medium', 'high'])],
             'status' => [$isUpdate ? 'sometimes' : 'required', Rule::in(['pending', 'in_progress', 'completed'])],
-            'attachment' => ['nullable', 'file', 'mimes:pdf,doc,docx,ppt,pptx,txt,zip,jpg,jpeg,png', 'max:5120'],
+            'attachment' => ['nullable', 'file', 'extensions:pdf,doc,docx,ppt,pptx,txt,zip,jpg,jpeg,png', 'max:5120'],
         ];
     }
 
@@ -34,7 +34,7 @@ class AssignmentRequest extends FormRequest
     {
         return [
             'subject_id.exists' => 'The selected subject does not exist.',
-            'attachment.mimes' => 'The attachment must be a PDF, Word, PowerPoint, text, ZIP, JPG or PNG file.',
+            'attachment.extensions' => 'The attachment must be a PDF, Word, PowerPoint, text, ZIP, JPG or PNG file.',
             'attachment.max' => 'The attachment must not be larger than 5 MB.',
         ];
     }
